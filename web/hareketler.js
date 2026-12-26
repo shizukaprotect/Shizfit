@@ -63,7 +63,7 @@ const H = {
   },
   olubocek: {
     ad: "Ölü böcek", en: "Dead bug", grup: "Karın çukuru", tur: "tekrar", baz: 6, adim: 2, set: [2, 2, 3, 3, 3], dur: 9, tpd: 2,
-    kare: (() => { const s = fill(X({}, MASA, { hR: [-.42, .672, .19], eR: [1, 0, .4], y: .3 })), u = X({}, s, { hR: [-.94, .22, .21], eR: [0, 1, .4], fL: [.70, .20, -.09], tL: [.2, 0] }); return cift(4.5, [0, s], [1.9, u], [2.6, u], [4.5, s]); })(),
+    kare: (() => { const s = fill(X({}, MASA, { hR: [-.42, .672, .19], eR: [1, 0, .4], y: .3 })), u = X({}, s, { hR: [-.945, .23, .21], eR: [0, 1, .4], fL: [.705, .23, -.09], tL: [.2, 0] }); return cift(4.5, [0, s], [1.9, u], [2.6, u], [4.5, s]); })(),
     cam: { yaw: 16, pitch: 12, t: [-.10, .33, 0], h: 1.05, w: 2.05 }, mus: { derin: 1, alt: .8, ust: .4 },
     kas: ["Derin karın", "Alt karın"],
     iyi: "Kol ve bacak hareket ederken beli sabit tutmayı öğretir. Karın çukurunu ve alt karnı bele yük bindirmeden çalıştırır.",
@@ -83,7 +83,7 @@ const H = {
   },
   plank: {
     ad: "Plank", en: "Forearm plank", grup: "Karın kası", tur: "sure", baz: 15, adim: 8, set: [2, 3, 3, 3, 3], dur: 4,
-    kare: nefesli({ p: [0, .265], a: 9.5, h: 2, fR: [-.70, .16, .09], tR: [0, 0], hR: [.66, .06, .20], eR: [-1, -1, .1], y: .3 }, { p: [0, .275], y: .45 }),
+    kare: nefesli({ p: [.007, .267], a: 8.6, h: 2, fR: [-.70, .16, .09], tR: [0, 0], hR: [.66, .06, .20], eR: [-1, -1, .1], y: .3 }, { y: .45 }),
     cam: { yaw: 28, pitch: 12, t: [.0, .24, 0], h: 1.0, w: 1.95 }, mus: { ust: 1, derin: 1, alt: .7, omuz: .4 },
     kas: ["Tüm karın", "Derin karın", "Omuz"],
     iyi: "Karın duvarını bütün olarak çalıştırır. Gövde dayanıklılığını artırarak beli korumaya yardımcı olur.",
@@ -93,7 +93,7 @@ const H = {
   },
   yanplank: {
     ad: "Yan plank", en: "Side plank", grup: "Yan karın", tur: "sure", baz: 10, adim: 6, set: [2, 2, 4, 4, 4], dur: 4, yonlu: 1,
-    kare: nefesli({ p: [.02, .385], a: 18, h: 15, rp: -90, rc: -90, fL: [-.66, .10, .02], fR: [-.65, .21, -.01], tL: [0, 0], tR: [0, 0], kL: [0, 0, 1], kR: [0, 0, 1], hL: [.42, .06, .26], eL: [0, -1, -1], hR: [.09, .57, .10], eR: [.3, 1, -.2], mR: 6, mL: 0 }, { p: [.02, .397], a: 17 }),
+    kare: nefesli({ p: [.02, .385], a: 18, h: 15, rp: -90, rc: -90, fL: [-.66, .10, .02], fR: [-.665, .222, -.01], tL: [0, 0], tR: [0, 0], kL: [0, 0, 1], kR: [0, 0, 1], hL: [.42, .06, .26], eL: [0, -1, -1], hR: [.09, .57, .10], eR: [.3, 1, -.2], mR: 6, mL: 0 }, { p: [.02, .397], a: 17 }),
     cam: { yaw: 8, pitch: 10, t: [.0, .36, 0], h: 1.1, w: 1.95 }, mus: { yan: 1, derin: .6, kalca: .5 },
     kas: ["Yan karın (oblik)", "Derin karın", "Kalça yanı"],
     iyi: "Beli yanlardan destekleyen kasları çalıştırır. Bel çevresini sıkılaştırır ve tek taraflı yüklenmelere hazırlar.",
@@ -163,17 +163,17 @@ const H = {
   },
   hollow: {
     ad: "Hollow tutuş", en: "Hollow hold", grup: "Karın çukuru", tur: "sure", baz: 10, adim: 5, set: [2, 2, 3, 3, 3], dur: 4, zor: 2, kolay: "topuk",
-    kare: nefesli({ p: [0, .145], a: 164, b: -.07, h: 152, fR: [.66, .36, .08], tR: [.7, 0], hR: [.02, .36, .27], eR: [0, -1, .4], y: .5 }, { a: 163, fR: [.665, .345, .08], y: .7 }),
-    cam: { yaw: 18, pitch: 12, t: [.0, .28, 0], h: .95, w: 1.9 }, mus: { derin: 1, alt: 1, ust: .8 },
+    kare: nefesli({ p: [0, .145], a: 164, b: -.07, h: 152, fR: [.695, .295, .08], tR: [.7, 0], hR: [-.86, .43, .20], eR: [0, -.6, 1], y: .5, mR: 8 }, { a: 163, fR: [.70, .28, .08], y: .7 }),
+    cam: { yaw: 18, pitch: 12, t: [-.10, .28, 0], h: 1.0, w: 2.25 }, mus: { derin: 1, alt: 1, ust: .8 },
     kas: ["Derin karın", "Alt karın", "Üst karın"],
     iyi: "Karın çukurunu en yoğun çalıştıran tutuşlardan biri. Tüm ön gövdeyi tek parça kasmayı öğretir.",
-    adim_: ["Sırtüstü yat, belini mindere bastır.", "Omuzlarını ve bacaklarını kaldır.", "Kollarını kalçana paralel uzat.", "Süre boyunca tut."],
-    puf: ["Belin kalkıyorsa bacakları yükselt veya dizleri bük.", "Çenen ile göğsün arasında bir yumruk boşluk olsun.", "Kısa kısa nefes al."],
+    adim_: ["Sırtüstü yat, belini mindere bastır.", "Omuzlarını ve bacaklarını kaldır.", "Kollarını başının üzerinden kulak hizasında uzat.", "Süre boyunca tut."],
+    puf: ["Belin kalkıyorsa bacakları yükselt, kolları yana al veya dizleri bük.", "Çenen ile göğsün arasında bir yumruk boşluk olsun.", "Kısa kısa nefes al."],
     hata: "Belin minderden kopması.", dikkat: "Belin ağrıyorsa topuk dokunuşu yap.", ses: "Belin minderde, karnını sık"
   },
   dagci: {
     ad: "Yavaş dağcı", en: "Slow mountain climber", grup: "Karın kası", tur: "tekrar", baz: 10, adim: 3, set: [2, 2, 3, 3, 3], dur: 4, tpd: 2, zor: 1, kolay: "plank",
-    kare: (() => { const s = fill({ p: [0, .40], a: 21, h: 14, fR: [-.65, .18, .09], tR: [0, 0], hR: [.42, .05, .22], eR: [-1, .1, .3], y: .2 }), u = X({}, s, { fR: [-.08, .23, .10], y: .5, b: -.02 }); return cift(2, [0, s], [.9, u], [1.1, u], [2, s]); })(),
+    kare: (() => { const s = fill({ p: [.024, .409], a: 19.5, h: 14, fR: [-.65, .17, .09], tR: [0, 0], hR: [.42, .05, .22], eR: [-1, .1, .3], y: .2 }), u = X({}, s, { fR: [-.08, .23, .10], y: .5, b: -.02 }); return cift(2, [0, s], [.9, u], [1.1, u], [2, s]); })(),
     cam: { yaw: 28, pitch: 12, t: [-.02, .34, 0], h: 1.1, w: 1.95 }, mus: { alt: 1, derin: .8, yan: .5, omuz: .4 },
     kas: ["Alt karın", "Derin karın", "Omuz"],
     iyi: "Karın ve kalça önünü birlikte çalıştırır, nabzı hafifçe yükseltir.",
