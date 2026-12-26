@@ -19,10 +19,16 @@ for (const id in H) { const h = H[id], k = h.kare, son = k[k.length - 1][0], N =
     const ds = AD.map((_, i) => [M(K, i, [0, 1, 0]), M(K, i, [0, 0, 1]), M(K, i, [1, 0, 0])]);
     if (on) ds.forEach((q, i) => { const v = Math.max(...q.map((x, c) => dg(Math.acos(Math.min(1, V.dot(x, on[i][c])))))) * N / son; if (v > 1500) HIZ[id + " " + AD[i]] = Math.max(HIZ[id + " " + AD[i]] || 0, Math.round(v)); });
     on = ds; } }
-globalThis.SONUC = { R, HIZ }; }`;
+// iki elle tutulan dambel: iki avuç da dambele değmeli, avuç içi dambele bakmalı
+const EL = {}; for (const id in H) { const h = H[id]; if (h.d !== "ort") continue; const k = h.kare, son = k[k.length - 1][0];
+  for (let f = 0; f <= 60; f++) { const J = Z.iskelet(sample(k, Math.min(son - .001, son * f / 60))), [c, e] = Z.dambelYer(J, { tip: h.d, ax: h.ax })[0];
+    for (const s of ["R", "L"]) { const t = Z.el(J, s); if (!t) { EL[id + " " + s] = "tutuş yok"; continue; }
+      const av = V.add(V.add(J["a" + s].b, V.mul(t.D, .064)), V.mul(t.n, .032)), v = V.sub(av, c), y = V.dot(v, e), r = V.len(V.sub(v, V.mul(e, y))), uz = Math.hypot(Math.max(0, Math.abs(y) - .126), Math.max(0, r - .062));
+      if (uz > .02 || V.dot(t.n, V.sub(c, J["a" + s].b)) < 0) EL[id + " " + s] = +uz.toFixed(3); } } }
+globalThis.SONUC = { R, HIZ, EL }; }`;
 const o = { console, Math, atob: s => Buffer.from(s, "base64").toString("binary") }; o.globalThis = o;
 vm.runInNewContext(["model.js", "engine.js", "hareketler.js", "dambel.js"].map(oku).join("\n") + OLC, o);
-const { R, HIZ } = o.SONUC, kotu = R._ || {}; delete R._;
+const { R, HIZ, EL } = o.SONUC, kotu = R._ || {}; delete R._;
 if (process.argv[2]) for (const a in R) console.log(a, R[a].join(" "));
-for (const k in kotu) console.error("burulma:", k, kotu[k]); for (const k in HIZ) console.error("ani dönme:", k, HIZ[k]);
-const n = Object.keys(kotu).length + Object.keys(HIZ).length; console.log(`deri ve eklem uyumu ölçüldü, ${n} sorun`); process.exit(n ? 1 : 0);
+for (const k in kotu) console.error("burulma:", k, kotu[k]); for (const k in HIZ) console.error("ani dönme:", k, HIZ[k]); for (const k in EL) console.error("el dambele değmiyor:", k, EL[k]);
+const n = Object.keys(kotu).length + Object.keys(HIZ).length + Object.keys(EL).length; console.log(`deri ve eklem uyumu ölçüldü, ${n} sorun`); process.exit(n ? 1 : 0);
