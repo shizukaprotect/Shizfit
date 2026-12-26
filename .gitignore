@@ -1,0 +1,14 @@
+.gradle/
+build/
+.idea/
+local.properties
+*.apk
+*.keystore
+*.jks
+*.p12
+__pycache__/
+node_modules/
+*.b64
+
+# maskotun kaynak çizimi ve GLB dosyası depoya girmez
+tasarim/

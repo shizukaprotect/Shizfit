@@ -1,0 +1,38 @@
+plugins { id 'com.android.application' }
+
+def buildNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '0').toInteger()
+
+android {
+    namespace 'com.shizukaprotect.shizfit'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.shizukaprotect.shizfit'
+        minSdk 26
+        targetSdk 34
+        versionCode 200 + buildNumber
+        versionName "1.0" // yeni sürüm yayımlarken elle artırılır
+    }
+    // İmza anahtarı depoda durmaz; GitHub'daki gizli değerlerden gelir (SECURITY.md).
+    // Anahtar yoksa derleme, o makinede üretilen geçici hata ayıklama anahtarıyla imzalanır.
+    def ownKey = System.getenv('SHIZFIT_KEYSTORE')
+    signingConfigs {
+        if (ownKey) own {
+            storeFile file(ownKey)
+            storePassword System.getenv('SHIZFIT_KEYSTORE_PASSWORD')
+            keyAlias 'shizfit'
+            keyPassword System.getenv('SHIZFIT_KEYSTORE_PASSWORD')
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ownKey ? signingConfigs.own : signingConfigs.debug
+        }
+    }
+    lint { checkReleaseBuilds false }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

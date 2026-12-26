@@ -1,0 +1,312 @@
+# Arayüz sözlüğü: Türkçe => İngilizce. Derlemede uygulama.js'in İngilizce kopyasına uygulanır (araclar/build_web.py).
+# Sol taraf uygulama.js'te aynen geçmelidir; geçmezse ya da çevrilmemiş metin kalırsa derleme durur.
+["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"] => ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+Bu dosya geçerli bir Shizfit yedeği değil. => This file is not a valid Shizfit backup.
+Yedek geri yüklensin mi? => Restore this backup?
+Yedekte ${v.log.length} tamamlanan gün var. Telefondaki kayıtların yerine geçer. => Completed days in the backup: ${v.log.length}. It replaces the records on this phone.
+"Geri yükle" => "Restore"
+Yedek geri yüklendi. => Backup restored.
+Yedek kaydedildi. => Backup saved.
+Yedek kaydedilemedi. => Could not save the backup.
+String(k).replace(".", ",") + " kg" => k + " kg"
+[["omuz", "Omuz"], ["bilek", "Dirsek, bilek"], ["bel", "Bel"], ["diz", "Diz"], ["baska", "Başka"]] => [["omuz", "Shoulder"], ["bilek", "Elbow, wrist"], ["bel", "Back"], ["diz", "Knee"], ["baska", "Other"]]
+" sn" : x.kg ? "" : " tekrar" => " s" : x.kg ? "" : " reps"
+sure ? " sn" : " tekrar" => sure ? " s" : " reps"
+${kgY(es.kg)} yerine ${kgY(k)}, ${lo}${b} => ${kgY(es.kg)} → ${kgY(k)}, ${lo}${b}
+Bu ağırlığın tavanındasın. Daha ağır dambel zamanı. => You've maxed out this weight. Time for a heavier dumbbell.
+Tavan: ${hi}${b} => Max: ${hi}${b}
+Aynı kalıyor: ${e.r}${b} => Same: ${e.r}${b}
+${es.r} yerine ${e.r}${b} => ${es.r} → ${e.r}${b}
+x.test ? "En fazla" => x.test ? "Max"
+x.sn ? " sn" : ""}${x.art => x.sn ? " s" : ""}${x.art
+"her taraf" => "each side"
+3D açılamadı, resimli gösterim => 3D is off, showing pictures
+"aria-label", "Bölümler" => "aria-label", "Sections"
+"Shizu " + H[g.id].ad + " hareketini gösteriyor" : "Maskot Shizu" => "Shizu shows " + H[g.id].ad : "Mascot Shizu"
+`Püf noktası ${i + 1} => `Tip ${i + 1}
+["Sık yapılan hata", => ["Common mistake",
+✓ Doğru => ✓ Right
+✕ Yanlış => ✕ Wrong
+u.lang = "tr-TR" => u.lang = "en-US"
+["bugun", "Bugün", => ["bugun", "Today",
+["program", "Program", => ["program", "Plan",
+["hareket", "Hareket", => ["hareket", "Moves",
+["gelisim", "Gelişim", => ["gelisim", "Progress",
+["hafta", "Ayarlar", => ["hafta", "Settings",
+program: "Program", hareket: "Hareketler", gelisim: "Gelişim", hafta: "Ayarlar" => program: "Plan", hareket: "Moves", gelisim: "Progress", hafta: "Settings"
+"Bugün tamam" => "Done today"
+"Gün " + => "Day " +
+toLocaleDateString("tr-TR" => toLocaleDateString("en-GB"
+<h1>Makine oldun</h1> => <h1>You're a machine</h1>
+100 günün hepsi tamam. Gelişim bölümünde ilk gününle bugününü karşılaştır. Yeni programda hedeflerin kaldığı yerden devam eder. => All 100 days are done. Compare your first day with today under Progress. In a new plan your targets continue where they are.
+Yeni 100 güne başla => Start a new 100 days
+${s} gün üst üste => ${s}-day streak
+"Boş gün"} => "Rest day"}
+`Sırada gün ${n}, ${GUN[sira.g]}: ${TEMA[tema].ad}` => `Next: day ${n}, ${GUN[sira.g]}: ${TEMA[tema].ad}`
+aria-label="${S.log.length} gün tamamlandı" => aria-label="Completed days: ${S.log.length}"
+/ 100 gün · ${e.ad} evresi, hafta ${haftaN(n)}${hafif(n) ? " (hafif)" : ""} · ${dk(l, n)} dk => / 100 days · ${e.ad} phase, week ${haftaN(n)}${hafif(n) ? " (light)" : ""} · ${dk(l, n)} min
+<b>Yarım kalan antrenman.</b> ${yarim().k} / ${yarim().top} adım yapıldı, sırada ${H[yarim().sira].ad}. => <b>Unfinished workout.</b> ${yarim().k} / ${yarim().top} steps done, next is ${H[yarim().sira].ad}.
+Kaldığın yerden devam et => Continue where you left off
+"Baştan başla" : b ? "Antrenmana başla" : "Sıradaki günü şimdi yap" => "Start over" : b ? "Start workout" : "Do the next day now"
+>Antrenmanı ayarla< => >Adjust workout<
+"Bugünün hareketleri" : "Sıradaki günün hareketleri" => "Today's moves" : "Moves of the next day"
+>Düzenle< => >Edit<
+Her hareketten bir set, formun bozulana kadar. Sonuçlar hedeflerini yeniler. => One set of each move until your form breaks. The results update your targets.
+Başta 3 dakika ısınma, sonda soğuma var. => Includes a 3 minute warm-up and a cool-down.
+ Hareketler sırayla yapılır, ${l[0].s} tur. =>  Moves are done in order, ${l[0].s} rounds.
+ + işaretli son sette formun bozulana kadar devam et. =>  On the last set marked +, go until your form breaks.
+Her satır bir hafta. Her 4. hafta hafiftir, vücut o hafta toparlanır. Güne dokunup düzenleyebilirsin. => Each row is a week. Every 4th week is light so your body can recover. Tap a day to edit it.
+aria-label="Gün ${i}, ${TEMA[t].ad}${L ? ", tamamlandı" : ""}" => aria-label="Day ${i}, ${TEMA[t].ad}${L ? ", done" : ""}"
+length} hareket. Pembe yanan yer, o harekette çalışan kas. => length} moves. The pink glow shows the working muscle.
+" · dambel gerekir" => " · needs a dumbbell"
+toLocaleString("tr-TR") => toLocaleString("en-US")
+<span>gün</span></div><div><b>${bin(st)}</b><span>set</span></div><div><b>${bin(kg)}</b><span>kg toplam</span> => <span>days</span></div><div><b>${bin(st)}</b><span>sets</span></div><div><b>${bin(kg)}</b><span>kg total</span>
+<b>Dolap</b> => <b>Wardrobe</b>
+`Sıradaki kıyafete ${k.g - enGun()} gün` : "Bütün kıyafetler açık" => `Days to the next outfit: ${k.g - enGun()}` : "All outfits unlocked"
+<span class="sag">Aç</span> => <span class="sag">Open</span>
+Test sonuçların => Your test results
+["P", "Şınav", ""], ["S", "Çömelme", ""], ["R", `Tek kol çekiş`, ""], ["O", `Tek kol omuz presi`, ""], ["K", "Plank", " sn"] => ["P", "Push-up", ""], ["S", "Squat", ""], ["R", `One-arm row`, ""], ["O", `One-arm shoulder press`, ""], ["K", "Plank", " s"]
+İlk test günü 29, sonra 57 ve 100 => First test on day 29, then 57 and 100
+Haftalık kaldırılan ağırlık => Weight lifted per week
+<span>Hafta ${w}</span> => <span>Week ${w}</span>
+İlk dambelli antrenmandan sonra burada görünecek. => Shows up after your first dumbbell workout.
+<h2 class="et">Rekorların</h2> => <h2 class="et">Your records</h2>
+<span class="alt">Gün ${x.n}</span> => <span class="alt">Day ${x.n}</span>
+Hepsini göster (${Y.length}) => Show all (${Y.length})
+İlk setlerin başlangıç sayılır, sonra geçtiğin her değer rekor olur. => Your first sets are the baseline. After that, every number you beat is a record.
+Hareket hareket => Move by move
+b = H[k].tur === "sure" ? " sn" => b = H[k].tur === "sure" ? " s"
+<span class="alt">İlk: ${y(f)}</span> => <span class="alt">First: ${y(f)}</span>
+Set kayıtların burada birikecek. => Your set records will collect here.
+Dambellerin ve seviyen => Your dumbbells and level
+" çift" : " tek" => " pair" : " single"
+"Dambel yok"} · şınav ${p.test.P} · ${p.sure} dk => "No dumbbells"} · push-ups ${p.test.P} · ${p.sure} min
+>Değiştir< => >Change<
+Haftam ve hatırlatma => My week and reminders
+<b>Bildirim izni kapalı.</b> Hatırlatma gelmesi için izin ver. => <b>Notifications are off.</b> Allow them to get reminders.
+Bildirimlere izin ver => Allow notifications
+Bu web önizlemesi hatırlatma gönderemez. Günlük bildirim Android uygulamasında çalışır. => This web preview cannot send reminders. Daily notifications work in the Android app.
+aria-label="${GUN[i]} saati" => aria-label="${GUN[i]} time"
+<span class="alt">Boş gün</span> => <span class="alt">Rest day</span>
+aria-label="${GUN[i]} çalışması" => aria-label="${GUN[i]} workout"
+İlk açık günün saatini hepsine uygula => Use the first active day's time for all
+<h2 class="et">Antrenman</h2> => <h2 class="et">Workout</h2>
+Sesli sayım => Voice counting
+Dinlenme bitince titret => Vibrate when rest ends
+Ekran kapalıyken de çalışır => Works with the screen off too
+Dinlenme süreleri => Rest times
+[[.75, "Kısa"], [1, "Normal"], [1.3, "Uzun"]] => [[.75, "Short"], [1, "Normal"], [1.3, "Long"]]
+3D kalitesi => 3D quality
+Görüntü takılıyor ya da telefon ısınıyorsa Hafif seç. => Pick Light if the picture stutters or your phone gets warm.
+[[0, "Otomatik"], [1, "Yüksek"], [2, "Hafif"]] => [[0, "Automatic"], [1, "High"], [2, "Light"]]
+Ağrı nedeniyle çıkarılanlar => Removed because of pain
+>Geri ekle< => >Add back<
+<h2 class="et">Yedek</h2> => <h2 class="et">Backup</h2>
+Kayıtların yalnızca bu telefonda. Uygulamayı silmeden ya da telefon değiştirmeden önce yedek al. => Your records are only on this phone. Back up before you uninstall the app or change phones.
+` Son yedek: ${ => ` Last backup: ${
+Yedeği dosyaya kaydet => Save backup to a file
+Yedekten geri yükle => Restore from a backup
+Ana ekrana widget ekle => Add a home screen widget
+Deneme bildirimi gönder => Send a test notification
+Güvenlik notları => Safety notes
+Son tamamlanan günü geri al => Undo the last completed day
+Programı baştan başlat => Restart the plan
+Kod: GPL-3.0, garanti verilmez. Shizu karakteri © 2026 shizukaprotect. Yazı tipi: DM Sans, SIL Open Font License. Uygulama internete bağlanmaz, kayıtların telefonda kalır. => Code: GPL-3.0, no warranty. Shizu character © 2026 shizukaprotect. Typeface: DM Sans, SIL Open Font License. The app never connects to the internet, your records stay on your phone.
+aria-label="Kapat" => aria-label="Close"
+[["0", "Doğru"], ["1", "Yanlış"], ["2", "Yan yana"]] => [["0", "Right"], ["1", "Wrong"], ["2", "Side by side"]]
+parmağınla çevirerek her yönden bak => Drag to look from any side
+Set hedefin => Your set target
+"saniye" : tempoY => "seconds" : tempoY
+"Azalt" => "Decrease"
+"Artır" => "Increase"
+<b>Ağırlık</b> => <b>Weight</b>
+Bu hareket için ${h.ciftSart ? "bir çift" : "en az bir"} dambel gerekiyor. => This move needs ${h.ciftSart ? "a pair of dumbbells" : "at least one dumbbell"}.
+kgY(e.kg) + " hafif gelirse" : "Kolay gelirse" => "If " + kgY(e.kg) + " feels light" : "If it feels easy"
+Tekrar sınırına gelince program sıradaki basamağa kendisi geçer. İstersen şimdi seç, Shizu yukarıda gösterir. => When you hit the rep limit, the plan moves to the next step by itself. You can also pick one now, Shizu shows it above.
+toLocaleUpperCase("tr") => toLocaleUpperCase("en")
+"Dambeli iki saniyede indir.", "İnişi üç saniyeye çıkar.", "Dört saniyede in, uçta bir an dur." => "Take two seconds to lower the weight.", "Take three seconds to lower it.", "Take four seconds, pause for a moment at the end."
+"En alt noktada iki saniye kıpırdamadan bekle, sonra kalk." : "En üst noktada iki saniye sıkarak bekle, sonra indir." => "Hold still for two seconds at the bottom, then come up." : "Squeeze for two seconds at the top, then lower."
+En alttan yarıya kadar çık, tekrar in, sonra tam kalk. Bu bir tekrar sayılır. => Come halfway up from the bottom, go down again, then come all the way up. That is one rep.
+Üstten yarıya kadar in, tekrar kaldır, sonra tam indir. Bu bir tekrar sayılır. => Lower halfway from the top, lift again, then lower fully. That is one rep.
+Bu hareketi bitirince dinlenmeden sıradaki harekete geç, sonra dinlen. => After this move go straight to the next one without rest, then rest.
+Neye iyi gelir? => What is it good for?
+Nasıl yapılır? => How to do it
+Püf noktaları => Tips
+Yakından gör => See it up close
+<h3>Sık yapılan hata</h3> => <h3>Common mistake</h3>
+Yan yana göster => Show side by side
+<b>Dikkat:</b> => <b>Careful:</b>
+Ağrı nedeniyle çıkarıldı${S.yasak && S.yasak[id] ? "" : " (sadece bugün)"}. => Removed because of pain${S.yasak && S.yasak[id] ? "" : " (today only)"}.
+Programa geri ekle => Add back to the plan
+Bu hareket ağrıttı => This move hurt
+<h1>Gün ${n}</h1> => <h1>Day ${n}</h1>
+${L.c} set${L.v ? `, toplam => ${L.c} sets${L.v ? `, total
+"tamam"}</span> => "done"}</span>
+${dk(duz.l, n)} dakika${hafif(n) ? " · hafif hafta" : ""} => ${dk(duz.l, n)} minutes${hafif(n) ? " · light week" : ""}
+<span class="sag">En fazla</span> => <span class="sag">Max</span>
+aria-label="${H[x.id].ad} hareketini izle" => aria-label="Watch ${H[x.id].ad}"
+Başka hareketle değiştir => Swap for another move
+aria-label="Çıkar" => aria-label="Remove"
+aria-label="Seti azalt" => aria-label="Fewer sets"
+aria-label="Seti artır" => aria-label="More sets"
+"tur" : "set"}</small> => "rounds" : "sets"}</small>
+"sn" : "tekrar"}</small> => "s" : "reps"}</small>
+Bu günde hareket yok. Aşağıdan ekle. => No moves on this day. Add some below.
+${ik.art}Hareket ekle => ${ik.art}Add a move
+Bu günü başlat => Start this day
+Bu listeyi tüm “${TEMA[duz.tema].kisa}” günlerine uygula => Use this list for all “${TEMA[duz.tema].kisa}” days
+Önerilen programa dön => Back to the suggested plan
+Uygun başka hareket yok. => No other suitable move.
+<h2>Önce doktora danış</h2> => <h2>Ask a doctor first</h2>
+Aşağıdakilerden biri varsa egzersize başlama: => Don't start exercising if you have any of these:
+"Bacakta güç kaybı, uyuşma ya da ayağın takılması" => "Weakness or numbness in a leg, or a foot that drags"
+"İdrar veya dışkı kontrolünde değişiklik, kasık çevresinde uyuşma (acil servise git)" => "Changes in bladder or bowel control, numbness around the groin (go to the emergency room)"
+"Düşme veya kaza sonrası başlayan ağrı" => "Pain that started after a fall or an accident"
+"Ateş, sebepsiz kilo kaybı, gece uyandıran ağrı" => "Fever, unexplained weight loss, pain that wakes you at night"
+"Hamilelik, yeni ameliyat, bilinen fıtık veya kemik erimesi" => "Pregnancy, recent surgery, a known hernia or osteoporosis"
+>Çalışırken< => >While training<
+Hafif zorlanma normal. Keskin ya da bacağa yayılan ağrıda dur. => Mild effort is normal. Stop with sharp pain or pain that runs into your leg.
+Nefesini tutma. => Don't hold your breath.
+Karın hareketleri kası güçlendirir, tek başına bölgesel yağ yakmaz. => Ab moves strengthen the muscle, they don't burn belly fat on their own.
+Bu uygulama genel bilgi verir, tanı veya tedavi yerine geçmez. => This app gives general information. It does not replace diagnosis or treatment.
+"Kas yapmak" => "Build muscle"
+"Güçlenmek" => "Get stronger"
+"Yağ yakmak" => "Burn fat"
+Ben Shizu. 100 günde makine oluyoruz. => I'm Shizu. In 100 days we become machines.
+Önce seni tanıyayım. Programı cevaplarına göre yazacağım. => Let me get to know you first. I'll write the plan from your answers.
+Ana hedefin ne? => What is your main goal?
+Evde hangi dambeller var? => Which dumbbells do you have at home?
+Her ağırlığı ayrı satıra yaz. Aynı kilodan iki tane varsa “Çift” seç. => Enter each weight on its own row. If you have two of the same weight, pick “Pair”.
+<b>Dambel ${i + 1}</b> => <b>Dumbbell ${i + 1}</b>
+String(d.kg).replace(".", ","), " kg" => String(d.kg), " kg"
+aria-label="Sil" => aria-label="Delete"
+",1", "Tek"], [i + ",2", "Çift"] => ",1", "Single"], [i + ",2", "Pair"]
+Dambel yok. Program vücut ağırlığıyla kurulacak. => No dumbbells. The plan will use your body weight.
+${ik.art}Dambel ekle => ${ik.art}Add a dumbbell
+Şu an kaç tekrar yapabiliyorsun? => How many reps can you do right now?
+Formun bozulmadan tek sette en fazla. Bilmiyorsan şimdi dene ya da tahmin et, program sonradan kendini düzeltir. => Your best in one set with good form. If you don't know, try now or guess. The plan corrects itself later.
+["P", "Şınav", ""], ["S", "Çömelme", ""], ["K", "Plank", " sn"] => ["P", "Push-up", ""], ["S", "Squat", ""], ["K", "Plank", " s"]
+Dambelle, tek kolla => With a dumbbell, one arm
+Hangi kiloyla? => With which weight?
+${kgY(D[0].kg)} ile kaç tekrar? => How many reps with ${kgY(D[0].kg)}?
+<b>Omuz presi</b> => <b>Shoulder press</b>
+<b>Tek kol çekiş</b> => <b>One-arm row</b>
+Belin nasıl? => How is your back?
+[[0, "Ağrım yok"], [1, "Ara sıra"], [2, "Sık sık"]] => [[0, "No pain"], [1, "Sometimes"], [2, "Often"]]
+"Tüm hareketler açık.", "Swing, dönmeli ve sıçramalı hareketler çıkarılır.", "Bele yük bindiren hareketler çıkarılır, yerine destekli olanlar gelir." => "All moves are on.", "Swings, twists and jumps are removed.", "Moves that load your back are removed and supported ones take their place."
+Programını kuralım => Let's build your plan
+Haftada kaç gün ağırlık? => How many days of weights a week?
+Kalan günlerde kısa esneme var. => The other days have short stretching.
+[x, x + " gün"] => [x, x + " days"]
+Bir antrenman ne kadar sürsün? => How long should a workout be?
+[x, x + " dk"] => [x, x + " min"]
+Hatırlatma saati => Reminder time
+aria-label="Adım ${a + 1} / 5" => aria-label="Step ${a + 1} / 5"
+"Programımı oluştur" : a === 3 ? "Okudum, devam" : "Devam" => "Create my plan" : a === 3 ? "I've read it, continue" : "Continue"
+a ? "Geri" : "Vazgeç" => a ? "Back" : "Cancel"
+Programın hazır. => Your plan is ready.
+${r.l.length} hareket, yaklaşık ${r.dk} dk => ${r.l.length} moves, about ${r.dk} min
+Bu gün en kısa ${r.dk} dakikaya iniyor. => This day can't get shorter than ${r.dk} minutes.
+Bu liste en fazla ${r.dk} dakikaya uzuyor. => This list can't get longer than ${r.dk} minutes.
+Isınma kısaltıldı, soğuma çıkarıldı. => Shorter warm-up, no cool-down.
+Önce bu güne hareket ekle. => Add moves to this day first.
+<h1>Antrenmanı ayarla</h1><p class="alt">Gün ${n} => <h1>Adjust workout</h1><p class="alt">Day ${n}
+Kaç dakikan var? => How many minutes do you have?
+5 dakika azalt => 5 minutes less
+5 dakika artır => 5 minutes more
+${ik.oyn}Başlat => ${ik.oyn}Start
+Antrenmanı bitir => End workout
+Sesi aç kapat => Sound on or off
+aria-label="Önceki" => aria-label="Previous"
+aria-label="Duraklat" => aria-label="Pause"
+aria-label="Seti atla" => aria-label="Skip set"
+"sol" : "sağ" => "left" : "right"
+<b>Yeni rekor</b> => <b>New record</b>
+"Sık hata: " => "Common mistake: "
+"Isınma" : "Soğuma" => "Warm-up" : "Cool-down"
+`Tur ${a.si + 1} => `Round ${a.si + 1}
+" taraf"] => " side"]
+Son setini kaydet. => Save your last set.
+"Art arda set: dinlenmeden " => "Back-to-back: no rest, "
+yeniH ? "Sırada: " => yeniH ? "Next: "
+"Şimdi sol taraf." : "Aynı hareketin sıradaki seti." => "Left side now." : "Next set of the same move."
+Formun bozulana kadar devam et, sonra “Seti bitirdim”e bas. => Go until your form breaks, then tap “Set done”.
+String(a.kg).replace(".", ",") + " kilo. " => a.kg + " kilos. "
+"Yapabildiğin kadar." => "As many as you can."
+" saniye." : " tekrar." => " seconds." : " reps."
+"Sol taraf" : "Sağ taraf" => "Left side" : "Right side"
+Yeni rekor! ${H => New record! ${H
+" saniye" : " tekrar"} => " seconds" : " reps"}
+de("Dinlen.") => de("Rest.")
+de("Başla") => de("Go")
+"|Sırada: " => "|Next: "
+"Kaç saniye?" : "Kaç tekrar yaptın?" => "How many seconds?" : "How many reps?"
+<b>Kilo</b> => <b>Weight</b>
+[[0, "Kolaydı"], [1, "Tam ayar"], [2, "Zorlandım"]] => [[0, "Easy"], [1, "Just right"], [2, "Hard"]]
+o.dur ? "Devam et" : "Duraklat" => o.dur ? "Resume" : "Pause"
+o.dur ? "Devam et" : { => o.dur ? "Resume" : {
+hazir: "Hemen başla", calis: "Seti bitirdim", dinlen: "Sıradaki set", kayit: "Kaydet ve bitir" => hazir: "Start now", calis: "Set done", dinlen: "Next set", kayit: "Save and finish"
+"hazırlan" : "dinlen" => "get ready" : "rest"
+<small> sn</small> => <small> s</small>
+" tekrar" : " / " => " reps" : " / "
+v * 15 + " saniye" => v * 15 + " seconds"
+de("Yarısı bitti") => de("Halfway")
+r + ", son bir" => r + ", one more"
+de("Son on saniye") => de("Ten seconds")
+Önce en az bir tekrar yap ya da seti atla. => Do at least one rep first, or skip the set.
+Hiç set tamamlanmadığı için gün işaretlenmedi. => No sets were completed, so the day was not marked.
+["P", "Şınav"], ["R", "Tek kol çekiş"], ["O", "Omuz presi"], ["S", "Çömelme"], ["K", "Plank"] => ["P", "Push-up"], ["R", "One-arm row"], ["O", "Shoulder press"], ["S", "Squat"], ["K", "Plank"]
+`Makine gibi! ${Y.length} yeni rekor.` : "Makine gibi! Antrenman tamam." => `Like a machine! New records: ${Y.length}.` : "Like a machine! Workout done."
+<h1>Gün ${o.n} tamam</h1> => <h1>Day ${o.n} done</h1>
+<b>${o.yap}</b><span>set</span> => <b>${o.yap}</b><span>sets</span>
+<span>kg toplam</span></div><div><b>${100 => <span>kg total</span></div><div><b>${100
+<span>gün kaldı</span> => <span>days left</span>
+Yeni kıyafet açıldı: => New outfit unlocked:
+${KIYAFET[yg].g} günü tamamladın. Shizu üstünde deniyor. => You finished ${KIYAFET[yg].g} days. Shizu is trying it on.
+Shizu bunu giysin => Let Shizu wear it
+<h2>Yeni rekorların</h2> => <h2>Your new records</h2>
+<span class="alt">Önceki: => <span class="alt">Before:
+"Değişimin" : "Bir dahaki hedefin" => "Your change" : "Your next targets"
+data-son="1">Tamam< => data-son="1">Done<
+<h1>Dolap</h1> => <h1>Wardrobe</h1>
+Yeni şapka ve forma 7, 30 ve 100. günde açılır. => A new cap and jersey unlock on days 7, 30 and 100.
+"Üstünde" : "Açık") : x.g + ". gün" => "Wearing" : "Unlocked") : "Day " + x.g
+`${k.g - enGun()} gün sonra açılır` : g ? "Shizu bunu giyiyor" : "Giy" => `Days left: ${k.g - enGun()}` : g ? "Shizu is wearing this" : "Wear"
+<h2>${H[id].ad} ağrıttı</h2> => <h2>${H[id].ad} hurt</h2>
+Kas yanması normaldir. Keskin, uyuşturan ya da kola, bacağa yayılan ağrıda antrenmanı bırak ve doktora danış. => Muscle burn is normal. With sharp pain, numbness, or pain that runs into an arm or leg, stop the workout and ask a doctor.
+Neresi ağrıdı? => Where did it hurt?
+<span class="alt">Yerine</span> => <span class="alt">Instead</span>
+Yerine uygun hareket yok, bu antrenmandan çıkarılır. => No suitable replacement. It will be removed from this workout.
+Bugün bu hareketten kalan set yok. => No sets of this move are left today.
+Sadece bugün mü, bundan sonra da mı? => Only today, or from now on?
+Sadece bugün çıkar => Remove for today only
+Bundan sonra da çıkar => Remove from now on
+Antrenmanı bırak => Stop the workout
+data-agk="1">Vazgeç< => data-agk="1">Cancel<
+Programdan çıkarıldı. Ayarlar'dan geri ekleyebilirsin. => Removed from the plan. You can add it back in Settings.
+Sadece bugün için çıkarıldı. => Removed for today only.
+Yerine ${H[y.id].ad} geldi. => Replaced with ${H[y.id].ad}.
+Hareket çıkarıldı. => Move removed.
+data-kapat="1">Vazgeç< => data-kapat="1">Cancel<
+Antrenmandan çıkılsın mı? => Leave the workout?
+Setlerin saklanır, bugün kaldığın yerden devam edebilirsin. => Your sets are kept. You can continue today where you left off.
+Henüz tamamlanan set yok. => No sets completed yet.
+data-odevam="1">Devam et< => data-odevam="1">Keep going<
+"Çık, sonra devam ederim" : "Çık" => "Leave, I'll continue later" : "Leave"
+Kaydı sil ve çık => Delete the record and leave
+En az bir gün açık kalmalı. => At least one day must stay on.
+"Tüm günler " + t + " oldu." => "All days set to " + t + "."
+Bildirim gönderildi. Görünmüyorsa izinleri kontrol et. => Notification sent. If you don't see it, check the permissions.
+<h1>Güvenlik</h1> => <h1>Safety</h1>
+Son gün geri alınsın mı? => Undo the last day?
+`Gün ${S.log.length} yeniden yapılacak olarak işaretlenir.`, "Geri al" => `Day ${S.log.length} will be marked as not done.`, "Undo"
+Program baştan başlasın mı? => Restart the plan?
+Tamamlanan günler silinir. Kilo ve tekrar hedeflerin, saatlerin kalır.", "Baştan başla" => Completed days are deleted. Your weights, rep targets and times stay.", "Restart"
+Yerine ne gelsin? => What should replace it?
+hSec("Hareket ekle" => hSec("Add a move"
+Tüm ${TEMA[duz.tema].kisa} günleri güncellendi. => All ${TEMA[duz.tema].kisa} days updated.
+Ana ekranda boş yere basılı tut, Widget'lar içinden Shizfit'i seç. => Long-press an empty spot on the home screen and pick Shizfit under Widgets.
+Shizu yeni kıyafetini giydi. => Shizu is wearing the new outfit.
+KIYAFET[v].ad + " giyildi." => "Now wearing: " + KIYAFET[v].ad
+" " + t.value + " için hatırlatma kuruldu." => " reminder set for " + t.value + "."
+H[id].ad + " geri eklendi." => H[id].ad + " is back in the plan."
