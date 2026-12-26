@@ -240,17 +240,21 @@ const KUTLA = tek([0, { hR: [.12, 1.55, .34], eR: [0, 0, 1] }], [.35, { p: [0, .
 const TEMA = {
   itis: { ad: "İtiş: göğüs, omuz, triceps", kisa: "İtiş", s: ["yit1", "dit", "yit2", "yan", "tri", "kA"] },
   cekis: { ad: "Çekiş: sırt, arka omuz, biceps", kisa: "Çekiş", s: ["row1", "row2", "arka", "bi", "bel", "kB"] },
-  bacak: { ad: "Bacak ve kalça", kisa: "Bacak", s: ["squat", "hinge", "tekb", "kalca", "baldir", "kB"] },
+  bacak: { ad: "Bacak ve kalça", kisa: "Bacak", grup: "Bacak ve kalça", s: ["squat", "hinge", "tekb", "kalca", "baldir", "kB"] },
   ust: { ad: "Üst vücut", kisa: "Üst", s: ["row1", "yit1", "dit", "arka", "bi", "tri"] },
   alt: { ad: "Alt vücut ve karın", kisa: "Alt", s: ["hinge", "tekb", "squat", "kalca", "kA", "kC"] },
   tum: { ad: "Tüm vücut güç", kisa: "Tüm", s: ["squat", "yit1", "row1", "hinge", "dit", "kA"] },
   kond: { ad: "Kondisyon devresi", kisa: "Kond.", s: ["pat", "nab", "yit1", "tekb", "kC", "row1"] },
-  karin: { ad: "Karın ve bel", kisa: "Karın", s: ["kA", "kB", "bel", "kC", "derin", "kalca"] },
+  gogus: { ad: "Göğüs", kisa: "Göğüs", grup: "Göğüs", s: ["yit1", "yit2", "yit1", "yit2"], ek: ["tri", "kA", "kC"] },
+  sirt: { ad: "Sırt", kisa: "Sırt", grup: "Sırt", s: ["row1", "row2", "row1", "arka", "bel"], ek: ["row2", "bel", "kA", "derin"] },
+  omuz: { ad: "Omuz", kisa: "Omuz", grup: "Omuz", s: ["dit", "yan", "arka", "onk"], ek: ["dit", "yit1", "kA", "bel"] },
+  kol: { ad: "Kol: biceps ve triceps", kisa: "Kol", grup: "Kol", s: ["bi", "tri", "bi", "tri", "tri"], ek: ["yit1", "yit2", "kA", "kC"] },
+  karin: { ad: "Karın ve bel", kisa: "Karın", grup: "Karın", s: ["kA", "kB", "bel", "kC", "derin", "kalca"] },
   top: { ad: "Toparlanma ve esneme", kisa: "Esne", s: [] },
   test: { ad: "Test günü", kisa: "Test", s: [], gizli: 1 }
 };
 const PAT = {
-  yit1: ["yerpres", "sinav", "dizsinav"], yit2: ["fly", "sinav", "elmas", "dizsinav"], dit: ["omuzpres", "pike"], yan: ["yanacis"], tri: ["tricepsust", "kickback", "elmas"],
+  yit1: ["yerpres", "sinav", "dizsinav"], yit2: ["fly", "sinav", "elmas", "dizsinav"], dit: ["omuzpres", "pike"], yan: ["yanacis"], onk: ["onekaldir"], tri: ["tricepsust", "kickback", "elmas"],
   row1: ["tekkolrow", "ciftrow"], row2: ["pullover", "renegade", "ciftrow", "superman"], arka: ["tersacis", "superman"], bi: ["curl", "hammer"],
   squat: ["goblet", "sumo", "squat"], hinge: ["rdl", "tekrdl", "kalcaitis", "kopru"], tekb: ["split", "lunge", "tekkopru", "squat"], kalca: ["kalcaitis", "tekkopru", "kopru"], baldir: ["baldir"],
   kA: ["plank", "olubocek", "hollow", "bacakkaldir"], kB: ["march", "yanplank", "omuzdokun", "rustwist"], kC: ["mcgill", "tersmekik", "bisiklet", "dagci"], bel: ["kuskopek", "superman"], derin: ["vakum", "topuk", "olubocek"],

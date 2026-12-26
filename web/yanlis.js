@@ -37,6 +37,7 @@ const YANLIS = {
   rustwist: q => Math.abs(q.rc) > 5 ? { rc: 0, hR: [.10, .46, q.rc > 0 ? .02 : .296], hL: [.10, .46, q.rc > 0 ? -.296 : -.02] } : {},
   omuzdokun: q => kalkan(q) ? { rp: q.hR[1] > .3 ? 40 : -40, p: [0, .44] } : {},
   renegade: q => kalkan(q) ? { rp: q.hR[1] > .3 ? 44 : -44, rc: q.hR[1] > .3 ? 36 : -36, p: [0, .43] } : {},
+  onekaldir: uc({}, { a: 104, b: .09, h: 101, p: [.05, .775], hR: [.36, 1.36, .19] }),
   tersacis: uc({}, { a: 66, h: 62, p: [-.08, .76], hR: [.02, 1.18, .67] }),
   kickback: (q, i) => ({ fk: undefined, ...(i === 1 || i === 2 ? {} : { hR: [.26, .47, .24], eR: [-1, .3, .2] }) }),
   swing: (q, i) => i === 1 || i === 2 ? { hR: [.30, 1.42, .094], eR: [.4, -1, .8] } : { p: [-.16, .50], a: 70, h: 80, hR: [.17, .50, .094] },
@@ -50,7 +51,7 @@ const yanlisKare = id => yanlisKare[id] || (yanlisKare[id] = H[id].kare.map(([t,
 }));
 /* hatanın en iyi göründüğü açı; yan yana bakışta iki tarafta da kullanılır */
 const BAKIS = {
-  omuzpres: { yaw: 14, w: .9 }, curl: { yaw: 14, w: .9 }, hammer: { yaw: 14, w: .9 }, yanacis: { yaw: 34, w: 1.35 }, tersacis: { yaw: 34, w: 1.3 }, goblet: { yaw: 22 }, squat: { yaw: 22 },
+  omuzpres: { yaw: 14, w: .9 }, curl: { yaw: 14, w: .9 }, hammer: { yaw: 14, w: .9 }, yanacis: { yaw: 34, w: 1.35 }, onekaldir: { yaw: 14, w: 1.1 }, tersacis: { yaw: 34, w: 1.3 }, goblet: { yaw: 22 }, squat: { yaw: 22 },
   olubocek: { yaw: 4, pitch: 3, t: [.12, .28, 0], h: .72, w: 1.0 }, hollow: { yaw: 4, pitch: 3, t: [.0, .28, 0], h: .72, w: 1.0 }, bacakkaldir: { yaw: 4, pitch: 3, t: [-.05, .34, 0], h: .8, w: 1.1 }, pullover: { yaw: 4, pitch: 3, t: [-.18, .32, 0], h: .75, w: 1.05 },
   kopru: { yaw: 8, w: 1.25 }, kalcaitis: { yaw: 8, w: 1.25, t: [-.10, .34, 0] }, plank: { yaw: 12, w: 1.95 }, sinav: { yaw: 14, w: 1.95 }, rustwist: { yaw: 78, w: .95 },
   omuzdokun: { yaw: -62, pitch: 14, w: 1.1 }, renegade: { yaw: -62, pitch: 14, w: 1.1 }, tekkopru: { yaw: 74, pitch: 12, w: 1.0, t: [0, .34, 0] }

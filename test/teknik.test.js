@@ -11,7 +11,7 @@ const olc = (id, i) => { const q = H[id].kare[i][1], J = Z.iskelet(q), t = {}; f
 const KURAL = [
   ["yerpres", 0, "R", "acik", 38, 58], ["yerpres", 0, "R", "on", 78, 90], ["yerpres", 1, "R", "dirsek", 160, 180],
   ["omuzpres", 0, "R", "on", 75, 90], ["omuzpres", 1, "R", "dirsek", 155, 180], ["thruster", 3, "R", "dirsek", 145, 180],
-  ["yanacis", 1, "R", "ust", -15, 5], ["tersacis", 1, "R", "dirsek", 135, 175], ["tersacis", 1, "R", "ust", -10, 25],
+  ["yanacis", 1, "R", "ust", -15, 5], ["onekaldir", 1, "R", "ust", -20, 5], ["onekaldir", 0, "R", "dirsek", 140, 178], ["onekaldir", 1, "R", "dirsek", 140, 178], ["tersacis", 1, "R", "dirsek", 135, 175], ["tersacis", 1, "R", "ust", -10, 25],
   ["sinav", 1, "R", "acik", 35, 60], ["dizsinav", 1, "R", "acik", 35, 60], ["elmas", 1, "R", "acik", 0, 30],
   ["sinav", 0, "R", "kalca", 168, 180], ["sinav", 1, "R", "kalca", 165, 180], ["sinav", 0, "R", "diz", 160, 180], ["dizsinav", 0, "R", "kalca", 170, 180], ["dizsinav", 1, "R", "kalca", 165, 180],
   ["plank", 0, "R", "kalca", 168, 180], ["plank", 0, "R", "ust", -90, -80], ["renegade", 0, "R", "kalca", 165, 180], ["renegade", 1, "R", "ust", 5, 60],

@@ -11,7 +11,7 @@ android {
         minSdk 26
         targetSdk 34
         versionCode 200 + buildNumber
-        versionName "1.1" // yeni sürüm yayımlarken elle artırılır
+        versionName "1.2" // yeni sürüm yayımlarken elle artırılır
     }
     // İmza anahtarı depoda durmaz; GitHub'daki gizli değerlerden gelir (SECURITY.md).
     // Anahtar yoksa derleme, o makinede üretilen geçici hata ayıklama anahtarıyla imzalanır.

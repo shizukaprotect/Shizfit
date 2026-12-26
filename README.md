@@ -8,7 +8,7 @@
 
 <img src="https://api.visitorbadge.io/api/visitors?path=shizukaprotect%2FShizfit&label=views&labelColor=%2316181f&countColor=%238b7dff&style=flat-square" alt="View count"> <a href="https://github.com/shizukaprotect/Shizfit/releases"><img src="https://img.shields.io/github/downloads/shizukaprotect/Shizfit/total?style=flat-square&label=downloads&labelColor=16181f&color=8b7dff" alt="Download count"></a>
 
-**Android 8+**  ·  **58 moves**  ·  **No extra libraries**  ·  **No internet permission**  ·  **GPL-3.0**
+**Android 8+**  ·  **59 moves**  ·  **No extra libraries**  ·  **No internet permission**  ·  **GPL-3.0**
 
 [Screens](#screens) · [Highlights](#highlights) · [100 days](#100-days) · [Install](#install) · [Privacy](#privacy) · [Development](#development) · [License](#license) · [Releases](https://github.com/shizukaprotect/Shizfit/releases)
 
@@ -37,7 +37,7 @@ do, writes your sets from that and updates them from your results.
   <tr>
     <td align="center" width="33%"><img src="docs/assets/readme/app-ayarla.png" alt="List shortened to 20 minutes"><br><b>Adjust workout</b><br><sub>For the time you have</sub></td>
     <td align="center" width="33%"><img src="docs/assets/readme/app-gelisim.png" alt="Days, sets and total weight"><br><b>Progress</b><br><sub>Records and tests</sub></td>
-    <td align="center" width="33%"><img src="docs/assets/readme/app-hareketler.png" alt="Move library"><br><b>58 moves</b><br><sub>By muscle group</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/readme/app-hareketler.png" alt="Move library"><br><b>59 moves</b><br><sub>By muscle group</sub></td>
   </tr>
 </table>
 
@@ -49,9 +49,14 @@ do, writes your sets from that and updates them from your results.
 
 <img src="docs/assets/readme/highlights.jpg" width="100%" alt="Right and wrong. Up close. Adjust workout. Earn the outfit.">
 
+**Your program**
+
+- **Whole body, or only the parts you choose.** Setup asks what you want to train and spreads the body parts over the week, never the same one two days in a row.
+- **Build your own.** Arms one day, abs one day, legs one day. Up to three body parts a day, and you can pick the moves yourself.
+
 **Workout**
 
-- **Right and wrong side by side.** In 38 moves Shizu also acts out the common mistake. Tips and mistakes are written for all 58.
+- **Right and wrong side by side.** In 39 moves Shizu also acts out the common mistake. Tips and mistakes are written for all 59.
 - **Counts out loud.** Reps, time and rest. When rest ends the phone vibrates, even with the screen off.
 - **This move hurt.** It asks where and swaps in a suitable move, for today or from now on.
 - **Unfinished workouts** continue from the set where you stopped.

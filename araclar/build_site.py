@@ -13,8 +13,8 @@ RESIM = ["shizu.gif"] + [f"app-{a}{d}.png" for a in ("bugun", "antrenman", "dogr
 ADRES = "https://shizukaprotect.github.io/Shizfit/"
 # bağlantı paylaşılınca görünen başlık, açıklama ve banner: (İngilizce, Türkçe)
 BASLIK = ("Shizfit: 100 days of dumbbell training", "Shizfit: dambelle 100 günlük program")
-ACIKLAMA = ("Shizu shows 58 moves in 3D, right and wrong side by side. Free, no account. Try it in your browser or get the Android app.",
-            "Shizu 58 hareketi 3D gösterir, doğruyu ve yanlışı yan yana. Ücretsiz, hesap istemez. Tarayıcıda dene ya da Android uygulamasını indir.")
+ACIKLAMA = ("Shizu shows 59 moves in 3D, right and wrong side by side. Free, no account. Try it in your browser or get the Android app.",
+            "Shizu 59 hareketi 3D gösterir, doğruyu ve yanlışı yan yana. Ücretsiz, hesap istemez. Tarayıcıda dene ya da Android uygulamasını indir.")
 
 
 def paylas(dil, yol):

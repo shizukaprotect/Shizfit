@@ -36,6 +36,9 @@ X(H, {
   yanacis: { ad: "Yana açış", en: "Lateral raise", grup: "Omuz", tur: "tekrar", ar: [8, 20], ref: ["O", 0.8], sv: 0, d: "cift", ax: "x", bos: Bl.ayakta, dur: 3.2, din: 45,
     kare: gg(3.2, { hR: [.05, .73, .29], eR: [-.4, -.4, .3] }, { hR: [.16, 1.19, .675], eR: [-.4, -.3, .1] }, .34, .1), cam: X({}, K.on, { w: 1.9 }), mus: { omuz: 1 },
     kas: ["Yan omuz"], iyi: "Omuza genişlik veren yan başı hedefler. 5 kiloyla bile zorlar.", adim_: ["Dambeller yanlarda, dirsekler hafif bükük.", "Kollarını yana omuz hizasına kaldır.", "Bir an dur.", "Üç saniyede indir."], puf: ["Dirseklerin ellerinden önde gitsin.", "Omuzlarını kulaklarına çekme.", "Ağır gelirse dirseği daha çok bük."], hata: "Gövdeyi sallayarak hız almak.", dikkat: "Omuzda sıkışma hissinde daha alçakta dur.", ses: "Dirseklerle kaldır, yavaş indir" },
+  onekaldir: { ad: "Öne kaldırış", en: "Front raise", grup: "Omuz", tur: "tekrar", ar: [8, 18], ref: ["O", 0.75], sv: 0, d: "cift", ax: "z", bos: Bl.ayakta, dur: 3.2, din: 45,
+    kare: gg(3.2, { hR: [.17, .745, .18], eR: [-.6, 0, .8] }, { hR: [.502, 1.195, .215], eR: [-.1, -.7, 1] }, .34, .1), cam: X({}, K.ayak, { yaw: 40 }), mus: { omuz: 1 },
+    kas: ["Ön omuz"], iyi: "Omuzun ön başını yalıtır. Kolu öne ve yukarı kaldırma gücünü artırır.", adim_: ["Dambeller uyluklarının önünde, avuçlar sana baksın.", "Dirsekler hafif bükük, kollarını öne kaldır.", "Omuz hizasında dur, bir an bekle.", "Üç saniyede indir."], puf: ["Dirsek açısı baştan sona aynı kalsın.", "Omuzlarını kulaklarına çekme.", "Ağır gelirse kolları sırayla kaldır."], hata: "Beli geriye kırıp dambeli savurmak.", dikkat: "Omuzda sıkışma hissinde daha alçakta dur.", ses: "Öne kaldır, omuz hizasında dur" },
   tricepsust: { ad: "Yatarak triceps", en: "Dumbbell skull crusher", grup: "Kol", tur: "tekrar", ar: [8, 20], ref: ["O", .8], sv: 0, d: "cift", ax: "on", bos: Bl.yerde, dur: 3.4, din: 45,
     kare: gg(3.4, X({}, SIRT, { fk: [.06, 1, .16, -.94, -.14, .14] }), X({}, SIRT, { fk: [.06, 1, .16, -.03, 1, .05] })), cam: X({}, K.yer, { yaw: 30, pitch: 18, h: 1.3 }), mus: { triceps: 1 },
     kas: ["Triceps"], iyi: "Arka kolu yalıtır. Sırt yerde olduğu için bel destekte kalır.", adim_: ["Sırtüstü yat, kollar tavana uzanmış, avuçlar birbirine baksın.", "Üst kolunu sabitle.", "Dirseği bükerek dambeli kulağının yanına indir.", "Triceps ile yukarı uzat."], puf: ["Dirseğin tavanı göstersin, yana kaçmasın.", "İniş üç saniye sürsün.", "Dambel başının yanından geçsin, yüzünün üstünden değil."], hata: "Üst kolu öne arkaya sallamak.", dikkat: "Dirsek ağrısında atla.", ses: "Dirsek sabit, yukarı uzat" },
@@ -130,9 +133,31 @@ for (const k in EK) { const e = EK[k]; H[k].ar = [e[0], e[1]]; H[k].ref = [e[2],
 H.kuskopek.grup = H.superman.grup = "Bel gücü"; H.superman.bel = 2; H.tersmekik.bel = 2; H.hollow.bel = 2;
 /* ---------- Yakın plan: her püf noktasında kameranın gideceği eklem ("-" = genel nokta, yakınlaşma yok) ---------- */
 const YAKIN = {};
-"vakum karin omuz -|pelvik karin bel bas|kedi bel - dirsek|kuskopek bel ayak bas|olubocek bel - -|kopru kalca ayak gogus|plank dirsek diz -|yanplank diz kalca omuz|mcgill bel - bas|dizgogus - kalca bas|cocuk ayak diz omuz|kobra - bel omuz|superman - bas -|topuk diz - ayak|hollow bel bas -|dagci - kalca bilek|tersmekik karin - bilek|squat diz - -|kalcafleks kalca diz bel|donus omuz - diz|arkabacak diz - kalca|dizsinav dirsek kalca -|sinav bilek bas diz|elmas bilek dirsek diz|pike bilek diz bas|yerpres sirt bilek dirsek|fly - dirsek gogus|omuzpres gogus - -|yanacis dirsek omuz dirsek|tricepsust dirsek - bas|kickback dirsek - bas|tekkolrow dirsek omuz sirt|ciftrow gogus bel -|tersacis - bilek bas|pullover bel - -|renegade kalca ayak -|curl dirsek dirsek -|hammer dirsek bilek omuz|goblet diz - diz|sumo sirt - diz|rdl bilek diz -|tekrdl - - diz|lunge diz sirt ayak|split ayak - -|baldir ayak diz ayak|kalcaitis bas - diz|tekkopru kalca ayak ayak|thruster - - ayak|swing kalca kalca -|burpee ayak bel -|jack ayak - -|yuksekdiz sirt ayak -|ziplama ayak diz -|bisiklet - gogus bel|bacakkaldir kalca bel diz|rustwist gogus ayak sirt|march omuz - karin|omuzdokun ayak - kalca".split("|").forEach(x => { const [id, ...e] = x.split(" "); YAKIN[id] = e.map(k => k === "-" ? "" : k); });
+"vakum karin omuz -|pelvik karin bel bas|kedi bel - dirsek|kuskopek bel ayak bas|olubocek bel - -|kopru kalca ayak gogus|plank dirsek diz -|yanplank diz kalca omuz|mcgill bel - bas|dizgogus - kalca bas|cocuk ayak diz omuz|kobra - bel omuz|superman - bas -|topuk diz - ayak|hollow bel bas -|dagci - kalca bilek|tersmekik karin - bilek|squat diz - -|kalcafleks kalca diz bel|donus omuz - diz|arkabacak diz - kalca|dizsinav dirsek kalca -|sinav bilek bas diz|elmas bilek dirsek diz|pike bilek diz bas|yerpres sirt bilek dirsek|fly - dirsek gogus|omuzpres gogus - -|yanacis dirsek omuz dirsek|onekaldir dirsek omuz -|tricepsust dirsek - bas|kickback dirsek - bas|tekkolrow dirsek omuz sirt|ciftrow gogus bel -|tersacis - bilek bas|pullover bel - -|renegade kalca ayak -|curl dirsek dirsek -|hammer dirsek bilek omuz|goblet diz - diz|sumo sirt - diz|rdl bilek diz -|tekrdl - - diz|lunge diz sirt ayak|split ayak - -|baldir ayak diz ayak|kalcaitis bas - diz|tekkopru kalca ayak ayak|thruster - - ayak|swing kalca kalca -|burpee ayak bel -|jack ayak - -|yuksekdiz sirt ayak -|ziplama ayak diz -|bisiklet - gogus bel|bacakkaldir kalca bel diz|rustwist gogus ayak sirt|march omuz - karin|omuzdokun ayak - kalca".split("|").forEach(x => { const [id, ...e] = x.split(" "); YAKIN[id] = e.map(k => k === "-" ? "" : k); });
 /* tek yönlü harekette ipucu hangi bacağı anlatıyorsa o seçilir (R/L); yazılmayanda kameraya yakın taraf */
 const YAKINYAN = { kalcafleks: ["R", "R"], lunge: ["R", "R", "R"], split: ["L"], tekrdl: ["", "", "L"], tekkopru: ["R", "L", "R"], dizgogus: ["", "R"], arkabacak: ["R", "", "R"] };
+/* ---------- Bölgesel çalışma ----------
+   Bir günde en çok üç bölge birleşir. Anahtar bölgelerin sırasıyla kurulur: "kol_karin". Büyük kaslar başta, karın sonda. */
+const BOL = ["bacak", "gogus", "sirt", "omuz", "kol", "karin"];
+const bolgeler = k => { const L = String(k).split("_"); return L.every(b => BOL.includes(b)) ? L : []; };
+/* temayı tanır; birleşik günse ilk kullanımda kurar. Bilinmeyen anahtarda false döner */
+function temaKur(k) {
+  if (typeof k !== "string") return false; if (Object.prototype.hasOwnProperty.call(TEMA, k)) return true;
+  const L = bolgeler(k); if (L.length < 2 || L.length > 3 || BOL.filter(b => L.includes(b)).join("_") !== k) return false;
+  TEMA[k] = { ad: L.map(b => TEMA[b].kisa).join(" + "), kisa: L.map(b => TEMA[b].kisa.slice(0, L.length === 2 ? 2 : 1)).join("+"), cok: 1, s: L.flatMap(b => TEMA[b].s.slice(0, L.length === 2 ? 3 : 2)), ek: L.flatMap(b => TEMA[b].ek || TEMA[b].s) };
+  return true;
+}
+/* seçilen bölgeleri haftaya dağıtır: 7 günlük tema listesi. Aynı bölge iki gün üst üste gelmez, son gün hep dinlenmedir */
+function bolgeHafta(R, gun) {
+  const yer = { 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 4, 5], 6: [0, 1, 2, 3, 4, 5] }[gun], L = BOL.filter(b => R.includes(b)), say = {}, o = Array(7).fill("top"), c = Math.min(3, Math.max(1, Math.ceil(2 * L.length / gun))); let onceki = [];
+  for (let i = 0; i < 7; i++) {
+    const S = yer.includes(i) ? L.filter(b => !onceki.includes(b)).sort((a, b) => (say[a] || 0) - (say[b] || 0)).slice(0, c) : [];
+    S.forEach(b => say[b] = (say[b] || 0) + 1); onceki = S; if (S.length) temaKur(o[i] = BOL.filter(b => S.includes(b)).join("_"));
+  }
+  return o;
+}
+/* ana bölgelerden biri iki gün üst üste geliyorsa onu döndürür (karın hariç); hafta: [{ on, tema }] */
+const ustUste = h => BOL.filter(b => b !== "karin").find(b => h.some((x, i) => { const y = h[(i + 1) % 7]; return x.on && y.on && bolgeler(x.tema).includes(b) && bolgeler(y.tema).includes(b); })) || "";
 /* ---------- Dambel hafif kalınca ----------
    0-2: yavaş iniş, 3: 2 sn bekleme, 4: bir buçuk tekrar, 5: art arda set.
    Bekleme en zor noktadadır: yukarı itilen üç harekette başlangıçta (altta), diğerlerinde hareketin uç noktasında. */
