@@ -6,8 +6,11 @@ const SIRT = { p: [0, .15], a: 180, h: 168, fR: [.48, .07, .11], tR: [0, 1], hR:
 /* köprü: omuz, kalça ve diz tek çizgi */
 const KPR = X({}, SIRT, { fR: [.41, .07, .11] }), KPU = X({}, KPR, { p: [-.025, .294], a: 200.5, h: 168 });
 const MASA = { p: [0, .15], a: 180, h: 168, fR: [.36, .53, .10], tR: [.35, 0], hR: [.02, .06, .31], eR: [.1, -.3, 1] };
-const DORT = { p: [0, .44], a: 11, h: 11, fR: [-.36, .11, .10], tR: [1, 0], hR: [.41, .06, .21], eR: [-1, .2, .2] };
+const DORT = { p: [0, .44], a: 11, h: 11, fR: [-.36, .155, .10], tR: [0, 0], hR: [.41, .06, .21], eR: [-1, .2, .2] };
 const YUZ = { p: [0, .15], a: 1, h: 12, fR: [-.70, .11, .09], tR: [1, 0] };
+
+/* eller kulak arkasında, dirsekler açık: elin yeri başın o anki duruşundan bulunur */
+const ense = o => { const q = fill(o), J = Sahne.prototype.iskelet(q), A = V.add, X = V.mul; for (const [s, g] of [["R", 1], ["L", -1]]) { q["h" + s] = A(A(A(J.hd, X(J.Sh, .185 * g)), X(J.Fh, .015)), X(J.H, -.03)); q["e" + s] = A(X(J.Sh, g), A(X(J.H, .5), X(J.Fh, -.25))); } q.mR = q.mL = 5; return q; };
 
 /* karelerden döngü: [an, duruş] */
 const tek = (...f) => f.map(([t, o]) => [t, F(o)]);
@@ -20,7 +23,7 @@ const nefesli = (o, d) => { const a = F(o), b = F(X({}, o, d)); return [[0, a], 
 const H = {
   vakum: {
     ad: "Karın vakumu", en: "Stomach vacuum", grup: "Karın çukuru", tur: "tekrar", baz: 5, adim: 1, set: [2, 2, 3, 3, 3], dur: 9,
-    kare: (() => { const s = { hR: [.06, .84, .21], eR: [-.4, 0, 1], a: 87 }; return tek([0, X({}, s, { y: -.15 })], [2.2, X({}, s, { y: -.25, a: 90 })], [4.2, X({}, s, { y: 1, a: 85 })], [7.2, X({}, s, { y: 1, a: 85 })], [9, X({}, s, { y: -.15 })]); })(),
+    kare: (() => { const s = { hR: [.06, .84, .21], eR: [-.4, 0, 1], a: 87, mR: 6 }; return tek([0, X({}, s, { y: -.15 })], [2.2, X({}, s, { y: -.25, a: 90 })], [4.2, X({}, s, { y: 1, a: 85 })], [7.2, X({}, s, { y: 1, a: 85 })], [9, X({}, s, { y: -.15 })]); })(),
     cam: { yaw: 52, pitch: 6, t: [0, .87, 0], h: 2.15, w: 1.2 }, mus: { derin: 1, alt: .45 },
     kas: ["Derin karın (transversus)", "Karın çukuru"],
     iyi: "Karnı içeriden saran derin kası çalıştırır. Karın çukurunu toparlamaya ve beli destekleyen korse etkisine yardımcı olur.",
@@ -90,7 +93,7 @@ const H = {
   },
   yanplank: {
     ad: "Yan plank", en: "Side plank", grup: "Yan karın", tur: "sure", baz: 10, adim: 6, set: [2, 2, 4, 4, 4], dur: 4, yonlu: 1,
-    kare: nefesli({ p: [.02, .385], a: 18, h: 15, rp: -90, rc: -90, fL: [-.66, .10, .02], fR: [-.65, .21, -.01], tL: [0, 0], tR: [0, 0], kL: [0, 0, 1], kR: [0, 0, 1], hL: [.42, .06, .26], eL: [0, -1, -1], hR: [.09, .57, .10], eR: [.3, 1, -.2] }, { p: [.02, .397], a: 17 }),
+    kare: nefesli({ p: [.02, .385], a: 18, h: 15, rp: -90, rc: -90, fL: [-.66, .10, .02], fR: [-.65, .21, -.01], tL: [0, 0], tR: [0, 0], kL: [0, 0, 1], kR: [0, 0, 1], hL: [.42, .06, .26], eL: [0, -1, -1], hR: [.09, .57, .10], eR: [.3, 1, -.2], mR: 6, mL: 0 }, { p: [.02, .397], a: 17 }),
     cam: { yaw: 8, pitch: 10, t: [.0, .36, 0], h: 1.1, w: 1.95 }, mus: { yan: 1, derin: .6, kalca: .5 },
     kas: ["Yan karın (oblik)", "Derin karın", "Kalça yanı"],
     iyi: "Beli yanlardan destekleyen kasları çalıştırır. Bel çevresini sıkılaştırır ve tek taraflı yüklenmelere hazırlar.",
@@ -110,7 +113,7 @@ const H = {
   },
   dizgogus: {
     ad: "Tek diz göğse", en: "Knee to chest", grup: "Bel rahatlatma", tur: "sure", baz: 20, adim: 2, set: [2, 2, 2, 2, 2], dur: 4, yonlu: 1,
-    kare: nefesli(X({}, SIRT, { fR: [.14, .50, .10], tR: [.3, 0], fL: [.71, .08, -.10], tL: [.1, 0], hR: [-.14, .47, .17], hL: [-.14, .47, .03], eR: [.2, .2, 1], eL: [.2, .2, -1] }), { fR: [.08, .52, .10], hR: [-.20, .47, .17], hL: [-.20, .47, .03] }),
+    kare: nefesli(X({}, SIRT, { fR: [.14, .50, .10], tR: [.3, 0], fL: [.71, .08, -.10], tL: [.1, 0], hR: [-.14, .47, .17], hL: [-.14, .47, .03], eR: [.2, .2, 1], eL: [.2, .2, -1], mR: 4 }), { fR: [.08, .52, .10], hR: [-.20, .47, .17], hL: [-.20, .47, .03] }),
     cam: { yaw: 18, pitch: 12, t: [-.05, .30, 0], h: .95, w: 1.9 }, mus: { bel: 1, kalca: .7 },
     kas: ["Bel", "Kalça"],
     iyi: "Bel ve kalça arkasını nazikçe esnetir. Eğilince rahatlayan bel tutukluğunda iyi gelebilir.",
@@ -200,7 +203,7 @@ const H = {
   },
   kalcafleks: {
     ad: "Kalça önü germe", en: "Hip flexor stretch", grup: "Esneme", tur: "sure", baz: 20, adim: 2, set: [2, 2, 2, 2, 2], dur: 4, yonlu: 1,
-    kare: nefesli({ p: [.07, .43], a: 91, h: 90, fL: [.42, .07, -.10], tL: [0, 1], fR: [-.38, .11, .10], tR: [1, 0], hL: [.36, .52, -.12], hR: [.34, .52, .00], eR: [-.4, -.6, 1] }, { p: [.13, .415], a: 92 }),
+    kare: nefesli({ p: [.07, .43], a: 91, h: 90, fL: [.42, .07, -.10], tL: [0, 1], fR: [-.38, .11, .10], tR: [1, 0], hL: [.36, .52, -.12], hR: [.34, .52, .00], eR: [-.4, -.6, 1], mR: 7 }, { p: [.13, .415], a: 92 }),
     cam: { yaw: 30, pitch: 9, t: [.02, .70, 0], h: 1.75, w: 1.4 }, mus: { on: 1, alt: .3, tek: 1 },
     kas: ["Kalça önü (iliopsoas)", "Ön bacak"],
     iyi: "Oturmayla kısalan kalça önünü açar. Leğen kemiğini öne çeken gerginliği azaltarak bele iyi gelebilir.",
@@ -220,7 +223,7 @@ const H = {
   },
   arkabacak: {
     ad: "Arka bacak germe", en: "Hamstring stretch", grup: "Esneme", tur: "sure", baz: 20, adim: 2, set: [2, 2, 2, 2, 2], dur: 4, yonlu: 1,
-    kare: nefesli(X({}, SIRT, { fL: [.48, .07, -.11], tL: [0, 1], fR: [.16, .84, .10], tR: [0, 0], kL: [0, 1, 0], kR: [1, .2, 0], hR: [-.03, .44, .17], hL: [-.08, .42, .04], eR: [.2, -.2, 1], eL: [.2, -.2, -1] }), { fR: [.08, .855, .10] }),
+    kare: nefesli(X({}, SIRT, { fL: [.48, .07, -.11], tL: [0, 1], fR: [-.09, .835, .09], tR: [0, 0], kL: [0, 1, 0], hR: [-.05, .39, .19], hL: [-.04, .375, .0], eR: [.2, -.2, 1], eL: [.2, -.2, -1], mR: 4 }), { fR: [-.13, .825, .09], hR: [-.06, .39, .19], hL: [-.05, .375, .0] }),
     cam: { yaw: 18, pitch: 10, t: [-.12, .44, 0], h: 1.2, w: 1.75 }, mus: { arka: 1, tek: 1 },
     kas: ["Arka bacak"],
     iyi: "Gergin arka bacak leğen kemiğini aşağı çeker. Esnetmek öne eğilirken belin payını azaltmaya yardımcı olur.",

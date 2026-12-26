@@ -17,7 +17,7 @@ const RAD = Math.PI / 180;
    rp/rc: kalça ve göğüs dönüşü, hR/hL: eller, fR/fL: ayak bilekleri,
    eR/eL: dirsek yönü, kR/kL: diz yönü, tR/tL: [parmak ucu, yere düz], y: karın çekme */
 const POSE = (o) => Object.assign({
-  p: [0, .78], a: 90, b: 0, h: null, rp: 0, rc: 0, y: 0, ic: 0,
+  p: [0, .78], a: 90, b: 0, h: null, rp: 0, rc: 0, y: 0, ic: 0, mR: 0, mL: null,
   hR: [.05, .7, .27], hL: null, fR: [0, .07, .1], fL: null,
   eR: [-1, 0, .3], eL: null, kR: null, kL: null, tR: [0, 1], tL: null
 }, o);
@@ -25,7 +25,7 @@ const mz = v => v && [v[0], v[1], -v[2]];
 function fill(o) {
   const q = POSE(o);
   if (q.h === null) q.h = q.a;
-  q.hL = q.hL || mz(q.hR); q.fL = q.fL || mz(q.fR); q.eL = q.eL || mz(q.eR); q.tL = q.tL || q.tR.slice();
+  if (q.mL === null) q.mL = q.mR; q.hL = q.hL || mz(q.hR); q.fL = q.fL || mz(q.fR); q.eL = q.eL || mz(q.eR); q.tL = q.tL || q.tR.slice();
   const f = [Math.sin(q.a * RAD), -Math.cos(q.a * RAD), 0];
   if (q.fk) dirsekli(q);
   q.kR = q.kR || f; q.kL = q.kL || (o.kR ? mz(o.kR) : f);
@@ -34,7 +34,7 @@ function fill(o) {
 function mirror(q) {
   return Object.assign({}, q, {
     hR: mz(q.hL), hL: mz(q.hR), fR: mz(q.fL), fL: mz(q.fR), eR: mz(q.eL), eL: mz(q.eR),
-    kR: mz(q.kL), kL: mz(q.kR), tR: q.tL, tL: q.tR, rp: -q.rp, rc: -q.rc
+    kR: mz(q.kL), kL: mz(q.kR), tR: q.tL, tL: q.tR, rp: -q.rp, rc: -q.rc, mR: q.mL, mL: q.mR
   });
 }
 function lerpPose(a, b, t) {
@@ -127,7 +127,7 @@ const COL = {
 /* ---------- Shizu ----------
    Her köşe en çok dört kemiğe bağlıdır; kemik matrisleri iskeletten gelir (kemikler). */
 const MVS = `precision highp float;
-attribute vec4 p,j,e; attribute vec3 m; attribute vec2 u; uniform mat4 uV; uniform vec4 K[93]; uniform float uSh,uSap; uniform vec2 uAc; uniform vec3 uL;
+attribute vec4 p,j,e; attribute vec3 m; attribute vec2 u; uniform mat4 uV; uniform vec4 K[99]; uniform float uSh,uSap; uniform vec2 uAc; uniform vec3 uL;
 varying vec3 n,w,b; varying vec2 t; varying float z;
 void main(){
   vec3 q=p.xyz/16.,s=m; z=p.w; b=q; t=u;
@@ -137,7 +137,7 @@ void main(){
   vec4 h=vec4(q,1.); vec3 g=vec3(dot(A,h),dot(B,h),dot(C,h)); n=vec3(dot(A.xyz,s),dot(B.xyz,s),dot(C.xyz,s));
   if(uSh>.5) g-=uL*(g.y-.004)/uL.y;
   w=g; gl_Position=uV*vec4(g,1.);
-  if(z>4.5){ float s=mod(z,2.)<.5?uAc.y:uAc.x; if((z>6.5)!=(s>.5)) gl_Position=vec4(2.,2.,2.,1.); } // 5-6 yumruk, 7-8 açık el (sağ, sol)
+  if(z>4.5){ float s=mod(z,2.)<.5?uAc.y:uAc.x; if(abs(floor((z-4.5)/2.)-s)>.5) gl_Position=vec4(2.,2.,2.,1.); } // 5-6 yumruk, 7-8 açık el, 9-10 saran el (sağ, sol)
 }`;
 const MFS = `precision highp float; precision highp int;
 varying vec3 n,w,b; varying vec2 t; varying float z; uniform sampler2D D; uniform float uSh,uG; uniform vec3 uL,uE,uS,uF,uR; uniform int uDs; uniform vec4 MA[14],MB[14];
@@ -157,7 +157,7 @@ void main(){
     }
   }
   float hot=0.;
-  for(int k=0;k<14;k++){ if(MB[k].w>0.){ vec3 pa=w-MA[k].xyz,ba=MB[k].xyz-MA[k].xyz; float h=clamp(dot(pa,ba)/max(dot(ba,ba),1e-6),0.,1.); hot=max(hot,MB[k].w*(1.-smoothstep(MA[k].w*.62,MA[k].w*1.12,length(pa-ba*h)))); } }
+  if(z<4.5&&!(z>1.5&&z<2.5&&b.y<470.&&abs(b.x)>110.)) for(int k=0;k<14;k++){ if(MB[k].w>0.){ vec3 pa=w-MA[k].xyz,ba=MB[k].xyz-MA[k].xyz; float h=clamp(dot(pa,ba)/max(dot(ba,ba),1e-6),0.,1.); hot=max(hot,MB[k].w*(1.-smoothstep(MA[k].w*.62,MA[k].w*1.12,length(pa-ba*h)))); } }
   c=mix(c,vec3(.92,.20,.24)*(.22+.86*i),hot*(.62+.14*uG)); // çalışan kas: doku altında kalır, kumaşta ve kürkte aynı kırmızı
   float d=smoothstep(-.45,1.,dot(N,uL)); vec3 vd=normalize(uE-w); float rim=pow(1.-max(dot(N,vd),0.),3.);
   vec3 col=c*(mix(vec3(.72,.71,.76),vec3(.90,.90,.93),N.y*.5+.5)+vec3(.20,.195,.18)*d); // resmin kendi gölgesi dokuda; sahne ışığı yalnız hafifçe eklenir
@@ -209,17 +209,37 @@ class Sahne {
   /* iskelete göre kemik matrisleri. Sıra build_model.py'deki WAD ile aynı: gövde 5, her yanda 13.
      Omuz, dirsek, kalça ve dizde ara eklem vardır: yarım bükülür, deri içe göçmez.
      Kolun ve uyluğun kendi ekseninde dönmesi eklemde sıfırdan başlar, kasın boyuna yayılır. */
+  /* elin duruşu: { D: parmak yönü, n: avucun baktığı yön }. Kipler (duruştaki mR, mL):
+     1 dik dambelin üst başını alttan avuçlar, 2 dambelin başını yukarıdan tutar, 3 dambelin iki ucundan tutar,
+     4 bacağı sarar, 5 kulak arkası, 6 belde, 7 dizin üstünde, 8 açık el, avuç içeri */
+  el(J, s) {
+    const m = J["m" + s]; if (!m) return null;
+    const g = s === "R" ? 1 : -1, a = J["a" + s], X = V.mul, A = V.add, N = V.norm, dik = (e, d) => N(V.sub(e, X(d, V.dot(e, d)))), f = N(V.sub(a.b, a.k));
+    if (m < 4) {
+      const o = N(A(f, N(V.sub(J["a" + (g > 0 ? "L" : "R")].b, J["a" + (g > 0 ? "L" : "R")].k)))), ic = N(V.sub(J.aL.b, J.aR.b));
+      if (m === 3) { const u = X(ic, g); return { D: dik(f, u), n: u }; }
+      const e = m === 1 ? dik([0, 1, 0], ic) : dik(o, ic); return { D: e, n: X(ic, g) };
+    }
+    if (m === 4 || m === 7) {
+      let y = null; for (const l of [J.lR, J.lL]) for (const [p, q] of [[l.a, l.k], [l.k, l.b]]) { const v = V.sub(q, p), t = Math.max(0, Math.min(1, V.dot(V.sub(a.b, p), v) / V.dot(v, v))), c = A(p, X(v, t)), d = V.len(V.sub(c, a.b)); if (!y || d < y.d) y = { d, c, e: N(v) }; }
+      const n = N(V.sub(y.c, a.b)); if (m === 7) return { D: dik(f, n), n };
+      let D = N(V.cross(n, y.e)); if (V.dot(D, f) < 0) D = X(D, -1); D = N(A(D, X(n, .55))); return { D, n: dik(n, D) };
+    }
+    if (m === 5) { const D = N(A(A(X(J.Fh, -.75), X(J.Sh, -.55 * g)), X(J.H, .35))); return { D, n: dik(X(J.Sh, -g), D) }; }
+    if (m === 6) { const T = N(V.sub(J.M, J.P)), F = V.cross(T, J.S0), D = N(A(A(X(F, .8), X(T, -.45)), X(J.S0, -.25 * g))); return { D, n: dik(X(J.S0, -g), D) }; }
+    return { D: f, n: dik(X(J.S1, -g), f) };
+  }
   kemikler(J, db, ters) {
-    const O = .0019, B = MODEL.kemik, K = new Float32Array(372), { P, M, C, S0, S1, H, Fh } = J, A = V.add, X = V.mul, N = V.norm, Y = [0, 1, 0], Z = [0, 0, 1];
+    const O = .0019, B = MODEL.kemik, K = new Float32Array(396), { P, M, C, S0, S1, H, Fh } = J, A = V.add, X = V.mul, N = V.norm, Y = [0, 1, 0], Z = [0, 0, 1];
     const dik = (e, d) => N(V.sub(e, X(d, V.dot(e, d))));
     // [d, e]: modeldeki eksenler, [D, E]: sahnedeki; o: modeldeki eklem noktası, yer: sahnedeki
-    const koy = (i, [d, e], [D, E], o, yer, uz = 1) => { const u = V.cross(d, e), U = V.cross(D, E), t = B[o]; for (let r = 0; r < 3; r++) { let k = yer[r]; for (let c = 0; c < 3; c++) { const m = O * (D[r] * uz * d[c] + E[r] * e[c] + U[r] * u[c]); K[(i * 3 + r) * 4 + c] = m; k -= m * t[c]; } K[(i * 3 + r) * 4 + 3] = k; } };
+    const koy = (i, [d, e], [D, E], o, yer, uz = 1) => { const u = V.cross(d, e), U = V.cross(D, E), t = o[1] === undefined ? B[o] : o; for (let r = 0; r < 3; r++) { let k = yer[r]; for (let c = 0; c < 3; c++) { const m = O * (D[r] * uz * d[c] + E[r] * e[c] + U[r] * u[c]); K[(i * 3 + r) * 4 + c] = m; k -= m * t[c]; } K[(i * 3 + r) * 4 + 3] = k; } };
     const don = (v, k, w) => { const c = Math.cos(w), s = Math.sin(w); return A(A(X(v, c), X(V.cross(k, v), s)), X(k, V.dot(k, v) * (1 - c))); };
     const tasi = (e, a, b) => { const x = V.cross(a, b), c = V.dot(a, b); return dik(A(A(X(e, c), V.cross(x, e)), X(x, V.dot(x, e) / Math.max(.02, 1 + c))), b); }; // a'yı b'ye götüren en kısa dönme
     const aci = (a, b, k) => Math.atan2(V.dot(V.cross(a, b), k), V.dot(a, b));
     const T0 = N(V.sub(M, P)), T1 = N(V.sub(C, M)), T2 = N(A(T0, T1)), F0 = V.cross(T0, S0), F1 = V.cross(T1, S1), F2 = dik(A(F0, F1), T2), gv = .42 / (O * (B[2][1] - B[0][1])), D0 = [Y, Z];
     koy(0, D0, [T0, F0], 0, P, gv); koy(1, D0, [T2, F2], 1, V.mix(V.mix(P, C, .5), M, .5), gv); koy(2, D0, [T1, F1], 2, C, gv); koy(3, D0, [T1, F1], 2, C, gv); koy(4, D0, [H, Fh], 4, A(C, X(H, .232)));
-    this.acik = [0, 0]; const sap = {}; if (db && db.tip !== "ort") { const y = this.dambelYer(J, db, ters); (db.tip === "cift" ? ["R", "L"] : [ters ? "L" : "R"]).forEach((s, i) => sap[s] = y[i][1]); }
+    this.acik = [2, 2]; const sap = {}; if (db && db.tip !== "ort") { const y = this.dambelYer(J, db, ters); (db.tip === "cift" ? ["R", "L"] : [ters ? "L" : "R"]).forEach((s, i) => sap[s] = y[i][1]); }
     [["R", 1], ["L", -1]].forEach(([s, g], n) => {
       const b = 5 + n * 6, k0 = 5 + n * 13;
       // iki parçalı uzuv. T, S, F: bağlı olduğu gövdenin eksenleri; yan: ara duruşun dışa eğimi
@@ -231,15 +251,20 @@ class Sahne {
         const dh = N(A(d1, d2)), Dy = N(A(D1, D2)); koy(k + 3, [dh, N(V.cross(u, dh))], [Dy, N(V.cross(U, Dy))], j + 1, orta); return { d2, e2, D2, E2, z2 };
       };
       const a = J["a" + s], l = J["l" + s], k = uzuv(b, k0, [0, 0, -1], [T1, S1, F1], a.a, a.k, a.b, a.f, .12); let D = k.D2, E = k.E2, yer = a.b;
-      if (sap[s]) { const w = V.sub(sap[s], X(k.D2, V.dot(sap[s], k.D2))); if (V.len(w) > .3) E = V.dot(w, E) < 0 ? N(X(w, -1)) : N(w); } // yumruk dambelin sapına döner
+      const eld = this.el(J, s); if (sap[s]) this.acik[n] = 0;
+      if (eld) { D = eld.D; E = V.cross(X(eld.n, g), D); this.acik[n] = J["m" + s] === 5 || J["m" + s] === 8 ? 1 : 2; }
+      else if (sap[s]) { const w = V.sub(sap[s], X(k.D2, V.dot(sap[s], k.D2))); if (V.len(w) > .3) E = V.dot(w, E) < 0 ? N(X(w, -1)) : N(w); } // yumruk dambelin sapına döner
       else { // yere basan avuç: el yere yaklaşırken bilek yumuşakça yatar
-        const e = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }, q = e((.30 - a.b[1]) / .22) * e((-k.D2[1] - .05) / .45);
-        if (q > 0) { const Dy = N([T1[0] >= 0 ? 1 : -1, 0, .12 * g]), Ey = V.cross([0, -g, 0], Dy); D = N(V.mix(D, Dy, q)); E = tasi(E, k.D2, D); E = don(E, D, aci(E, dik(Ey, D), D) * q); yer = [a.b[0], Math.max(a.b[1], .052 * q), a.b[2]]; this.acik[n] = q > .5 ? 1 : 0; }
+        const e = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }, sirt = F1[1] > .5, q = e((.30 - a.b[1]) / .22) * (sirt ? e((.45 - Math.abs(k.D2[1])) / .3) : e((-k.D2[1] - .05) / .45));
+        if (q > 0) { const Dy = sirt ? N([k.D2[0], 0, k.D2[2]]) : N([T1[0] >= 0 ? 1 : -1, 0, .12 * g]), Ey = V.cross([0, -g, 0], Dy); D = N(V.mix(D, Dy, q)); E = tasi(E, k.D2, D); E = don(E, D, aci(E, dik(Ey, D), D) * q); yer = [a.b[0], Math.max(a.b[1], .052 * q), a.b[2]]; if (q > .5) this.acik[n] = 1; }
       }
       const w = aci(k.E2, dik(E, k.D2), k.D2); // ön kolun dönmesi dirsekten bileğe doğru artar
       koy(k0 + 4, [k.d2, k.e2], [k.D2, don(k.E2, k.D2, w * .15)], b + 1, a.k, k.z2); koy(k0 + 5, [k.d2, k.e2], [k.D2, don(k.E2, k.D2, w * .6)], b + 1, a.k, k.z2); koy(k0 + 6, [k.d2, k.e2], [D, E], b + 2, yer);
       const m = uzuv(b + 3, k0 + 7, Z, [T0, S0, F0], l.a, l.k, l.b, l.f, 0); koy(k0 + 11, [m.d2, m.e2], [m.D2, m.E2], b + 4, l.k, m.z2);
-      const c = 17 * RAD; koy(k0 + 12, [[-Math.sin(c) * g, 0, Math.cos(c)], Y], [l.t, l.up], b + 5, l.b);
+      const c = 17 * RAD; const md = [-Math.sin(c) * g, 0, Math.cos(c)]; koy(k0 + 12, [md, Y], [l.t, l.up], b + 5, l.b);
+      // topuk kalkınca ayak, parmak kökünden kıvrılır; parmaklar yerde düz kalır
+      const pk = A(l.b, A(X(l.t, O * 64), X(l.up, -O * 20))), yk = Math.max(0, Math.min(1, (.12 - pk[1]) / .06)), pw = l.t[1] < 0 ? Math.max(0, Math.min(58 * RAD, Math.atan2(-l.t[1], Math.max(.05, l.up[1])))) * yk : 0;
+      koy(31 + n, [md, Y], [A(X(l.t, Math.cos(pw)), X(l.up, Math.sin(pw))), A(X(l.up, Math.cos(pw)), X(l.t, -Math.sin(pw)))], A(B[b + 5], [md[0] * 64, -20, md[2] * 64]), pk);
     });
     return K;
   }
@@ -298,7 +323,7 @@ class Sahne {
       return { a: root, k: V.add(V.add(root, V.mul(d, x)), V.mul(pr, y)), b: end, f: pr };
     };
     const T1 = V.norm(V.sub(C, M)), F1 = V.cross(T1, S1);
-    const J = { P, C, M, S0, S1, H, hd, Sh, Fh, F };
+    const J = { P, C, M, S0, S1, H, hd, Sh, Fh, F, mR: Math.round(q.mR || 0), mL: Math.round(q.mL || 0) };
     for (const [s, g] of [["R", 1], ["L", -1]]) {
       J["a" + s] = ik(omuzN(C, S1, T1, F1, q["h" + s], g), q["h" + s], UKOL, OKOL, q["e" + s]);
       // diz yönü leğen kemiğinden gelir: diz her duruşta yalnızca öne bükülür; dis = uyluğun dışa dönüşü
@@ -371,7 +396,12 @@ class Sahne {
   }
   dambelYer(J, h, ters) {
     const z = [0, 0, 1], ek = a => { const f = V.norm(V.sub(a.b, a.k)); return h.ax === "x" ? [1, 0, 0] : h.ax === "y" ? [0, 1, 0] : h.ax === "on" ? V.norm(V.cross(f, z)) : h.ax === "kol" ? f : z; };
-    if (h.tip === "ort") { const c = V.mix(J.aR.b, J.aL.b, .5), e = ek(J.aR); return [[h.ax === "kol" ? V.add(c, V.mul(e, .09)) : c, e]]; }
+    if (h.tip === "ort") {
+      const c = V.mix(J.aR.b, J.aL.b, .5), m = J.mR, t = this.el(J, "R");
+      if (m === 3) return [[V.add(c, V.mul(t.D, .06)), t.n]];
+      if (m) return [[V.add(c, V.mul(t.D, m === 1 ? .018 : .182)), t.D]];
+      const e = ek(J.aR); return [[h.ax === "kol" ? V.add(c, V.mul(e, .09)) : c, e]];
+    }
     return (h.tip === "cift" ? ["R", "L"] : [ters ? "L" : "R"]).map(s => { const a = J["a" + s]; const c = V.add(a.b, V.mul(V.norm(V.sub(a.b, a.k)), .052)); c[1] = Math.max(c[1], .05); return [c, ek(a)]; });
   }
   /* yakın plan: eklemin yeri ve kadrajın boyu. Kameraya yakın taraftaki eklem seçilir */

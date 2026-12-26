@@ -227,7 +227,7 @@ def tup_yol(yol, yari, n=10, m=16, kapali=False):
 
 
 def parmaklar():
-    """insan eli. Önce yumruk (dört parmak, başparmak), sonra yere basan açık el; ölçüler elin ortasına göre"""
+    """insan eli. Önce yumruk (dört parmak, başparmak), sonra yere basan açık el ve saran el; ölçüler elin ortasına göre"""
     o, cx, cy, cz = [], 63 - OX, 466, 563 - OZ
     # z yeri, boy, kalınlık: işaret, orta, yüzük, serçe
     P4 = ((20.5, .95, .97), (6.6, 1.05, 1.0), (-7.4, 1.0, .96), (-20.2, .86, .83))
@@ -243,6 +243,11 @@ def parmaklar():
         yol = [(-4, 6), (4, 14), (11, 20), (16, 20 + L * .30), (18, 20 + L * .52), (18.5, 20 + L * .78), (19, 20 + L)]
         o.append(tup_yol([(cx + a, cy + b, cz + dz * .98 + max(0, b - 14) * ac) for a, b in yol], [q * e for q in (7, 8.6, 8.2, 7.4, 7.9, 7.0, 6.0)]))
     o.append(tup_yol([(cx + a, cy + b, cz + d) for a, b, d in ((2, -20, 12), (9, -12, 23), (14, -2, 33), (17, 8, 40), (18, 18, 45))], [9, 10, 8.6, 8.2, 6.6]))
+    for dz, k, e in P4:  # saran el: parmaklar bir şeyin çevresinde yarı kapalı
+        L = 44 * k
+        yol = [(-4, 6), (3, 14), (7, 21), (9, 21 + L * .30), (13, 21 + L * .52), (21, 21 + L * .70), (32, 21 + L * .78)]
+        o.append(tup_yol([(cx + a, cy + b, cz + dz + max(0, b - 14) * .02 * np.sign(dz)) for a, b in yol], [q * e for q in (7, 8.6, 8.2, 7.6, 8.0, 7.2, 6.0)]))
+    o.append(tup_yol([(cx + a, cy + b, cz + d) for a, b, d in ((2, -20, 12), (9, -12, 23), (17, -3, 32), (27, 4, 37), (37, 10, 38))], [9, 10, 8.6, 8.2, 6.6]))
     return o
 
 
@@ -344,7 +349,7 @@ def parcalar():
         for y in "RL":
             ayaklar.append((ad + y, yer(P) if y == "R" else ayna(yer(P)), kutu, y + " ayak", {"ayakkabi": (ad, P if y == "R" else ayna(P))}))
     kl, pr = kulak(), parmaklar()
-    PK = [(768, 680, 84, 60)] * 4 + [(860, 680, 84, 60), (948, 680, 70, 60)] + [(768, 744, 84, 60)] * 4 + [(860, 744, 84, 60)]
+    PK = [(768, 680, 84, 60)] * 4 + [(860, 680, 84, 60), (948, 680, 70, 60)] + [(768, 744, 84, 60)] * 4 + [(860, 744, 84, 60)] + [(768, 744, 84, 60)] * 4 + [(860, 744, 84, 60)]
     #      ad, konum, doku kutusu (x, y, en, boy), kemik, seçenek
     return [("govde", tup(GOVDE, 64, 2.5, 84), (0, 0, 640, 364), "govde", {"yan": 0}),
             ("bacakR", bacak, (0, 364, 384, 396), "R bacak", {"sort": 1}), ("bacakL", ayna(bacak), (384, 364, 384, 396), "L bacak", {"sort": 1}),
@@ -356,7 +361,7 @@ def parcalar():
             ("sapR", tup_yol([(-36, 68, 53), (-43, 67.5, 34), (-46, 68, 8)], [2.6, 2.4, 2.2]), (764, 972, 40, 40), "bas", {"renk": "cerceve"}), ("sapL", tup_yol([(36, 68, 53), (43, 67.5, 34), (46, 68, 8)], [2.6, 2.4, 2.2]), (764, 972, 40, 40), "bas", {"renk": "cerceve"}),
             ("kopru", tup_yol([(-7, 68.5, 71), (0, 67.8, 74), (7, 68.5, 71)], [3.2, 3.0, 3.2]), (764, 972, 40, 40), "bas", {"renk": "cerceve"}), ("yaka", yaka(), (516, 1036, 300, 40), "govde", {"renk": "yaka"}),
             ("siper", siper(), (768, 364, 200, 90), "bas", {"siper": 1}),
-            ("kulakR", kl, (768, 454, 128, 80), "bas", {"yuz": 1}), ("kulakL", ayna(kl), (768, 534, 128, 80), "bas", {"yuz": 1}), ("bant", bant(), (768, 614, 160, 60), "bas", {"bant": 1})] + [(f"parmak{i}{y}", P if y == "R" else ayna(P), PK[i], y + " kol", {"parmak": (.44, .74) if i < 4 else (.52,) if i == 4 else () if i == 5 else (.50, .74) if i < 10 else (.60,)}) for i, P in enumerate(pr) for y in "RL"]
+            ("kulakR", kl, (768, 454, 128, 80), "bas", {"yuz": 1}), ("kulakL", ayna(kl), (768, 534, 128, 80), "bas", {"yuz": 1}), ("bant", bant(), (768, 614, 160, 60), "bas", {"bant": 1})] + [(f"parmak{i}{y}", P if y == "R" else ayna(P), PK[i], y + " kol", {"parmak": (.44, .74) if i < 4 else (.52,) if i == 4 else () if i == 5 else (.60,) if i in (10, 15) else (.50, .74)}) for i, P in enumerate(pr) for y in "RL"]
 
 
 def normal(P):
@@ -552,6 +557,13 @@ def boya(P, N, kutu, sec, G):
         ub = np.abs(np.linspace(-1, 1, h))[:, None, None]
         o = np.where(ub < .52, np.array([40, 30, 84], np.float32), np.array([100, 58, 200], np.float32)) * (.85 + .35 * np.clip(-n[..., 1:2], 0, 1))
         o = np.broadcast_to(o, p.shape)
+    if sec.get("sapka"):  # resimde bandın kapattığı kumaş temizlenir; şapka ters dönünce altından mor iz çıkmasın
+        o = np.clip(o, 0, 255).astype(np.uint8)
+        r_, g_, b_ = (o[..., i].astype(int) for i in range(3))
+        iz = ((b_ - g_ > 26) & (b_ > r_ * .42) & (r_ < 215)) | (r_ < 70) | ((r_ - g_ < 90) & (z > -20))
+        iz &= ~((np.abs(x) < 33) & (z > 20))
+        iz = cv2.dilate(iz.astype(np.uint8), np.ones((9, 9), np.uint8))
+        return cv2.inpaint(o, iz, 7, cv2.INPAINT_TELEA)
     return np.clip(o, 0, 255).astype(np.uint8)
 
 
@@ -568,7 +580,7 @@ AD = [k[0] for k in KEMIK]
 
 # uygulamanın kemikleri: gövde 5, her yanda 13. "Y" ara eklemdir, iki komşusunun ortasında durur; "alt" burulmayı kasın boyuna yayar
 YAN = ["omuzY", "omuz", "kolalt", "dirsekY", "onkol", "onkolalt", "bilek", "kalcaY", "kalca", "uylukalt", "dizY", "diz", "ayak"]
-WAD = AD[:5] + [f"{y} {k}" for y in "RL" for k in YAN]
+WAD = AD[:5] + [f"{y} {k}" for y in "RL" for k in YAN] + ["R parmak", "L parmak"]
 
 
 def agirlik_web(P, tur):
@@ -591,10 +603,16 @@ def agirlik_web(P, tur):
         w *= (1 - q)[..., None]
         for y_, i in (("R", -1), ("L", 1)):
             w[..., WAD.index(y_ + " omuzY")] += q * (x * i > 0)
+        q = .85 * g(y, 462, 34)  # kasık ve popo altı bacakla birlikte döner: öne eğilince şorttan dışarı çıkmaz
+        w *= (1 - q)[..., None]
+        for y_, i in (("R", -1), ("L", 1)):
+            w[..., WAD.index(y_ + " kalcaY")] += q * g(x * i, 0, 26)
     else:
         yan, tur = tur.split()
         if tur == "ayak":
-            w[..., WAD.index(yan + " ayak")] = 1
+            d = 1 if yan == "R" else -1  # parmak kökünden ilerisi parmak kemiğine bağlı: topuk kalkınca ayakkabı buradan kıvrılır
+            t = g((x + 94 * d) * -np.sin(np.radians(17)) * d + (P[..., 2] + 32) * np.cos(np.radians(17)), 66, 15)
+            w[..., WAD.index(yan + " ayak")], w[..., WAD.index(yan + " parmak")] = 1 - t, t
         elif tur == "kol":
             zincir(["gogus"] + [yan + " " + k for k in YAN[:7]], [(186, 20), (222, 30), (270, 32), (308, 15), (343, 15), (385, 34), (433, 9)])
         else:
@@ -713,7 +731,7 @@ def web(V, N, UV, J, W, atlas, parca):
     n = len(V)
     d = np.zeros(n, dtype=[("p", "<i2", 4), ("n", "i1", 4), ("u", "<u2", 2), ("j", "u1", 4), ("w", "u1", 4)])
     d["p"][:, :3] = np.round(V / OLCEK * 16)
-    d["p"][:, 3] = np.concatenate([np.full(r * c, BOLGE.get(ad, 0) if ad[:6] != "parmak" else (5 if int(ad[6:-1]) < 6 else 7) + (ad[-1] == "L")) for ad, r, c in parca])
+    d["p"][:, 3] = np.concatenate([np.full(r * c, BOLGE.get(ad, 0) if ad[:6] != "parmak" else (5 if int(ad[6:-1]) < 6 else 7 if int(ad[6:-1]) < 11 else 9) + (ad[-1] == "L")) for ad, r, c in parca])
     d["n"][:, :3] = np.round(N * 127)
     d["u"] = np.round(UV * 65535)
     d["j"] = J
