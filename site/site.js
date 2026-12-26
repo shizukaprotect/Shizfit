@@ -7,3 +7,8 @@ document.querySelectorAll("[data-uygulama]").forEach(a => a.addEventListener("cl
   e.preventDefault();
   const f = document.createElement("iframe"); f.src = a.href; f.title = "Shizfit"; t.replaceChildren(f); f.focus();
 }));
+/* indirme sayısı GitHub'dan okunur; okunamazsa ya da sıfırsa satır görünmez */
+fetch("https://api.github.com/repos/shizukaprotect/Shizfit/releases?per_page=100").then(r => r.ok ? r.json() : []).then(l => {
+  const n = l.flatMap(s => s.assets).filter(d => d.name === "Shizfit.apk").reduce((t, d) => t + d.download_count, 0), e = document.getElementById("sayac");
+  if (n > 0) { e.textContent = n.toLocaleString(document.documentElement.lang) + " " + e.dataset.ad; e.hidden = false; }
+}).catch(() => {});

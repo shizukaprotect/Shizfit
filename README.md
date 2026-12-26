@@ -6,6 +6,8 @@
 
 **[Try it in your browser](https://shizukaprotect.github.io/Shizfit/)**
 
+<img src="https://api.visitorbadge.io/api/visitors?path=shizukaprotect%2FShizfit&label=views&labelColor=%2316181f&countColor=%238b7dff&style=flat-square" alt="View count"> <a href="https://github.com/shizukaprotect/Shizfit/releases"><img src="https://img.shields.io/github/downloads/shizukaprotect/Shizfit/total?style=flat-square&label=downloads&labelColor=16181f&color=8b7dff" alt="Download count"></a>
+
 **Android 8+**  ·  **58 moves**  ·  **No extra libraries**  ·  **No internet permission**  ·  **GPL-3.0**
 
 [Screens](#screens) · [Highlights](#highlights) · [100 days](#100-days) · [Install](#install) · [Privacy](#privacy) · [Development](#development) · [License](#license) · [Releases](https://github.com/shizukaprotect/Shizfit/releases)

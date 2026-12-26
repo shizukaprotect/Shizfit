@@ -6,6 +6,8 @@
 
 **[Tarayıcıda dene](https://shizukaprotect.github.io/Shizfit/tr/)**
 
+<img src="https://api.visitorbadge.io/api/visitors?path=shizukaprotect%2FShizfit&label=g%C3%B6r%C3%BCnt%C3%BClenme&labelColor=%2316181f&countColor=%238b7dff&style=flat-square" alt="Görüntülenme sayısı"> <a href="https://github.com/shizukaprotect/Shizfit/releases"><img src="https://img.shields.io/github/downloads/shizukaprotect/Shizfit/total?style=flat-square&label=indirme&labelColor=16181f&color=8b7dff" alt="İndirme sayısı"></a>
+
 **Android 8+**  ·  **58 hareket**  ·  **Ek kütüphane yok**  ·  **İnternet izni yok**  ·  **GPL-3.0**
 
 [Ekranlar](#ekranlar) · [Öne çıkanlar](#one-cikanlar) · [100 gün](#100-gun) · [Kurulum](#kurulum) · [Gizlilik](#gizlilik) · [Geliştirme](#gelistirme) · [Lisans](#lisans) · [Sürümler](https://github.com/shizukaprotect/Shizfit/releases)
