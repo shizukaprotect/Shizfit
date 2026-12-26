@@ -73,8 +73,8 @@ def cizim(i=0, giy=0):
 def kapak(s):
     simge = base64.b64encode((KOK / "app/src/main/res/drawable-xxxhdpi/ic_on.png").read_bytes()).decode()
     on, ar = cizim(), cizim(2)
-    for ek, d in (("", ("100 days with the dumbbells", "you have at home. Shizu shows", "every move in 3D.", "58 MOVES IN 3D", "FITS YOUR TIME", "NO INTERNET", "Biceps curl", "Set 2 / 3 · 5 kg", "Your elbow doesn't move.")),
-                  ("-tr", ("Evdeki dambellerle 100 gün.", "Shizu her hareketi", "3D gösterir.", "58 HAREKET 3D", "SÜRENE UYAR", "İNTERNET İZNİ YOK", "Biceps curl", "Set 2 / 3 · 5 kg", "Dirseğin yerinden oynamasın."))):
+    for ek, d in (("", ("100 days with the dumbbells", "you have at home. Shizu shows", "every move in 3D.", "59 MOVES IN 3D", "FITS YOUR TIME", "NO INTERNET", "Biceps curl", "Set 2 / 3 · 5 kg", "Your elbow doesn't move.")),
+                  ("-tr", ("Evdeki dambellerle 100 gün.", "Shizu her hareketi", "3D gösterir.", "59 HAREKET 3D", "SÜRENE UYAR", "İNTERNET İZNİ YOK", "Biceps curl", "Set 2 / 3 · 5 kg", "Dirseğin yerinden oynamasın."))):
         hap = "".join(f'<span class="m" style="font-weight:700;font-size:27px;letter-spacing:.02em;padding:15px 28px;border-radius:99px;border:2px solid {c}88;color:{c};background:#0d1016">{t}</span>' for t, c in zip(d[3:6], ("#3ddc97", "#8f82ff", "#3fc1b0")))
         s.resim(f"""<div style="position:relative;width:2000px;height:880px;overflow:hidden">
         <div style="position:absolute;inset:0;left:760px;background:radial-gradient(60% 75% at 47% 44%,#6a5bd0,#2c2660 58%,#14122a)"></div>
@@ -154,8 +154,8 @@ def site(s):
 def paylas(s):
     """bağlantı paylaşılınca görünen banner"""
     u, ar = cizim(), cizim(2)
-    for ek, a, b, h in (("", "100 days with the dumbbells", "you have at home.", ("58 MOVES IN 3D", "FREE", "ANDROID + WEB")),
-                        ("-tr", "Evdeki dambellerle", "100 günlük program.", ("58 HAREKET 3D", "ÜCRETSİZ", "ANDROID + WEB"))):
+    for ek, a, b, h in (("", "100 days with the dumbbells", "you have at home.", ("59 MOVES IN 3D", "FREE", "ANDROID + WEB")),
+                        ("-tr", "Evdeki dambellerle", "100 günlük program.", ("59 HAREKET 3D", "ÜCRETSİZ", "ANDROID + WEB"))):
         hap = "".join(f'<span class="m" style="font-weight:700;font-size:20px;padding:11px 20px;border-radius:99px;border:2px solid {c}88;color:{c};background:#0d1016">{t}</span>' for t, c in zip(h, ("#3ddc97", "#8f82ff", "#3fc1b0")))
         s.resim(f"""<div style="position:relative;width:1200px;height:630px;overflow:hidden">
         <div style="position:absolute;inset:0;left:420px;background:radial-gradient(62% 80% at 56% 46%,#6a5bd0,#2c2660 60%,#14122a)"></div>

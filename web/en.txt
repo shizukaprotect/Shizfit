@@ -88,7 +88,6 @@ Bildirimlere izin ver => Allow notifications
 Bu web önizlemesi hatırlatma gönderemez. Günlük bildirim Android uygulamasında çalışır. => This web preview cannot send reminders. Daily notifications work in the Android app.
 aria-label="${GUN[i]} saati" => aria-label="${GUN[i]} time"
 <span class="alt">Boş gün</span> => <span class="alt">Rest day</span>
-aria-label="${GUN[i]} çalışması" => aria-label="${GUN[i]} workout"
 İlk açık günün saatini hepsine uygula => Use the first active day's time for all
 <h2 class="et">Antrenman</h2> => <h2 class="et">Workout</h2>
 Sesli sayım => Voice counting
@@ -154,7 +153,7 @@ aria-label="Seti artır" => aria-label="More sets"
 Bu günde hareket yok. Aşağıdan ekle. => No moves on this day. Add some below.
 ${ik.art}Hareket ekle => ${ik.art}Add a move
 Bu günü başlat => Start this day
-Bu listeyi tüm “${TEMA[duz.tema].kisa}” günlerine uygula => Use this list for all “${TEMA[duz.tema].kisa}” days
+Bu listeyi tüm “${temaAd(duz.tema)}” günlerine uygula => Use this list for all “${temaAd(duz.tema)}” days
 Önerilen programa dön => Back to the suggested plan
 Uygun başka hareket yok. => No other suitable move.
 <h2>Önce doktora danış</h2> => <h2>Ask a doctor first</h2>
@@ -201,9 +200,9 @@ Kalan günlerde kısa esneme var. => The other days have short stretching.
 Bir antrenman ne kadar sürsün? => How long should a workout be?
 [x, x + " dk"] => [x, x + " min"]
 Hatırlatma saati => Reminder time
-aria-label="Adım ${a + 1} / 5" => aria-label="Step ${a + 1} / 5"
+aria-label="Adım ${a + 1} / 6" => aria-label="Step ${a + 1} / 6"
 "Programımı oluştur" : a === 3 ? "Okudum, devam" : "Devam" => "Create my plan" : a === 3 ? "I've read it, continue" : "Continue"
-a ? "Geri" : "Vazgeç" => a ? "Back" : "Cancel"
+a > sih.bas ? "Geri" : "Vazgeç" => a > sih.bas ? "Back" : "Cancel"
 Programın hazır. => Your plan is ready.
 ${r.l.length} hareket, yaklaşık ${r.dk} dk => ${r.l.length} moves, about ${r.dk} min
 Bu gün en kısa ${r.dk} dakikaya iniyor. => This day can't get shorter than ${r.dk} minutes.
@@ -304,9 +303,55 @@ Program baştan başlasın mı? => Restart the plan?
 Tamamlanan günler silinir. Kilo ve tekrar hedeflerin, saatlerin kalır.", "Baştan başla" => Completed days are deleted. Your weights, rep targets and times stay.", "Restart"
 Yerine ne gelsin? => What should replace it?
 hSec("Hareket ekle" => hSec("Add a move"
-Tüm ${TEMA[duz.tema].kisa} günleri güncellendi. => All ${TEMA[duz.tema].kisa} days updated.
+Tüm ${temaAd(duz.tema)} günleri güncellendi. => All ${temaAd(duz.tema)} days updated.
 Ana ekranda boş yere basılı tut, Widget'lar içinden Shizfit'i seç. => Long-press an empty spot on the home screen and pick Shizfit under Widgets.
 Shizu yeni kıyafetini giydi. => Shizu is wearing the new outfit.
 KIYAFET[v].ad + " giyildi." => "Now wearing: " + KIYAFET[v].ad
 " " + t.value + " için hatırlatma kuruldu." => " reminder set for " + t.value + "."
 H[id].ad + " geri eklendi." => H[id].ad + " is back in the plan."
+"Tüm vücut programı" => "Full body program"
+"Bölge programı" => "Body part program"
+"Kendi programın" => "Your own program"
+"Hangi gün neyi çalışacağını sen seçtin." => "You chose what to train on each day."
+"Bütün vücut dengeli çalışır." => "Your whole body is trained evenly."
+Haftamı düzenle => Edit my week
+Programı değiştir => Change program
+` · ${h.l.length} hareket` : "") : "Boş gün" => ` · ${h.l.length} moves` : "") : "Rest day"
+>Değiştir</span></button>`).join => >Change</span></button>`).join
+ iki gün üst üste.</b> Kasın toparlanması için araya bir gün koy. =>  two days in a row.</b> Put a day in between so the muscle can recover.
+<h1>Haftam</h1><p class="alt">Güne dokun, o gün neyi çalışacağını seç. => <h1>My week</h1><p class="alt">Tap a day and choose what to train.
+8px 0 0">Güne dokun, o gün neyi çalışacağını seç. => 8px 0 0">Tap a day and choose what to train.
+Hangi bölge? => Which body part?
+Bir güne en fazla üç bölge. => Up to three body parts a day.
+Ya da hazır bir gün => Or a ready-made day
+"Senin seçtiğin hareketler" => "Moves you picked"
+"Programın seçtiği hareketler" => "Moves the program picked"
+aria-label="Yukarı taşı" => aria-label="Move up"
+Hareketleri program seçsin => Let the program pick the moves
+Hareketleri kendim seçeyim => I'll pick the moves myself
+Tekrar ve kilo hedeflerini program yazmaya devam eder. => The program still sets your rep and weight targets.
+Hareketleri program seçer. İstersen kurulumdan sonra Program bölümünden kendin seçersin. => The program picks the moves. After setup you can pick your own in the Program tab.
+ hareket seçili =>  moves selected
+Uygun hareket yok. => No suitable move.
+Neyi çalışmak istiyorsun? => What do you want to train?
+"Seçtiğim bölgeler" => "Body parts I choose"
+"Kendi programım" => "My own program"
+["genel", "Tüm vücut"] => ["genel", "Full body"]
+"Program bütün vücudu dengeli çalıştırır. Kararsızsan bunu seç." => "The program trains your whole body evenly. Pick this if you're not sure."
+"Yalnızca seçtiğin bölgeler çalışır. Program onları haftaya dağıtır." => "Only the body parts you choose are trained. The program spreads them over the week."
+"Hangi gün neyi çalışacağını sen seçersin. Örnek: bir gün kol, bir gün karın, bir gün bacak." => "You choose what to train on each day. Example: arms one day, abs one day, legs one day."
+Hangi bölgeler? => Which body parts?
+Tek bölge haftada en çok üç gün gelir, kas arada dinlenir. Uzun vadede başka bölge de eklemen dengeyi korur. => A single body part comes up to three days a week so the muscle can rest. Adding another one later keeps you balanced.
+Dambel olmadan sırt, omuz ve kol için az hareket var. Kalan yer gövde hareketleriyle dolar. => Without a dumbbell there are few moves for back, shoulders and arms. The rest is filled with core moves.
+<span>${i + 1}. gün</span> => <span>Day ${i + 1}</span>
+"Bir güne en fazla üç bölge sığar." => "A day fits up to three body parts."
+"En az bir hareket kalmalı." => "At least one move must stay."
+"Bir güne en fazla 12 hareket sığar." => "A day fits up to 12 moves."
+"En az bir bölge seç." => "Choose at least one body part."
+` · yaklaşık ${dk(planHam( => ` · about ${dk(planHam(
+i, l ? 1 : 0), n)} dk` => i, l ? 1 : 0), n)} min`
+data-gt="bos" aria-pressed="${!h.on}">Boş gün => data-gt="bos" aria-pressed="${!h.on}">Rest day
+<span class="alt" style="font-weight:400">dambel gerekir => <span class="alt" style="font-weight:400">needs a dumbbell
+<h1>Hareket ekle</h1> => <h1>Add moves</h1>
+<button class="btn" style="margin-top:20px" data-kapat="1">Tamam => <button class="btn" style="margin-top:20px" data-kapat="1">Done
+<button class="btn" data-kapat="1">Tamam => <button class="btn" data-kapat="1">Done

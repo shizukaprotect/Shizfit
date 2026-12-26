@@ -8,7 +8,7 @@
 
 <img src="https://api.visitorbadge.io/api/visitors?path=shizukaprotect%2FShizfit&label=g%C3%B6r%C3%BCnt%C3%BClenme&labelColor=%2316181f&countColor=%238b7dff&style=flat-square" alt="Görüntülenme sayısı"> <a href="https://github.com/shizukaprotect/Shizfit/releases"><img src="https://img.shields.io/github/downloads/shizukaprotect/Shizfit/total?style=flat-square&label=indirme&labelColor=16181f&color=8b7dff" alt="İndirme sayısı"></a>
 
-**Android 8+**  ·  **58 hareket**  ·  **Ek kütüphane yok**  ·  **İnternet izni yok**  ·  **GPL-3.0**
+**Android 8+**  ·  **59 hareket**  ·  **Ek kütüphane yok**  ·  **İnternet izni yok**  ·  **GPL-3.0**
 
 [Ekranlar](#ekranlar) · [Öne çıkanlar](#one-cikanlar) · [100 gün](#100-gun) · [Kurulum](#kurulum) · [Gizlilik](#gizlilik) · [Geliştirme](#gelistirme) · [Lisans](#lisans) · [Sürümler](https://github.com/shizukaprotect/Shizfit/releases)
 
@@ -37,7 +37,7 @@ yapabildiğini sorar, setlerini ona göre yazar, sonuçlarına göre her gün ye
   <tr>
     <td align="center" width="33%"><img src="docs/assets/readme/app-ayarla-tr.png" alt="20 dakikaya göre kısalan liste"><br><b>Antrenmanı ayarla</b><br><sub>Kaç dakikan varsa</sub></td>
     <td align="center" width="33%"><img src="docs/assets/readme/app-gelisim-tr.png" alt="Gün, set ve toplam kilo"><br><b>Gelişim</b><br><sub>Rekorlar, testler</sub></td>
-    <td align="center" width="33%"><img src="docs/assets/readme/app-hareketler-tr.png" alt="Hareket kitaplığı"><br><b>58 hareket</b><br><sub>Kas grubuna göre</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/readme/app-hareketler-tr.png" alt="Hareket kitaplığı"><br><b>59 hareket</b><br><sub>Kas grubuna göre</sub></td>
   </tr>
 </table>
 
@@ -49,9 +49,14 @@ yapabildiğini sorar, setlerini ona göre yazar, sonuçlarına göre her gün ye
 
 <img src="docs/assets/readme/highlights-tr.jpg" width="100%" alt="Doğru ve yanlış. Yakın plan. Antrenmanı ayarla. Kıyafeti kazan.">
 
+**Programın**
+
+- **Tüm vücut ya da yalnızca seçtiğin bölgeler.** Kurulumda neyi çalışmak istediğini sorar, bölgeleri haftaya dağıtır, aynı bölgeyi iki gün üst üste koymaz.
+- **Kendi programını yap.** Bir gün kol, bir gün karın, bir gün bacak. Güne üç bölgeye kadar sığar, hareketleri de kendin seçebilirsin.
+
 **Antrenman**
 
-- **Doğru ve yanlış yan yana.** 38 harekette Shizu sık yapılan hatayı da canlandırır. Püf noktaları ve hatalar 58 hareketin hepsinde yazar.
+- **Doğru ve yanlış yan yana.** 39 harekette Shizu sık yapılan hatayı da canlandırır. Püf noktaları ve hatalar 59 hareketin hepsinde yazar.
 - **Sayar ve konuşur.** Tekrarı, süreyi ve dinlenmeyi sesli sayar. Dinlenme bitince ekran kapalıyken de telefonu titretir.
 - **Bu hareket ağrıttı.** Neresinin ağrıdığını sorar, yerine uygun hareketi koyar: sadece bugün ya da bundan sonra.
 - **Yarım kalırsa** kaldığın setten devam edersin.

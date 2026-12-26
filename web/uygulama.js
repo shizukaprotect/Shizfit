@@ -13,13 +13,20 @@ const DUZEN = {
 };
 const YAG = { 3: ["tum", "top", "kond", "top", "tum", "top", "top"], 4: ["ust", "alt", "top", "tum", "kond", "top", "top"], 5: ["itis", "cekis", "bacak", "top", "tum", "kond", "top"], 6: DUZEN[6] };
 const bas = () => ({ v: 2, log: [], hafta: DUZEN[5].map(t => ({ on: 1, t: "19:00", tema: t })), ov: {}, tOz: {}, ex: {}, testler: [], ses: 1, dinK: 1, hazir: 0,
-  p: { hedef: "kas", dam: [{ kg: 5, ad: 1 }], test: { P: 10, S: 20, K: 30, O: 10, R: 12, kg: 5 }, bel: 0, gun: 5, sure: 45 } });
+  p: { hedef: "kas", prog: "genel", bol: [], dam: [{ kg: 5, ad: 1 }], test: { P: 10, S: 20, K: 30, O: 10, R: 12, kg: 5 }, bel: 0, gun: 5, sure: 45 } });
 N("dil", DIL);
 let S = bas();
 try {
   const r = (APK && N("load")) || localStorage.getItem("fistik100");
   if (r) { const e = JSON.parse(r); if (e.v === 2) S = Object.assign(bas(), e); else if (e.hafta) e.hafta.forEach((h, i) => S.hafta[i].t = h.t); }
 } catch (e) {}
+/* birleşik bölge günleri kayıttan okununca yeniden kurulur; tanınmayan gün dinlenmeye döner */
+function temalar(v) {
+  v.hafta.forEach(h => { if (!temaKur(h.tema)) h.tema = "top"; if (h.l && !Array.isArray(h.l)) delete h.l; if (h.l) { h.l = h.l.filter(x => x && Object.prototype.hasOwnProperty.call(H, x.id)).map(x => ({ id: x.id, s: Math.min(8, Math.max(1, Math.round(+x.s) || 3)) })); if (!h.l.length) delete h.l; } });
+  v.log.forEach(x => temaKur(x.t)); for (const k in v.ov) temaKur(v.ov[k].tema); for (const k in v.tOz) temaKur(k); if (v.yarim) temaKur(v.yarim.tema);
+  v.p.bol = Array.isArray(v.p.bol) ? BOL.filter(b => v.p.bol.includes(b)) : []; if (!["genel", "bolge", "kendi"].includes(v.p.prog) || (v.p.prog === "bolge" && !v.p.bol.length)) v.p.prog = "genel";
+}
+temalar(S);
 const sakla = () => { const j = JSON.stringify(S); try { localStorage.setItem("fistik100", j); } catch (e) {} N("save", j); };
 const kaydet = () => { sakla(); kur(); };
 /* ---------- Yedek ---------- */
@@ -34,12 +41,12 @@ function yedekOku(m) {
     const r = {}; for (const k of Object.keys(o)) { if (!/^\w{1,24}$/.test(k) || k === "__proto__") throw 0; r[k] = duz(o[k], d + 1); } return r;
   };
   try {
-    if (m.length > 2e6) return null; const e = JSON.parse(m), v = duz(e.shizfit === 1 && e.veri), t = x => x in TEMA, h = x => x && x.id in H;
+    if (m.length > 2e6) return null; const e = JSON.parse(m), v = duz(e.shizfit === 1 && e.veri), t = temaKur, h = x => x && x.id in H;
     if (v.v !== 2 || !Array.isArray(v.log) || v.log.length > 100 || !Array.isArray(v.hafta) || v.hafta.length !== 7 || !v.hafta.every(x => t(x.tema) && /^\d\d:\d\d$/.test(x.t)) || !v.p || !Array.isArray(v.p.dam) || !v.p.test) return null;
     if (!v.log.every(x => t(x.t) && /^\d{4}-\d\d-\d\d$/.test(x.d))) return null;
     for (const x of v.log) x.l = (x.l || []).filter(h); for (const k in v.ex || {}) if (!(k in H)) delete v.ex[k];
     for (const k in v.ov || {}) { if (!t(v.ov[k].tema)) delete v.ov[k]; else v.ov[k].l = v.ov[k].l.filter(h); } for (const k in v.tOz || {}) { if (!t(k)) delete v.tOz[k]; else v.tOz[k] = v.tOz[k].filter(h); }
-    return Object.assign(bas(), v);
+    const y = Object.assign(bas(), v); temalar(y); return y;
   } catch (x) { return null; }
 }
 window.onYedek = m => {
@@ -82,7 +89,7 @@ const yasakli = (id, n) => !!((S.yasak && S.yasak[id]) || (S.yasakG && S.yasakG.
 const BOLGE = [["omuz", "Omuz"], ["bilek", "Dirsek, bilek"], ["bel", "Bel"], ["diz", "Diz"], ["baska", "Başka"]];
 /* bölgeyi zorlayan hareketler: o bölge ağrıdığında yerine bunlar gelmez */
 const ZORLAR = {
-  omuz: "sinav dizsinav elmas pike fly omuzpres yanacis tersacis pullover renegade yanplank plank dagci omuzdokun thruster burpee yerpres tricepsust swing jack kobra superman kuskopek",
+  omuz: "sinav dizsinav elmas pike fly omuzpres onekaldir yanacis tersacis pullover renegade yanplank plank dagci omuzdokun thruster burpee yerpres tricepsust swing jack kobra superman kuskopek",
   bilek: "sinav dizsinav elmas pike tricepsust kickback curl hammer renegade dagci omuzdokun burpee kobra kedi kuskopek yerpres omuzpres thruster",
   bel: "ciftrow tersacis kickback rdl tekrdl swing burpee rustwist bacakkaldir bisiklet tersmekik superman renegade ziplama hollow thruster goblet kobra",
   diz: "squat goblet sumo lunge split thruster burpee ziplama jack yuksekdiz cocuk kalcafleks tekrdl swing"
@@ -123,11 +130,11 @@ function aday(p, n, gor) {
 }
 function setN(n) { let s = [3, 3, 4, 4][evre(n)] + (S.p.hedef === "guc" && evre(n) ? 1 : 0) - (S.p.sure <= 20 ? 1 : 0) - (hafif(n) ? 1 : 0); return Math.max(2, s); }
 const plan = (n, tema, g) => ayikla(planHam(n, tema, g), n);
-function planHam(n, tema, g = 0) {
-  const o = S.ov[n]; if (o && o.tema === tema) return o.l.map(x => ({ ...x }));
+function planHam(n, tema, g = 0, ozel = 1) {
+  const o = ozel && S.ov[n]; if (o && o.tema === tema) return o.l.map(x => ({ ...x }));
   if (tema === "test") { const T = S.p.test, l = [T.P < 6 ? "dizsinav" : "sinav"]; if (damlar().length) l.push("tekkolrow", "omuzpres"); l.push("squat", "plank"); return l.map(id => ({ id, s: 1, m: 0, kg: H[id].d ? T.kg : 0, test: 1 })); }
   if (tema === "top") { const L = ["kedi", "kalcafleks", "arkabacak", "donus", "kuskopek", "dizgogus", "kobra", "pelvik"], k = n % 4; return ["kedi", ...[1, 2, 3, 4].map(i => L[1 + (k + i) % 7]), "cocuk"].map(id => ({ id, s: 1, m: H[id].tur === "sure" ? 30 : 10, kg: 0, mob: 1 })); }
-  const ev = evre(n), gor = new Set(), l = [], oz = S.tOz[tema];
+  const ev = evre(n), gor = new Set(), l = [], hf = S.hafta[g], oz = ozel && ((hf && hf.tema === tema && hf.l) || S.tOz[tema]);
   if (tema === "kond") {
     TEMA.kond.s.forEach((p, i) => { const c = aday(p, n, gor); if (!c.length || l.length >= (S.p.sure <= 20 ? 4 : 5)) return; const id = c[(ev + i) % Math.min(c.length, 3)]; gor.add(id); l.push({ id, s: [3, 3, 4, 5][ev] - (hafif(n) || S.p.sure <= 20 ? 1 : 0), m: [30, 35, 40, 45][ev], kg: ex(id).kg, sn: 1 }); });
     return l;
@@ -136,7 +143,8 @@ function planHam(n, tema, g = 0) {
   else {
     const kac = S.hafta.slice(0, g).filter(h => h.on && h.tema === tema).length;
     const koy1 = (p, i) => { const c = aday(p, n, gor); if (!c.length) return; const id = c[(ev + kac) % c.length]; gor.add(id); l.push(kalem(id, n, i < 3 ? setN(n) : Math.min(3, setN(n)))); };
-    TEMA[tema].s.forEach(koy1); for (const p of ["yit2", "squat", "kA", "kC", "bel", "tekb"]) if (l.length < 5) koy1(p, l.length);
+    TEMA[tema].s.forEach(koy1); const bl = bolgeler(tema).length; // bölge gününe başka bölge karışmaz: az hareket varsa yakın kalıplarla dörde tamamlanır
+    for (const p of bl ? TEMA[tema].ek || [] : ["yit2", "squat", "kA", "kC", "bel", "tekb"]) if (l.length < (bl ? 4 : 5)) koy1(p, l.length);
     // süreye sığdır
     for (let i = l.length - 1; i >= 0 && dk(l, n) > S.p.sure * 1.08; i--) l[i].s = Math.max(2, l[i].s - 1);
     while (l.length > 3 && dk(l, n) > S.p.sure * 1.08) l.pop();
@@ -230,6 +238,7 @@ const ik = {
   har: I('<path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/>'), saat: I('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 3 2.5 5.500M19 3l2.500 2.500"/>'),
   x: I('<path d="M6 6l12 12M18 6 6 18"/>'), oyn: I('<path d="M8 5v14l11-7z" fill="currentColor"/>'), dur: I('<path d="M8 5v14M16 5v14" stroke-width="4"/>'),
   ileri: I('<path d="M6 5v14l9-7zM18 5v14"/>'), geri: I('<path d="M18 5v14l-9-7zM6 5v14"/>'), ses: I('<path d="M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>'), sus: I('<path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/>'),
+  yukari: I('<path d="M12 19V5M6 11l6-6 6 6"/>'), tik: I('<path d="m5 13 4 4L19 7"/>'),
   sil: I('<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>'), art: I('<path d="M12 5v14M5 12h14"/>'), degis: I('<path d="M4 8h13l-3-3M20 16H7l3 3"/>'), graf: I('<path d="M5 20V11M12 20V4M19 20v-6"/>')
 };
 
@@ -354,6 +363,7 @@ function ciz(basa) {
 const tarih = d => d.toLocaleDateString("tr-TR", { day: "numeric", month: "long" });
 const anah = (ac, ad, k, v = 1) => `<button class="an" role="switch" aria-checked="${!!ac}" aria-label="${ad}" data-${k}="${v}"><i></i></button>`;
 const secim = (k, L, v) => `<div class="sec">${L.map(([d, a]) => `<button data-${k}="${d}" aria-pressed="${String(d) === String(v)}">${a}</button>`).join("")}</div>`;
+const gr = ["Tümü", "Göğüs", "Sırt", "Omuz", "Kol", "Bacak ve kalça", "Karın", "Karın çukuru", "Bel gücü", "Bel rahatlatma", "Kondisyon", "Esneme"];
 const SAYFA = {
   bugun() {
     const n = S.log.length + 1, g = hg(new Date()), h = S.hafta[g], bit = bugunBitti(), s = seri();
@@ -369,7 +379,7 @@ const SAYFA = {
     ${guc(l) || tema === "test" ? `<p class="alt" style="padding:12px 16px;background:var(--well);border-top:1px solid var(--line)">${tema === "test" ? "Her hareketten bir set, formun bozulana kadar. Sonuçlar hedeflerini yeniler." : `Başta 3 dakika ısınma, sonda soğuma var.${l[0].sn ? ` Hareketler sırayla yapılır, ${l[0].s} tur.` : ""}${l.some(x => x.art) ? " + işaretli son sette formun bozulana kadar devam et." : ""}`}</p>` : ""}</div>`;
   },
   program() {
-    const tk = takvim(), n = S.log.length + 1; let o = `<p class="alt" style="margin:0 2px">Her satır bir hafta. Her 4. hafta hafiftir, vücut o hafta toparlanır. Güne dokunup düzenleyebilirsin.</p>`;
+    const tk = takvim(), n = S.log.length + 1; let o = `<div class="kart1 pad"><h2>${{ genel: "Tüm vücut programı", bolge: "Bölge programı", kendi: "Kendi programın" }[S.p.prog]}</h2><p class="alt" style="margin:3px 0 14px">${S.p.prog === "bolge" ? S.p.bol.map(b => TEMA[b].kisa).join(", ") : S.p.prog === "kendi" ? "Hangi gün neyi çalışacağını sen seçtin." : "Bütün vücut dengeli çalışır."}</p><div class="ikili"><button class="btn iki" data-haftam="1">Haftamı düzenle</button><button class="btn iki" data-bolsec="1">Programı değiştir</button></div></div><p class="alt" style="margin:0 2px">Her satır bir hafta. Her 4. hafta hafiftir, vücut o hafta toparlanır. Güne dokunup düzenleyebilirsin.</p>`;
     for (const e of EVRE) {
       o += `<section class="evre kart1 pad"><header><h2>${e.ad}</h2><span class="alt">${e.not} · ${e.b}–${e.s}</span></header><div class="gunler">`;
       for (let i = e.b; i <= e.s; i++) { const L = S.log[i - 1], t = L ? L.t : tk[i].tema; o += `<button class="gun ${L ? "bitti" : i === n ? "simdi" : t === "test" ? "test" : hafif(i) || t === "top" ? "hafif" : ""}" data-gun="${i}" aria-label="Gün ${i}, ${TEMA[t].ad}${L ? ", tamamlandı" : ""}"><b>${i}</b><span>${TEMA[t].kisa}</span></button>`; }
@@ -378,7 +388,7 @@ const SAYFA = {
     return o;
   },
   hareket() {
-    const gr = ["Tümü", "Göğüs", "Sırt", "Omuz", "Kol", "Bacak ve kalça", "Karın", "Karın çukuru", "Bel gücü", "Bel rahatlatma", "Kondisyon", "Esneme"], L = Object.keys(H).filter(k => filtre === "Tümü" || H[k].grup === filtre);
+    const L = Object.keys(H).filter(k => filtre === "Tümü" || H[k].grup === filtre);
     return `<p class="alt" style="margin:0 2px">${Object.keys(H).length} hareket. Pembe yanan yer, o harekette çalışan kas.</p>
     <div class="cipler">${gr.map(g => `<button class="cip" data-fil="${g}" aria-pressed="${g === filtre}">${grupAd(g)}</button>`).join("")}</div>
     <div class="kartlar">${L.map(k => `<button class="kart" data-har="${k}">${img(k).replace("kucuk", "")}<b>${H[k].ad}</b><span>${H[k].kas.slice(0, 2).join(", ")}${mod(k).var ? "" : " · dambel gerekir"}</span></button>`).join("")}</div>`;
@@ -398,7 +408,7 @@ const SAYFA = {
     return `<div class="kart1"><button class="satir" data-prof="1"><span><b>Dambellerin ve seviyen</b><span class="alt">${damlar().map(d => kgY(d.kg) + (d.ad > 1 ? " çift" : " tek")).join(", ") || "Dambel yok"} · şınav ${p.test.P} · ${p.sure} dk</span></span><span class="sag">Değiştir</span></button></div>
     <div class="basl"><h2 class="et">Haftam ve hatırlatma</h2></div>
     ${APK ? (izin === "denied" ? `<div class="uyari"><b>Bildirim izni kapalı.</b> Hatırlatma gelmesi için izin ver.<button class="btn" style="margin-top:10px" data-izin="1">Bildirimlere izin ver</button></div>` : "") : `<div class="uyari">Bu web önizlemesi hatırlatma gönderemez. Günlük bildirim Android uygulamasında çalışır.</div>`}
-    <div class="kart1">${S.hafta.map((h, i) => `<div class="hgun ${h.on ? "" : "kapali"}">${anah(h.on, GUN[i], "ac", i)}<span class="ad">${GUN[i]}</span>${h.on ? `<input type="time" id="saat${i}" data-saat="${i}" value="${h.t}" aria-label="${GUN[i]} saati">` : `<span class="alt">Boş gün</span>`}${h.on ? `<span></span><select id="tema${i}" data-tm="${i}" style="grid-column:2/4" aria-label="${GUN[i]} çalışması">${Object.keys(TEMA).filter(t => !TEMA[t].gizli).map(t => `<option value="${t}" ${t === h.tema ? "selected" : ""}>${TEMA[t].ad}</option>`).join("")}</select>` : ""}</div>`).join("")}</div>
+    <div class="kart1">${S.hafta.map((h, i) => `<div class="hgun ${h.on ? "" : "kapali"}">${anah(h.on, GUN[i], "ac", i)}<span class="ad">${GUN[i]}</span>${h.on ? `<input type="time" id="saat${i}" data-saat="${i}" value="${h.t}" aria-label="${GUN[i]} saati">` : `<span class="alt">Boş gün</span>`}${h.on ? `<span></span><button class="temab" data-gsec="${i}">${gunOzet(h)}</button>` : ""}</div>`).join("")}</div>
     <button class="btn cizgili" data-esit="1">İlk açık günün saatini hepsine uygula</button>
     <div class="basl"><h2 class="et">Antrenman</h2></div><div class="kart1 pad"><div class="ayar"><div>Sesli sayım</div>${anah(S.ses, "Sesli sayım", "sesac")}</div>${APK ? `<div class="ayar"><div>Dinlenme bitince titret<br><span class="alt">Ekran kapalıyken de çalışır</span></div>${anah(S.dinU !== 0, "Dinlenme bitince titret", "dinu")}</div>` : ""}
     <h3 style="margin:6px 0 9px">Dinlenme süreleri</h3>${secim("dink", [[.75, "Kısa"], [1, "Normal"], [1.3, "Uzun"]], S.dinK)}
@@ -447,22 +457,49 @@ function gunAc(n) {
   <div class="altt"><div class="say"><button data-d="${i},s,-1" aria-label="Seti azalt">−</button><output>${x.s}<small>${x.sn ? "tur" : "set"}</small></output><button data-d="${i},s,1" aria-label="Seti artır">+</button></div><div class="say"><button data-d="${i},m,-1" aria-label="Azalt">−</button><output>${x.m}<small>${H[x.id].tur === "sure" || x.sn ? "sn" : "tekrar"}</small></output><button data-d="${i},m,1" aria-label="Artır">+</button></div></div></div>`).join("") || "<p style='padding:20px 16px'>Bu günde hareket yok. Aşağıdan ekle.</p>"}</div>
   ${oku ? "" : `<button class="btn iki" style="margin-top:16px" data-ekle="1">${ik.art}Hareket ekle</button>`}
   ${bg && duz.l.length ? `<button class="btn" style="margin-top:10px" data-basla="${n}" data-tema="${duz.tema}" data-g="${t.g}">${ik.oyn}Bu günü başlat</button>` : ""}
-  ${oku || ["top", "kond"].includes(duz.tema) ? "" : `<button class="btn cizgili" style="margin-top:10px" data-hepsi="1">Bu listeyi tüm “${TEMA[duz.tema].kisa}” günlerine uygula</button>`}${oku ? "" : `<button class="btn cizgili" style="margin-top:10px" data-varsay="1">Önerilen programa dön</button>`}</div>`);
+  ${oku || ["top", "kond"].includes(duz.tema) ? "" : `<button class="btn cizgili" style="margin-top:10px" data-hepsi="1">Bu listeyi tüm “${temaAd(duz.tema)}” günlerine uygula</button>`}${oku ? "" : `<button class="btn cizgili" style="margin-top:10px" data-varsay="1">Önerilen programa dön</button>`}</div>`);
 }
 const duzKay = () => { S.ov[duz.n] = { tema: duz.tema, l: duz.l }; kaydet(); };
 const yeniK = id => { const a = duz.l[0]; return a && a.sn ? { id, s: a.s, m: a.m, kg: ex(id).kg, sn: 1 } : duz.tema === "top" ? { id, s: 1, m: H[id].tur === "sure" ? 30 : 10, kg: 0, mob: 1 } : kalem(id, duz.n, 3); };
 const hSec = (b, L, k) => ac(`<div class="yb"><h1>${b}</h1>${kbtn}</div><div class="ic" style="padding-bottom:24px"><div class="kart1">${L.map(id => `<button class="satir" data-${k}="${id}">${img(id)}<span><b>${H[id].ad}</b><span class="alt">${grupAd(H[id].grup)} · ${H[id].kas[0]}</span></span><span class="sag">${ik.art}</span></button>`).join("") || "<p class='pad'>Uygun başka hareket yok.</p>"}</div></div>`);
 const GUVEN = `<h2>Önce doktora danış</h2><p style="margin-top:6px">Aşağıdakilerden biri varsa egzersize başlama:</p>${lis(["Bacakta güç kaybı, uyuşma ya da ayağın takılması", "İdrar veya dışkı kontrolünde değişiklik, kasık çevresinde uyuşma (acil servise git)", "Düşme veya kaza sonrası başlayan ağrı", "Ateş, sebepsiz kilo kaybı, gece uyandıran ağrı", "Hamilelik, yeni ameliyat, bilinen fıtık veya kemik erimesi"])}<h2 style="margin-top:18px">Çalışırken</h2>${lis(["Hafif zorlanma normal. Keskin ya da bacağa yayılan ağrıda dur.", "Nefesini tutma.", "Karın hareketleri kası güçlendirir, tek başına bölgesel yağ yakmaz."])}<p class="alt" style="margin-top:14px">Bu uygulama genel bilgi verir, tanı veya tedavi yerine geçmez.</p>`;
+/* ---------- Kendi programı: haftanın her gününe bölge, istenirse hareket seçilir ----------
+   Kurulum sırasında sih.h, sonrasında doğrudan S.hafta düzenlenir */
+let gs = null, pf = "";
+const temaAd = t => TEMA[t].cok ? TEMA[t].ad : TEMA[t].kisa, HF = () => sih ? sih.h : S.hafta, gucT = t => !["top", "kond"].includes(t);
+const gunOzet = h => h.on ? TEMA[h.tema].ad + (h.l ? ` · ${h.l.length} hareket` : "") : "Boş gün";
+function haftaHtml() {
+  const h = HF(), u = ustUste(h);
+  return `<div class="kart1" style="margin-top:12px">${h.map((x, i) => `<button class="satir gunb" data-gsec="${i}"><span><b>${GUN[i]}</b><span class="alt">${gunOzet(x)}</span></span><span class="sag">Değiştir</span></button>`).join("")}</div>${u ? `<div class="uyari" style="margin-top:12px"><b>${TEMA[u].kisa} iki gün üst üste.</b> Kasın toparlanması için araya bir gün koy.</div>` : ""}`;
+}
+const haftaAc = () => ac(() => `<div class="yb"><div><h1>Haftam</h1><p class="alt">Güne dokun, o gün neyi çalışacağını seç.</p></div>${kbtn}</div><div class="ic" style="padding-bottom:28px">${haftaHtml()}</div>`);
+const gunNo = () => Math.min(100, S.log.length + 1);
+const oneri = i => ayikla(planHam(gunNo(), S.hafta[i].tema, i, 0), gunNo());
+function gunSecHtml() {
+  const i = gs, h = HF()[i], R = h.on ? bolgeler(h.tema) : [], l = h.l, guclu = !sih && h.on && gucT(h.tema), o = guclu ? l || oneri(i) : [], n = gunNo();
+  return `<div class="yb"><div><h1>${GUN[i]}</h1><p class="alt">${gunOzet(h)}${o.length ? ` · yaklaşık ${dk(planHam(TESTGUN.includes(n) ? n + 1 : n, h.tema, i, l ? 1 : 0), n)} dk` : ""}</p></div>${kbtn}</div><div class="ic" style="padding-bottom:28px">
+  <h3 style="margin-bottom:4px">Hangi bölge?</h3><p class="alt" style="margin-bottom:10px">Bir güne en fazla üç bölge.</p><div class="sec uclu">${BOL.map(b => `<button data-gb="${b}" aria-pressed="${R.includes(b)}">${TEMA[b].kisa}</button>`).join("")}</div>
+  <h3 style="margin:20px 0 10px">Ya da hazır bir gün</h3><div class="sec">${["tum", "ust", "alt", "itis", "cekis", "kond", "top"].map(t => `<button data-gt="${t}" aria-pressed="${!!h.on && h.tema === t}">${["itis", "cekis"].includes(t) ? TEMA[t].kisa : TEMA[t].ad}</button>`).join("")}<button data-gt="bos" aria-pressed="${!h.on}">Boş gün</button></div>
+  ${guclu ? `<div class="basl" style="margin:22px 2px 6px"><h2 class="et">${l ? "Senin seçtiğin hareketler" : "Programın seçtiği hareketler"}</h2></div><div class="kart1">${l ? l.map((x, j) => `<div class="duzen"><div class="ust" style="margin:0"><button data-har="${x.id}" aria-label="${H[x.id].ad} hareketini izle">${img(x.id)}</button><b>${H[x.id].ad}${mod(x.id).var ? "" : `<br><span class="alt" style="font-weight:400">dambel gerekir</span>`}</b>${j ? `<button class="yuv" data-gyuk="${j}" aria-label="Yukarı taşı">${ik.yukari}</button>` : ""}<button class="yuv" data-gsil="${j}" aria-label="Çıkar">${ik.sil}</button></div><div class="altt" style="margin-top:8px"><div class="say"><button data-gset="${j},-1" aria-label="Seti azalt">−</button><output>${x.s}<small>set</small></output><button data-gset="${j},1" aria-label="Seti artır">+</button></div></div></div>`).join("") : o.map(x => `<button class="satir" data-har="${x.id}">${img(x.id)}<span><b>${H[x.id].ad}</b><span class="alt">${H[x.id].kas[0]}</span></span><span class="sag">${x.s} set</span></button>`).join("")}</div>
+  ${l ? `<button class="btn iki" style="margin-top:14px" data-gekle="1">${ik.art}Hareket ekle</button><button class="btn cizgili" style="margin-top:10px" data-gpro="1">Hareketleri program seçsin</button>` : `<button class="btn iki" style="margin-top:14px" data-gkendi="1">Hareketleri kendim seçeyim</button>`}<p class="alt" style="margin:12px 2px 0">Tekrar ve kilo hedeflerini program yazmaya devam eder.</p>` : sih && h.on && gucT(h.tema) ? `<p class="alt" style="margin:18px 2px 0">Hareketleri program seçer. İstersen kurulumdan sonra Program bölümünden kendin seçersin.</p>` : ""}
+  <button class="btn" style="margin-top:20px" data-kapat="1">Tamam</button></div>`;
+}
+/* o güne ait tek seferlik düzenlemeler, yeni seçimi gölgelemesin diye silinir */
+function gunKay() { if (!sih) { S.p.prog = "kendi"; const tk = takvim(); for (const n in S.ov) if (tk[n] && tk[n].g === gs) delete S.ov[n]; kaydet(); } yTaze(); }
+const secHtml = () => { const l = S.hafta[gs].l || [], L = Object.keys(H).filter(k => (pf === gr[0] || H[k].grup === pf) && mod(k).var && !(H[k].bel && S.p.bel >= H[k].bel) && !(S.yasak || {})[k]);
+  return `<div class="yb"><div><h1>Hareket ekle</h1><p class="alt">${l.length} hareket seçili</p></div>${kbtn}</div><div class="ic" style="padding-bottom:20px"><div class="cipler" style="margin-bottom:14px">${gr.map(g => `<button class="cip" data-pf="${g}" aria-pressed="${g === pf}">${grupAd(g)}</button>`).join("")}</div>
+  <div class="kart1">${L.map(k => `<button class="satir" data-pk="${k}" aria-pressed="${l.some(x => x.id === k)}">${img(k)}<span><b>${H[k].ad}</b><span class="alt">${H[k].kas[0]}</span></span><span class="sag">${l.some(x => x.id === k) ? ik.tik : ik.art}</span></button>`).join("") || "<p class='pad'>Uygun hareket yok.</p>"}</div><div class="altbas"><button class="btn" data-kapat="1">Tamam</button></div></div>`; };
 /* kurulum soruları */
 let sih = null;
 const HEDEF = [["kas", "Kas yapmak"], ["guc", "Güçlenmek"], ["yag", "Yağ yakmak"]];
 function sihirbaz(ilk) {
-  sih = { a: 0, ilk, saat: S.hafta[0].t, p: JSON.parse(JSON.stringify(S.p)) };
+  const ornek = ["gogus", "sirt", "bacak", "top", "omuz", "kol_karin", "top"]; ornek.forEach(temaKur);
+  sih = { a: 0, bas: 0, ilk, saat: S.hafta[0].t, p: JSON.parse(JSON.stringify(S.p)), h: S.p.prog === "kendi" || !ilk ? JSON.parse(JSON.stringify(S.hafta)) : S.hafta.map((h, i) => ({ t: h.t, tema: ornek[i], on: i < 6 ? 1 : 0 })) };
   yig.length = 0; ac(sihCiz, k => { const s = $(".sahne", k); if (s) koy(s, { kay: 1 }); });
 }
 const adimS = (k, v, b = "") => `<div class="say" style="flex:none"><button data-sih="${k},-1" aria-label="Azalt">−</button><output>${v}${b}</output><button data-sih="${k},1" aria-label="Artır">+</button></div>`;
 function sihCiz() {
-  const { a, p } = sih, T = p.test, D = p.dam, son = a === 4;
+  const { a, p } = sih, T = p.test, D = p.dam, son = a === 5, az = !D.length && p.bol.some(b => ["sirt", "omuz", "kol"].includes(b));
   const G = [
     () => `<div class="sahne" style="height:270px;margin:-18px -16px 18px"></div><h1>Ben Shizu. 100 günde makine oluyoruz.</h1><p style="margin:8px 0 6px">Önce seni tanıyayım. Programı cevaplarına göre yazacağım.</p><div class="soru"><h3>Ana hedefin ne?</h3>${secim("shedef", HEDEF, p.hedef)}</div>`,
     () => `<h1>Evde hangi dambeller var?</h1><p class="alt" style="margin:8px 0">Her ağırlığı ayrı satıra yaz. Aynı kilodan iki tane varsa “Çift” seç.</p>${D.map((d, i) => `<div class="soru"><div class="yan2"><span><b>Dambel ${i + 1}</b></span>${adimS("kg" + i, String(d.kg).replace(".", ","), " kg")}<button class="yuv" data-dsil="${i}" aria-label="Sil">${ik.sil}</button></div>${secim("dad", [[i + ",1", "Tek"], [i + ",2", "Çift"]], i + "," + d.ad)}</div>`).join("") || `<p style="padding:16px 0">Dambel yok. Program vücut ağırlığıyla kurulacak.</p>`}<button class="btn iki" style="margin-top:14px" data-dekle="1">${ik.art}Dambel ekle</button>`,
@@ -470,16 +507,18 @@ function sihCiz() {
       <div class="soru">${[["P", "Şınav", ""], ["S", "Çömelme", ""], ["K", "Plank", " sn"]].map(([k, ad, b]) => `<div class="yan2"><span><b>${ad}</b></span>${adimS(k, T[k], b)}</div>`).join("")}</div>
       ${D.length ? `<div class="soru"><h3>Dambelle, tek kolla</h3>${D.length > 1 ? `<p class="alt">Hangi kiloyla?</p>${secim("tkg", D.map(d => [d.kg, kgY(d.kg)]), T.kg)}` : `<p class="alt">${kgY(D[0].kg)} ile kaç tekrar?</p>`}<div class="yan2"><span><b>Omuz presi</b></span>${adimS("O", T.O)}</div><div class="yan2"><span><b>Tek kol çekiş</b></span>${adimS("R", T.R)}</div></div>` : ""}`,
     () => `<h1>Belin nasıl?</h1><div class="soru">${secim("sbel", [[0, "Ağrım yok"], [1, "Ara sıra"], [2, "Sık sık"]], p.bel)}<p class="alt" style="margin:12px 0 0">${["Tüm hareketler açık.", "Swing, dönmeli ve sıçramalı hareketler çıkarılır.", "Bele yük bindiren hareketler çıkarılır, yerine destekli olanlar gelir."][p.bel]}</p></div><div class="uyari guv" style="margin-top:12px">${GUVEN}</div>`,
-    () => `<h1>Programını kuralım</h1><div class="soru"><h3>Haftada kaç gün ağırlık?</h3><p class="alt">Kalan günlerde kısa esneme var.</p>${secim("sgun", [3, 4, 5, 6].map(x => [x, x + " gün"]), p.gun)}</div><div class="soru"><h3>Bir antrenman ne kadar sürsün?</h3>${secim("ssure", [20, 30, 45, 60].map(x => [x, x + " dk"]), p.sure)}</div><div class="soru yan2"><span><b>Hatırlatma saati</b></span><input type="time" id="ssaat" value="${sih.saat}" aria-label="Hatırlatma saati"></div>`
+    () => `<h1>Neyi çalışmak istiyorsun?</h1><div class="soru">${secim("sprog", [["genel", "Tüm vücut"], ["bolge", "Seçtiğim bölgeler"], ["kendi", "Kendi programım"]], p.prog)}<p class="alt" style="margin:12px 0 0">${{ genel: "Program bütün vücudu dengeli çalıştırır. Kararsızsan bunu seç.", bolge: "Yalnızca seçtiğin bölgeler çalışır. Program onları haftaya dağıtır.", kendi: "Hangi gün neyi çalışacağını sen seçersin. Örnek: bir gün kol, bir gün karın, bir gün bacak." }[p.prog]}</p></div>${p.prog === "bolge" ? `<div class="soru"><h3>Hangi bölgeler?</h3><div class="sec uclu">${BOL.map(b => `<button data-sbol="${b}" aria-pressed="${p.bol.includes(b)}">${TEMA[b].kisa}</button>`).join("")}</div>${p.bol.length === 1 ? `<p class="alt" style="margin:12px 0 0">Tek bölge haftada en çok üç gün gelir, kas arada dinlenir. Uzun vadede başka bölge de eklemen dengeyi korur.</p>` : ""}${az ? `<p class="alt" style="margin:12px 0 0">Dambel olmadan sırt, omuz ve kol için az hareket var. Kalan yer gövde hareketleriyle dolar.</p>` : ""}</div>` : ""}`,
+    () => `<h1>Programını kuralım</h1>${p.prog === "kendi" ? `<p class="alt" style="margin:8px 0 0">Güne dokun, o gün neyi çalışacağını seç.</p>${haftaHtml()}` : `<div class="soru"><h3>Haftada kaç gün ağırlık?</h3><p class="alt">Kalan günlerde kısa esneme var.</p>${secim("sgun", [3, 4, 5, 6].map(x => [x, x + " gün"]), p.gun)}${p.prog === "bolge" ? `<div class="cizgi" style="margin-top:12px">${bolgeHafta(p.bol, p.gun).map((t, i) => `<div class="yan2"><span>${i + 1}. gün</span><b>${t === "top" ? TEMA.top.ad : temaAd(t)}</b></div>`).join("")}</div>` : ""}</div>`}<div class="soru"><h3>Bir antrenman ne kadar sürsün?</h3>${secim("ssure", [20, 30, 45, 60].map(x => [x, x + " dk"]), p.sure)}</div><div class="soru yan2"><span><b>Hatırlatma saati</b></span><input type="time" id="ssaat" value="${sih.saat}" aria-label="Hatırlatma saati"></div>`
   ];
-  return `<div class="ic guvs" style="padding-top:18px;padding-bottom:20px">${G[a]()}<div style="padding-top:20px"><div class="adimlar" role="img" aria-label="Adım ${a + 1} / 5">${[0, 1, 2, 3, 4].map(i => `<i class="${i <= a ? "d" : ""}"></i>`).join("")}</div><button class="btn" data-sile="1">${son ? "Programımı oluştur" : a === 3 ? "Okudum, devam" : "Devam"}</button>${a || !sih.ilk ? `<button class="btn cizgili" style="margin-top:10px" data-sgeri="1">${a ? "Geri" : "Vazgeç"}</button>` : ""}</div></div>`;
+  return `<div class="ic guvs" style="padding-top:18px;padding-bottom:20px">${G[a]()}<div style="padding-top:20px"><div class="adimlar" role="img" aria-label="Adım ${a + 1} / 6">${[0, 1, 2, 3, 4, 5].map(i => `<i class="${i <= a ? "d" : ""}"></i>`).join("")}</div><button class="btn" data-sile="1">${son ? "Programımı oluştur" : a === 3 ? "Okudum, devam" : "Devam"}</button>${a || !sih.ilk ? `<button class="btn cizgili" style="margin-top:10px" data-sgeri="1">${a > sih.bas ? "Geri" : "Vazgeç"}</button>` : ""}</div></div>`;
 }
 function sihBitir() {
-  const p = sih.p, yeniH = sih.ilk || p.gun !== S.p.gun || p.hedef !== S.p.hedef; if (p.dam.length && !p.dam.some(d => d.kg === p.test.kg)) p.test.kg = p.dam[0].kg;
+  const p = sih.p, yeniH = sih.ilk || p.gun !== S.p.gun || p.hedef !== S.p.hedef || p.prog !== S.p.prog || (p.prog === "bolge" && p.bol.join() !== S.p.bol.join()); if (p.dam.length && !p.dam.some(d => d.kg === p.test.kg)) p.test.kg = p.dam[0].kg;
   const degisti = JSON.stringify(p.test) !== JSON.stringify(S.p.test) || JSON.stringify(p.dam) !== JSON.stringify(S.p.dam);
   S.p = p; if (sih.ilk) S.ilk = { ...p.test };
   if (degisti) for (const k in S.ex) if (!S.ex[k].h.length) delete S.ex[k];
-  if (yeniH) (p.hedef === "yag" ? YAG : DUZEN)[p.gun].forEach((t, i) => Object.assign(S.hafta[(hg(new Date()) + (bugunBitti() ? 1 : 0) + i) % 7], { on: 1, tema: t }));
+  if (p.prog === "kendi") S.hafta = sih.h;
+  else if (yeniH) (p.prog === "bolge" ? bolgeHafta(p.bol, p.gun) : (p.hedef === "yag" ? YAG : DUZEN)[p.gun]).forEach((t, i) => { const h = S.hafta[(hg(new Date()) + (bugunBitti() ? 1 : 0) + i) % 7]; Object.assign(h, { on: 1, tema: t }); delete h.l; });
   S.hafta.forEach(h => { if (sih.ilk || sih.saat !== sih.saat0) h.t = sih.saat; }); S.ov = {};
   const ilk = !S.hazir; S.hazir = 1; kaydet(); if (ilk) N("perm"); sih = null; sekme = "bugun"; yig.length = 0; yCiz(); ciz(true); bilgi("Programın hazır.");
 }
@@ -668,16 +707,26 @@ const E = {
   sdeg: k => { const e = duz.l[duz.i], y = yeniK(k); y.s = e.s; duz.l[duz.i] = y; duzKay(); kapa(); },
   ekle: () => hSec("Hareket ekle", Object.keys(H).filter(k => mod(k).var && !duz.l.some(x => x.id === k)), "sekl"),
   sekl: k => { duz.l.push(yeniK(k)); duzKay(); kapa(); },
-  hepsi: () => { S.tOz[duz.tema] = duz.l.map(x => ({ id: x.id, s: x.s })); delete S.ov[duz.n]; kaydet(); bilgi(`Tüm ${TEMA[duz.tema].kisa} günleri güncellendi.`); },
-  varsay: () => { delete S.ov[duz.n]; delete S.tOz[duz.tema]; duz.l = plan(duz.n, duz.tema, duz.g); kaydet(); yTaze(); },
+  hepsi: () => { S.tOz[duz.tema] = duz.l.map(x => ({ id: x.id, s: x.s })); S.hafta.forEach(h => { if (h.tema === duz.tema) delete h.l; }); delete S.ov[duz.n]; kaydet(); bilgi(`Tüm ${temaAd(duz.tema)} günleri güncellendi.`); },
+  varsay: () => { delete S.ov[duz.n]; delete S.tOz[duz.tema]; delete S.hafta[duz.g].l; duz.l = plan(duz.n, duz.tema, duz.g); kaydet(); yTaze(); },
   hr: v => { const [id, y] = v.split(","), h = H[id], a = h.tur === "sure" ? 5 : h.tpd === 2 ? 2 : 1; ex(id).r = sinir(ex(id).r + a * y, a, h.tur === "sure" ? 180 : 60); kaydet(); yTaze(); },
   htp: v => { const [id, t] = v.split(","); ex(id).tp = +t; kaydet(); yTaze(); },
   hk: v => { const [id, k] = v.split(","); ex(id).kg = +k; kaydet(); yTaze(); },
-  shedef: v => { sih.p.hedef = v; yTaze(); }, sbel: v => { sih.p.bel = +v; yTaze(); }, sgun: v => { sih.p.gun = +v; yTaze(); }, ssure: v => { sih.p.sure = +v; yTaze(); }, tkg: v => { sih.p.test.kg = +v; yTaze(); },
+  shedef: v => { sih.p.hedef = v; yTaze(); }, sbel: v => { sih.p.bel = +v; yTaze(); }, sgun: v => { sih.p.gun = +v; yTaze(); }, sprog: v => { sih.p.prog = v; yTaze(); },
+  sbol: v => { const B = sih.p.bol; sih.p.bol = BOL.filter(b => b === v ? !B.includes(b) : B.includes(b)); yTaze(); },
+  haftam: () => haftaAc(), bolsec: () => { E.prof(); sih.a = sih.bas = 4; yCiz(); },
+  gsec: v => { gs = +v; ac(gunSecHtml); },
+  gb: v => { const h = HF()[gs], R = h.on ? bolgeler(h.tema) : [], Y = BOL.filter(b => b === v ? !R.includes(b) : R.includes(b)); if (Y.length > 3) return bilgi("Bir güne en fazla üç bölge sığar."); const k = Y.length ? Y.join("_") : "top"; temaKur(k); Object.assign(h, { on: 1, tema: k }); delete h.l; gunKay(); },
+  gt: v => { const w = HF(), h = w[gs]; if (v === "bos") { if (h.on && w.filter(x => x.on).length === 1) return bilgi("En az bir gün açık kalmalı."); h.on = 0; } else Object.assign(h, { on: 1, tema: v }); delete h.l; gunKay(); },
+  gkendi: () => { S.hafta[gs].l = oneri(gs).map(x => ({ id: x.id, s: x.s })); gunKay(); }, gpro: () => { delete S.hafta[gs].l; gunKay(); },
+  gset: v => { const [j, y] = v.split(","), x = S.hafta[gs].l[j]; x.s = sinir(x.s + +y, 1, 8); gunKay(); }, gyuk: j => { const l = S.hafta[gs].l; l.splice(j - 1, 0, l.splice(j, 1)[0]); gunKay(); },
+  gsil: j => { const l = S.hafta[gs].l; if (l.length === 1) return bilgi("En az bir hareket kalmalı."); l.splice(j, 1); gunKay(); },
+  gekle: () => { const b = bolgeler(S.hafta[gs].tema)[0]; pf = b ? TEMA[b].grup : gr[0]; ac(secHtml); }, pf: v => { pf = v; yTaze(); const c = $(".yaprak .cip[aria-pressed=true]"); if (c) c.scrollIntoView({ inline: "center", block: "nearest" }); },
+  pk: v => { const l = S.hafta[gs].l, j = l.findIndex(x => x.id === v); if (j < 0) { if (l.length >= 12) return bilgi("Bir güne en fazla 12 hareket sığar."); l.push({ id: v, s: 3 }); } else if (l.length === 1) return bilgi("En az bir hareket kalmalı."); else l.splice(j, 1); gunKay(); }, ssure: v => { sih.p.sure = +v; yTaze(); }, tkg: v => { sih.p.test.kg = +v; yTaze(); },
   dad: v => { const [i, a] = v.split(","); sih.p.dam[i].ad = +a; yTaze(); }, dsil: i => { sih.p.dam.splice(i, 1); yTaze(); },
   dekle: () => { const D = sih.p.dam; D.push({ kg: D.length ? Math.max(...D.map(d => d.kg)) + 2.5 : 5, ad: 1 }); yTaze(); },
   sih: v => { const [k, y] = v.split(","); if (k.startsWith("kg")) { const d = sih.p.dam[k.slice(2)], e = d.kg; d.kg = sinir(d.kg + (d.kg + (y < 0 ? -.1 : 0) < 10 ? .5 : 1) * y, .5, 60); if (sih.p.test.kg === e) sih.p.test.kg = d.kg; } else sih.p.test[k] = sinir(sih.p.test[k] + (k === "K" ? 5 : 1) * y, k === "K" ? 5 : 0, k === "K" ? 300 : 150); yTaze(); },
-  sile: () => { if (sih.a === 1 && sih.p.dam.length && !sih.p.dam.some(d => d.kg === sih.p.test.kg)) sih.p.test.kg = sih.p.dam[0].kg; if (sih.a === 4) return sihBitir(); sih.a++; yCiz(); }, sgeri: () => { if (sih.a) { sih.a--; yCiz(); } else { sih = null; kapa(); } },
+  sile: () => { if (sih.a === 1 && sih.p.dam.length && !sih.p.dam.some(d => d.kg === sih.p.test.kg)) sih.p.test.kg = sih.p.dam[0].kg; if (sih.a === 5) return sihBitir(); if (sih.a === 4 && sih.p.prog === "bolge" && !sih.p.bol.length) return bilgi("En az bir bölge seç."); sih.a++; yCiz(); }, sgeri: () => { if (sih.a > sih.bas) { sih.a--; yCiz(); } else { sih = null; kapa(); } },
   basla: (v, e) => oyunBas(+v, e.dataset.tema, +e.dataset.g),
   ayarla: (v, e) => ayarAc(+v, e.dataset.tema, +e.dataset.g), ayd: v => ayarYaz(ay.dk + +v, 1),
   aybas: () => { const k = $("#aydk").value; ayarYaz(+k, 1); S.ayarDk = ay.dk; const { n, tema, g, r } = ay; ay = null; oyunBas(n, tema, g, null, r); },
@@ -708,16 +757,15 @@ const E = {
   oses: (v, e) => { S.ses = S.ses ? 0 : 1; if (!S.ses) sus(); kaydet(); e.innerHTML = S.ses ? ik.ses : ik.sus; }
 };
 $("#app").addEventListener("click", e => {
-  if (e.target.classList.contains("ortu") && yig.length && !sih) return kapa();
+  if (e.target.classList.contains("ortu") && yig.length && (!sih || yig.length > 1)) return kapa();
   const b = e.target.closest("button"); if (!b) return;
   for (const k in b.dataset) if (E[k] && k !== "tema" && k !== "g") { E[k](b.dataset[k], b); break; }
 });
 $("#app").addEventListener("input", e => { if (e.target.id === "aydk" && +e.target.value >= 5) ayarYaz(+e.target.value); });
 $("#app").addEventListener("change", e => {
   const t = e.target; if (t.id === "aydk") return ayarYaz(+t.value, 1); if (t.id === "ssaat") { if (t.value) sih.saat = t.value; return; } if (t.dataset.saat && t.value) { S.hafta[t.dataset.saat].t = t.value; kaydet(); if (APK) bilgi(GUN[t.dataset.saat] + " " + t.value + " için hatırlatma kuruldu."); }
-  if (t.dataset.tm) { S.hafta[t.dataset.tm].tema = t.value; kaydet(); }
 });
-window.onGeri = () => { if (oyun) { if ($("#agri")) E.agk(); else if ($("#ciksor")) E.odevam(); else cikSor(); } else if (sih) { if (sih.a || !sih.ilk) E.sgeri(); else N("exit"); } else if (yig.length) kapa(); else if (sekme !== "bugun") E.git("bugun"); else N("exit"); };
+window.onGeri = () => { if (oyun) { if ($("#agri")) E.agk(); else if ($("#ciksor")) E.odevam(); else cikSor(); } else if (sih && yig.length < 2) { if (sih.a || !sih.ilk) E.sgeri(); else N("exit"); } else if (yig.length) kapa(); else if (sekme !== "bugun") E.git("bugun"); else N("exit"); };
 window.onIzin = () => { if (sekme === "hafta" && !oyun && !yig.length) ciz(); };
 let gunu = bugun(), gizli = 0;
 document.addEventListener("visibilitychange", () => {
