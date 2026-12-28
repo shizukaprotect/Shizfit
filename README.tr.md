@@ -93,6 +93,7 @@ yapabildiğini sorar, setlerini ona göre yazar, sonuçlarına göre her gün ye
 | **Makine** | 85-100 | Son setler sınırda |
 
 Program tek dambelle, çift dambelle ya da dambelsiz kurulur. 84. güne kadar her 4. hafta hafiftir, vücut o hafta toparlanır.
+İki hafta ya da daha uzun aradan sonra ilk antrenman da hafif geçer. Bir dambel iki antrenman üst üste çok ağır gelirse plan bir hafifine iner.
 Her günü kendin de düzenleyebilirsin.
 
 <a id="kurulum"></a>

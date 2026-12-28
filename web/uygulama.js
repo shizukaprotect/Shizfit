@@ -68,6 +68,15 @@ const sinir = (v, a, b) => Math.min(b, Math.max(a, v)), kgY = k => String(k).rep
 
 /* ---------- Program motoru ---------- */
 const evre = n => EVRE.findIndex(e => n <= e.s), haftaN = n => Math.ceil(n / 7), hafif = n => haftaN(n) % 4 === 0 && n <= 84;
+/* uzun aradan dönüş: 14 gün ve üstü aradan sonraki ilk antrenman, 28 gün ve üstünde ilk üç antrenman hafif geçer.
+   Sıradaki gün için aranın kaç gün olduğunu verir, dönüş günü değilse 0. */
+const araGun = (a, b) => Math.round((new Date(b + "T12:00") - new Date(a + "T12:00")) / 864e5);
+function donus(n) {
+  if (n !== S.log.length + 1) return 0; const D = [...S.log.map(l => l.d), bugun()];
+  for (let i = 0; i < 3 && D.length - i > 1; i++) { const f = araGun(D[D.length - i - 2], D[D.length - i - 1]); if (f >= (i ? 28 : 14)) return f; }
+  return 0;
+}
+const rahat = n => hafif(n) || donus(n) > 0;
 const damlar = () => S.p.dam.filter(d => d.kg > 0).sort((a, b) => a.kg - b.kg);
 /* hareket için hangi dambeller, tek kol mu? */
 function mod(id) {
@@ -120,7 +129,7 @@ function ex(id) {
   r = sinir(Math.round(r), Math.min(lo, 5), hi); if (h.tpd === 2) r = Math.round(r / 2) * 2; if (h.tur === "sure") r = Math.max(10, Math.round(r / 5) * 5);
   return S.ex[id] = { kg, r, tp: 0, h: [] };
 }
-function kalem(id, n, s) { const e = ex(id), h = H[id]; let m = e.r; if (hafif(n)) { m = Math.max(4, Math.round(m * .7)); if (h.tpd === 2) m = Math.round(m / 2) * 2; if (h.tur === "sure") m = Math.max(10, Math.round(m / 5) * 5); } return { id, s, m, kg: e.kg }; }
+function kalem(id, n, s) { const e = ex(id), h = H[id]; let m = e.r; if (rahat(n)) { m = Math.max(4, Math.round(m * .7)); if (h.tpd === 2) m = Math.round(m / 2) * 2; if (h.tur === "sure") m = Math.max(10, Math.round(m / 5) * 5); } return { id, s, m, kg: e.kg }; }
 /* kalıptan hareket seç: güçlüsü varsa basitini kullanma */
 const BASIT = new Set(["squat", "kopru", "dizsinav", "superman", "topuk"]);
 function aday(p, n, gor) {
@@ -128,7 +137,7 @@ function aday(p, n, gor) {
   const G = (S.yasakG && S.yasakG.n === n && S.yasakG.L) || {}, B = PAT[p].map(id => (S.yasak || {})[id] || G[id]).filter(Boolean);
   const c = PAT[p].filter(id => uygun(id, n) && !gor.has(id) && !B.some(b => zorlar(id, b))), z = c.filter(id => !BASIT.has(id)); return z.length ? z : c;
 }
-function setN(n) { let s = [3, 3, 4, 4][evre(n)] + (S.p.hedef === "guc" && evre(n) ? 1 : 0) - (S.p.sure <= 20 ? 1 : 0) - (hafif(n) ? 1 : 0); return Math.max(2, s); }
+function setN(n) { let s = [3, 3, 4, 4][evre(n)] + (S.p.hedef === "guc" && evre(n) ? 1 : 0) - (S.p.sure <= 20 ? 1 : 0) - (rahat(n) ? 1 : 0); return Math.max(2, s); }
 const plan = (n, tema, g) => ayikla(planHam(n, tema, g), n);
 function planHam(n, tema, g = 0, ozel = 1) {
   const o = ozel && S.ov[n]; if (o && o.tema === tema) return o.l.map(x => ({ ...x }));
@@ -136,10 +145,10 @@ function planHam(n, tema, g = 0, ozel = 1) {
   if (tema === "top") { const L = ["kedi", "kalcafleks", "arkabacak", "donus", "kuskopek", "dizgogus", "kobra", "pelvik"], k = n % 4; return ["kedi", ...[1, 2, 3, 4].map(i => L[1 + (k + i) % 7]), "cocuk"].map(id => ({ id, s: 1, m: H[id].tur === "sure" ? 30 : 10, kg: 0, mob: 1 })); }
   const ev = evre(n), gor = new Set(), l = [], hf = S.hafta[g], oz = ozel && ((hf && hf.tema === tema && hf.l) || S.tOz[tema]);
   if (tema === "kond") {
-    TEMA.kond.s.forEach((p, i) => { const c = aday(p, n, gor); if (!c.length || l.length >= (S.p.sure <= 20 ? 4 : 5)) return; const id = c[(ev + i) % Math.min(c.length, 3)]; gor.add(id); l.push({ id, s: [3, 3, 4, 5][ev] - (hafif(n) || S.p.sure <= 20 ? 1 : 0), m: [30, 35, 40, 45][ev], kg: ex(id).kg, sn: 1 }); });
+    TEMA.kond.s.forEach((p, i) => { const c = aday(p, n, gor); if (!c.length || l.length >= (S.p.sure <= 20 ? 4 : 5)) return; const id = c[(ev + i) % Math.min(c.length, 3)]; gor.add(id); l.push({ id, s: [3, 3, 4, 5][ev] - (rahat(n) || S.p.sure <= 20 ? 1 : 0), m: [30, 35, 40, 45][ev], kg: ex(id).kg, sn: 1 }); });
     return l;
   }
-  if (oz) oz.forEach(x => { if (H[x.id] && mod(x.id).var) l.push(kalem(x.id, n, Math.max(1, x.s - (hafif(n) ? 1 : 0)))); });
+  if (oz) oz.forEach(x => { if (H[x.id] && mod(x.id).var) l.push(kalem(x.id, n, Math.max(1, x.s - (rahat(n) ? 1 : 0)))); });
   else {
     const kac = S.hafta.slice(0, g).filter(h => h.on && h.tema === tema).length;
     const koy1 = (p, i) => { const c = aday(p, n, gor); if (!c.length) return; const id = c[(ev + kac) % c.length]; gor.add(id); l.push(kalem(id, n, i < 3 ? setN(n) : Math.min(3, setN(n)))); };
@@ -149,7 +158,7 @@ function planHam(n, tema, g = 0, ozel = 1) {
     for (let i = l.length - 1; i >= 0 && dk(l, n) > S.p.sure * 1.08; i--) l[i].s = Math.max(2, l[i].s - 1);
     while (l.length > 3 && dk(l, n) > S.p.sure * 1.08) l.pop();
   }
-  if (ev && !hafif(n)) l.slice(0, ev === 3 ? 3 : 1).forEach(x => { if (H[x.id].tur !== "sure") x.art = 1; });
+  if (ev && !rahat(n)) l.slice(0, ev === 3 ? 3 : 1).forEach(x => { if (H[x.id].tur !== "sure") x.art = 1; });
   return l;
 }
 /* ---------- Rekorlar: ayrıca saklanmaz, kayıtlardan çıkarılır ---------- */
@@ -206,8 +215,14 @@ function sigdir(l0, n, T) {
 }
 /* set sonuçlarına göre sıradaki hedef */
 function ilerlet(id, reps, hedef, zor, n) {
-  const e = ex(id), h = H[id], [lo, hi] = h.ar, mn = Math.min(...reps), sure = h.tur === "sure", ad = sure ? 5 : h.tpd === 2 ? 2 : 1, es = { ...e }; e.h.push([n, e.kg, mn]); if (e.h.length > 40) e.h.splice(1, 1);
-  if (hafif(n)) return "";
+  const e = ex(id), h = H[id], [lo, hi] = h.ar, mn = Math.min(...reps), sure = h.tur === "sure", ad = sure ? 5 : h.tpd === 2 ? 2 : 1, es = { ...e }; e.h.push([n, e.kg, mn, ...(rahat(n) ? [1] : [])]); if (e.h.length > 40) e.h.splice(1, 1);
+  if (rahat(n)) return "";
+  // ağırlık fazla geldi: hafif günler sayılmadan iki antrenman üst üste alt sınırın çok altında kalınca bir önceki dambele inilir
+  const alt = mod(id).kgs.filter(k => k < e.kg).pop(), son = e.h.filter(x => !x[3]).slice(-2);
+  if (alt && son.length === 2 && son.every(x => x[1] === e.kg && x[2] < lo * .8)) {
+    e.kg = alt; e.tp = 0; e.r = Math.round((lo + hi) / 2); if (h.tpd === 2) e.r = Math.round(e.r / 2) * 2;
+    return `${kgY(es.kg)} ağır geldi, ${kgY(alt)}, ${e.r}${sure ? " sn" : " tekrar"}`;
+  }
   if (mn >= hedef) { if (zor < 2) e.r = Math.max(e.r, hedef) + ad * (zor === 0 ? 2 : 1); }
   else if (mn < hedef * .8) e.r = Math.max(sure ? 10 : 4, Math.round((mn + hedef) / 2));
   if (h.tpd === 2) e.r = Math.round(e.r / 2) * 2;
@@ -373,6 +388,7 @@ const SAYFA = {
     <div class="pad"><h1>${bit ? "Bugün tamam" : b ? "Gün " + n : "Boş gün"}</h1><p class="alt" style="font-size:16px;margin:3px 0 14px">${b ? TEMA[tema].ad : `Sırada gün ${n}, ${GUN[sira.g]}: ${TEMA[tema].ad}`}</p>
     <div class="bar" role="img" aria-label="${S.log.length} gün tamamlandı"><i style="width:${S.log.length}%"></i></div>
     <p class="alt" style="margin:8px 0 14px">${S.log.length} / 100 gün · ${e.ad} evresi, hafta ${haftaN(n)}${hafif(n) ? " (hafif)" : ""} · ${dk(l, n)} dk</p>
+    ${donus(n) && guc(l) ? `<div class="kutu" style="margin-bottom:14px"><b>Aradan döndün</b><br><span class="alt">Son ara ${donus(n)} gün sürdü. Bugün daha az set ve tekrar var, hedeflerin değişmez.</span></div>` : ""}
     ${yarim() ? `<div class="kutu" style="margin-bottom:12px"><b>Yarım kalan antrenman.</b> ${yarim().k} / ${yarim().top} adım yapıldı, sırada ${H[yarim().sira].ad}.<button class="btn" style="margin-top:10px" data-surdur="1">${ik.oyn}Kaldığın yerden devam et</button></div>` : ""}<div class="ikili"><button class="btn ${b && !yarim() ? "" : "iki"}" id="basla" data-basla="${n}" data-tema="${tema}" data-g="${sira.g}">${ik.oyn}${yarim() ? "Baştan başla" : b ? "Antrenmana başla" : "Sıradaki günü şimdi yap"}</button>${tema === "test" ? "" : `<button class="btn iki" data-ayarla="${n}" data-tema="${tema}" data-g="${sira.g}">Antrenmanı ayarla</button>`}</div></div></div>
     <div class="basl"><h2 class="et">${b ? "Bugünün hareketleri" : "Sıradaki günün hareketleri"}</h2>${tema === "test" ? "" : `<button class="lnk" data-gun="${n}">Düzenle</button>`}</div>
     <div class="kart1">${l.map(x => `<button class="satir" data-har="${x.id}">${img(x.id)}<span><b>${H[x.id].ad}</b><span class="alt">${altY(x)}</span></span><span class="sag">${miktar(x)}</span></button>`).join("")}
