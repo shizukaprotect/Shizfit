@@ -358,3 +358,10 @@ data-gt="bos" aria-pressed="${!h.on}">Boş gün => data-gt="bos" aria-pressed="$
 <h1>Hareket ekle</h1> => <h1>Add moves</h1>
 <button class="btn" style="margin-top:20px" data-kapat="1">Tamam => <button class="btn" style="margin-top:20px" data-kapat="1">Done
 <button class="btn" data-kapat="1">Tamam => <button class="btn" data-kapat="1">Done
+`Shizfit, gün ${o.n}` => `Shizfit, day ${o.n}`
+Health Connect'e ekle<br> => Add to Health Connect<br>
+Biten antrenmanı telefonun ortak sağlık kaydına yazar. Hiçbir şey okumaz. => Writes finished workouts to your phone's shared health record. Reads nothing.
+"Health Connect'e ekle" => "Add to Health Connect"
+İzin verilmedi. Telefonun ayarlarında Health Connect'ten açabilirsin. => Not allowed. You can turn it on in your phone's settings, under Health Connect.
+Antrenman Health Connect'e eklendi. => Workout added to Health Connect.
+Antrenman Health Connect'e eklenemedi. => Could not add the workout to Health Connect.
