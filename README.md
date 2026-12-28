@@ -92,7 +92,8 @@ do, writes your sets from that and updates them from your results.
 | **Strength** | 57-84 | Slow lowering, harder variations |
 | **Machine** | 85-100 | Last sets at the limit |
 
-It works with one dumbbell, a pair or none at all. Up to day 84, every 4th week is light so your body can recover. You can
+It works with one dumbbell, a pair or none at all. Up to day 84, every 4th week is light so your body can recover.
+The first workout after a break of two weeks or more is light too, and if a dumbbell is far too heavy two workouts in a row, the plan goes back to the lighter one. You can
 also edit any day yourself.
 
 <a id="install"></a>
