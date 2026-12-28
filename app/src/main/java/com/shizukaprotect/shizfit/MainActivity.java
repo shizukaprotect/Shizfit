@@ -114,7 +114,14 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         if (c.equals("test")) Alarm.goster(this, Dil.sec(this, "Shizu burada!", "Shizu is here!"), Dil.sec(this, "Hatırlatmalar böyle görünecek.", "Reminders will look like this."));
         if (c.equals("status")) return izinVar() ? "granted" : "denied";
         if (c.equals("perm")) izinIste();
+        if (c.equals("saglikdurum")) return Saglik.durum(this);
+        if (c.equals("saglikizin") && Saglik.durum(this).equals("kapali")) requestPermissions(new String[] {Saglik.IZIN}, 2);
+        if (c.equals("saglik") && Saglik.durum(this).equals("acik")) Saglik.yaz(this, v);
         return "";
+    }
+
+    void saglikSonucu(boolean oldu) {
+        if (!isDestroyed()) js("window.onSaglik(" + oldu + ")");
     }
 
     void sec(Intent i, int kod) {
@@ -185,6 +192,10 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
 
     @Override
     public void onRequestPermissionsResult(int k, String[] p, int[] r) {
+        if (k == 2) {
+            js("window.onSaglikIzin(" + Saglik.durum(this).equals("acik") + ")");
+            return;
+        }
         web.evaluateJavascript("window.onIzin&&onIzin()", null);
     }
 

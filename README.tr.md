@@ -68,6 +68,7 @@ yapabildiğini sorar, setlerini ona göre yazar, sonuçlarına göre her gün ye
 **Takip**
 
 - **Rekorlar ve testler.** Rekor kırınca Shizu kutlar. 29, 57 ve 100. günde test var, sonuçlar hedeflerini yeniler.
+- **Health Connect (Android 14 ve üstü).** Ayarlar'dan açarsan biten antrenmanın adı, başlangıcı ve bitişi telefonun ortak sağlık kaydına yazılır. Kapalı gelir, hiçbir sağlık verisi okunmaz.
 - **Hatırlatma ve widget.** Her gün için ayrı saat seçilir. Widget günün çalışmasını ve ilerlemeni gösterir.
 - **Kıyafetler.** 7, 30 ve 100. günde Shizu'ya yeni şapka ve forma açılır.
 
@@ -127,9 +128,9 @@ imzalanmışsa uygulamanın üstüne kurar. Verilerin yerinde kalır.
 
 <img src="docs/assets/readme/h-05-tr.png" width="100%" alt="05 Gizlilik">
 
-- **İnternet izni yok.** Uygulama hiçbir yere veri gönderemez.
+- **İnternet izni yok.** Uygulama internete veri gönderemez.
 - **Hesap, reklam ve izleme yok.**
-- **Kayıtların telefonunda.** Yedek dosyası yalnızca senin seçtiğin yere yazılır.
+- **Kayıtların telefonunda.** Yedek dosyası yalnızca senin seçtiğin yere yazılır. Health Connect'i açarsan oradaki kaydı, izin verdiğin diğer uygulamalar da görür.
 
 <a id="gelistirme"></a>
 

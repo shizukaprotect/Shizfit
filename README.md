@@ -68,6 +68,7 @@ do, writes your sets from that and updates them from your results.
 **Tracking**
 
 - **Records and tests.** Shizu celebrates your records. Tests on days 29, 57 and 100 update your targets.
+- **Health Connect (Android 14 and later).** If you turn it on in the settings, the name, start and end of finished workouts are written to your phone's shared health record. Off by default; no health data is read.
 - **Reminders and a widget.** Pick a time for each day. The widget shows today's workout and your progress.
 - **Outfits.** A new cap and jersey for Shizu on days 7, 30 and 100.
 
@@ -127,9 +128,9 @@ your app only if it is signed with the same key, and your data stays.
 
 <img src="docs/assets/readme/h-05.png" width="100%" alt="05 Privacy">
 
-- **No internet permission.** The app cannot send data anywhere.
+- **No internet permission.** The app cannot send data over the internet.
 - **No account, ads or tracking.**
-- **Your records stay on your phone.** A backup file is written only where you choose.
+- **Your records stay on your phone.** A backup file is written only where you choose. With Health Connect on, other apps you allow can read what is written there.
 
 <a id="development"></a>
 

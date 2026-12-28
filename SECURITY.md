@@ -5,6 +5,7 @@ Açığı herkese açık bir issue olarak yazma. Depodaki **Security > Report a 
 ## Nasıl korunuyor?
 
 - İnternet izni yoktur; kayıtlar telefondan çıkmaz.
+- Health Connect'e yalnızca kullanıcı açarsa ve izin verirse yazılır. Yalnızca yazma izni istenir, sağlık verisi okunmaz.
 - Yalnızca uygulamanın içindeki sayfa açılır. Başka adrese geçiş kapalıdır, telefon köprüsü yalnızca o sayfaya cevap verir.
 - Sayfa, dışarıdan kod veya veri yüklemeyi engelleyen içerik güvenlik politikasıyla paketlenir.
 - Android yedeğine kayıt kopyalanmaz (`allowBackup="false"`).
