@@ -113,6 +113,16 @@ also edit any day yourself.
 
 Before you change phones or uninstall the app, save your records to a file under *Settings › Backup*.
 
+### Updates
+
+Shizfit does not look for new versions itself. The free, open-source app [Obtainium](https://github.com/ImranR98/Obtainium) can do that for you:
+
+1. In Obtainium open **Add app** and paste this address: `https://github.com/shizukaprotect/Shizfit`
+2. Tap **Add**.
+
+Obtainium takes the APK from the same Releases page and tells you when there is a new one. Android installs an update over
+your app only if it is signed with the same key, and your data stays.
+
 <a id="privacy"></a>
 
 <img src="docs/assets/readme/h-05.png" width="100%" alt="05 Privacy">

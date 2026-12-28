@@ -113,6 +113,16 @@ Her günü kendin de düzenleyebilirsin.
 
 Telefon değiştirmeden ya da uygulamayı silmeden önce *Ayarlar › Yedek* ile kayıtlarını dosyaya kaydet.
 
+### Güncelleme
+
+Shizfit yeni sürüm olup olmadığına kendisi bakmaz. Ücretsiz ve açık kaynaklı [Obtainium](https://github.com/ImranR98/Obtainium) bunu senin için yapabilir:
+
+1. Obtainium'da **Uygulama ekle**'yi aç ve şu adresi yapıştır: `https://github.com/shizukaprotect/Shizfit`
+2. **Ekle**'ye dokun.
+
+Obtainium APK'yı aynı Sürümler sayfasından alır ve yenisi çıkınca haber verir. Android, güncellemeyi yalnızca aynı anahtarla
+imzalanmışsa uygulamanın üstüne kurar. Verilerin yerinde kalır.
+
 <a id="gizlilik"></a>
 
 <img src="docs/assets/readme/h-05-tr.png" width="100%" alt="05 Gizlilik">
