@@ -41,7 +41,7 @@ for(const id in H){const h=H[id],k=h.kare,son=k[k.length-1][0],w={};const nt=(a,
   const mid=(a,b,w)=>[(a[0]+b[0])/2,w];let L=[mid(J.P,J.C,.45),[J.hd[0],.08]];for(const s of['R','L']){const l=J['l'+s],a=J['a'+s];L.push(mid(l.a,l.k,.10),mid(l.k,l.b,.06),mid(a.a,a.k,.03),mid(a.k,a.b,.025))}
   if(h.d)L.push([(J.aR.b[0]+J.aL.b[0])/2,.10]);
   const cx=L.reduce((s,x)=>s+x[0]*x[1],0)/L.reduce((s,x)=>s+x[1],0);
-  if(ayakta&&!['kalcafleks','kalcaitis','pullover'].includes(id)){const x0=Math.min(q.fR[0],q.fL[0])-.06,x1=Math.max(q.fR[0],q.fL[0])+.13;if(cx<x0)nt('denge-',cx-x0,t);if(cx>x1)nt('denge+',cx-x1,t);}
+  if(ayakta&&!['kalcafleks','kalcaitis','pullover','duvaroturus'].includes(id)){const x0=Math.min(q.fR[0],q.fL[0])-.06,x1=Math.max(q.fR[0],q.fL[0])+.13;if(cx<x0)nt('denge-',cx-x0,t);if(cx>x1)nt('denge+',cx-x1,t);}
   if(['curl','hammer','kickback','tricepsust'].includes(id)){if(!el0)el0=J.aR.k;const d=V.len(V.sub(J.aR.k,el0));if(d>.03)nt('dirsekkayma',d,t)}
   if(h.d){for(const[c,e]of Z.dambelYer(J,{tip:h.d,ax:h.ax})){for(const g of[1,-1]){const u=V.add(c,V.mul(e,.09*g));if(u[1]-.062<-.02)nt('dbyer',u[1]-.062,t);let m=9;const G=K.G.filter((x,i)=>1);[...K.G.slice(0,21),...K.B,...K.D].forEach(([a,b,ra,rb])=>{const pa=V.sub(u,a),ba=V.sub(b,a),hh=Math.max(0,Math.min(1,V.dot(pa,ba)/Math.max(V.dot(ba,ba),1e-6)));m=Math.min(m,V.len(V.sub(pa,V.mul(ba,hh)))-ra-(rb-ra)*hh)});if(m-.05<-.05)nt('dbgovde',m-.05,t)}}}
   if(['plank','sinav','dagci','elmas','omuzdokun','renegade'].includes(id)&&i%80==0||id=='sinav'){const a=V.mix(q.fR,q.fL,.5),b=J.C;/* kalça çizgiden sapma */const u=[J.P[0]-a[0],J.P[1]-a[1]],v=[b[0]-a[0],b[1]-a[1]],n=Math.hypot(...v),d=(u[1]*v[0]-u[0]*v[1])/n;if(Math.abs(d)>.05)nt('duzcizgi',d,t)}

@@ -230,6 +230,16 @@ const H = {
     adim_: ["Sırtüstü yat, bir diz bükük.", "Diğer bacağını tavana uzat.", "Uyluğunun arkasından iki elinle tut.", "Sonraki sette bacak değiştir."],
     puf: ["Diz hafif bükük kalabilir.", "Havlu ya da kemer kullanabilirsin.", "Germe ayakta değil, uyluk arkasında olsun."],
     hata: "Dizi kilitleyip zorlamak.", dikkat: "Bacağa elektrik gibi ağrı yayılırsa bırak.", ses: "Bacağını tavana uzat"
+  },
+  duvarmelek: {
+    ad: "Duvar meleği", en: "Wall angel", grup: "Esneme", tur: "tekrar", baz: 8, adim: 1, set: [2, 2, 2, 2, 2], dur: 5,
+    kare: (() => { const s = { dv: 1, p: [-.035, .755], a: 90, h: 90, y: .4, fR: [.045, .07, .11] }, w = X({}, s, { hR: [-.125, 1.40, .49], eR: [-.1, -.7, 1] }), u = X({}, s, { hR: [-.125, 1.655, .36], eR: [-.1, 0, 1] }); return tek([0, w], [2.2, u], [2.7, u], [4.7, w], [5, w]); })(),
+    cam: { yaw: 58, pitch: 7, t: [0, .95, 0], h: 2.25, w: 1.7 }, mus: { sirt: 1, omuz: .7, derin: .3 },
+    kas: ["Kürek arası", "Omuz", "Üst sırt"],
+    iyi: "Omuzları ve kürek kemiklerini duvarın yardımıyla kontrollü hareket ettirir. Uzun süre ekran başında oturduktan sonra göğsü açmak için uygundur.",
+    adim_: ["Sırtını duvara yasla, ayakların bir küçük adım önde.", "Dirseklerini omuz hizasında bük, bileklerini duvara daya.", "Bileklerin duvardan kalkmadan kollarını yukarı kaydır.", "Yavaşça başlangıca indir."],
+    puf: ["Bileklerin duvardan ayrılıyorsa daha az yüksel.", "Belin duvardan uzaklaşmasın, karnını hafif sık.", "Omuzlarını kulaklarına çekme."],
+    hata: "Kollar yükselirken beli çukurlaştırıp bilekleri duvardan kaldırmak.", dikkat: "Omuzda sıkışma ya da ağrı olursa hareketi küçült veya bırak.", ses: "Bileklerin duvarda, yukarı kaydır"
   }
 };
 const LK = { hL: [.02, .60, -.27], eL: [-1, 0, -.3] };
@@ -254,11 +264,11 @@ const TEMA = {
   test: { ad: "Test günü", kisa: "Test", s: [], gizli: 1 }
 };
 const PAT = {
-  yit1: ["yerpres", "sinav", "dizsinav"], yit2: ["fly", "sinav", "elmas", "dizsinav"], dit: ["omuzpres", "pike"], yan: ["yanacis"], onk: ["onekaldir"], tri: ["tricepsust", "kickback", "elmas"],
-  row1: ["tekkolrow", "ciftrow"], row2: ["pullover", "renegade", "ciftrow", "superman"], arka: ["tersacis", "superman"], bi: ["curl", "hammer"],
-  squat: ["goblet", "sumo", "squat"], hinge: ["rdl", "tekrdl", "kalcaitis", "kopru"], tekb: ["split", "lunge", "tekkopru", "squat"], kalca: ["kalcaitis", "tekkopru", "kopru"], baldir: ["baldir"],
-  kA: ["plank", "olubocek", "hollow", "bacakkaldir"], kB: ["march", "yanplank", "omuzdokun", "rustwist"], kC: ["mcgill", "tersmekik", "bisiklet", "dagci"], bel: ["kuskopek", "superman"], derin: ["vakum", "topuk", "olubocek"],
-  pat: ["thruster", "swing", "burpee", "ziplama", "squat"], nab: ["jack", "yuksekdiz", "dagci"]
+  yit1: ["yerpres", "sinav", "genissinav", "dizsinav"], yit2: ["fly", "sikipres", "sinav", "elmas", "genissinav", "dizsinav"], dit: ["omuzpres", "arnold", "pike"], yan: ["yanacis"], onk: ["onekaldir"], tri: ["tricepsust", "ustriceps", "kickback", "elmas"],
+  row1: ["tekkolrow", "ciftrow"], row2: ["pullover", "renegade", "ciftrow", "superman"], arka: ["tersacis", "ykaldiris", "superman"], bi: ["curl", "hammer"],
+  squat: ["goblet", "onsquat", "sumo", "duvaroturus", "squat"], hinge: ["rdl", "gunaydin", "tekrdl", "kalcaitis", "kopru"], tekb: ["split", "yanlunge", "lunge", "capraz", "tekkopru", "squat"], kalca: ["kalcaitis", "yangin", "tekkopru", "esektepme", "yanbacak", "kopru"], baldir: ["baldir"],
+  kA: ["plank", "tekne", "olubocek", "makas", "hollow", "vup", "bacakkaldir"], kB: ["march", "yanplank", "ayi", "omuzdokun", "rustwist"], kC: ["mcgill", "oturkalk", "tersmekik", "bisiklet", "dagci"], bel: ["kuskopek", "tersplank", "superman"], derin: ["vakum", "topuk", "ayi", "olubocek"],
+  pat: ["thruster", "patenci", "swing", "burpee", "ziplama", "squat"], nab: ["jack", "boks", "plankjack", "yuksekdiz", "dagci"]
 };
 const EVRE = [{ ad: "Temel", b: 1, s: 28, not: "Teknik ve alışma" }, { ad: "Kas", b: 29, s: 56, not: "Hacim artıyor" }, { ad: "Güç", b: 57, s: 84, not: "Yavaş iniş, zor varyasyon" }, { ad: "Makine", b: 85, s: 100, not: "Son setler sınırda" }];
 const TESTGUN = [29, 57, 100];

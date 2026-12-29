@@ -98,10 +98,10 @@ const yasakli = (id, n) => !!((S.yasak && S.yasak[id]) || (S.yasakG && S.yasakG.
 const BOLGE = [["omuz", "Omuz"], ["bilek", "Dirsek, bilek"], ["bel", "Bel"], ["diz", "Diz"], ["baska", "Başka"]];
 /* bölgeyi zorlayan hareketler: o bölge ağrıdığında yerine bunlar gelmez */
 const ZORLAR = {
-  omuz: "sinav dizsinav elmas pike fly omuzpres onekaldir yanacis tersacis pullover renegade yanplank plank dagci omuzdokun thruster burpee yerpres tricepsust swing jack kobra superman kuskopek",
-  bilek: "sinav dizsinav elmas pike tricepsust kickback curl hammer renegade dagci omuzdokun burpee kobra kedi kuskopek yerpres omuzpres thruster",
-  bel: "ciftrow tersacis kickback rdl tekrdl swing burpee rustwist bacakkaldir bisiklet tersmekik superman renegade ziplama hollow thruster goblet kobra",
-  diz: "squat goblet sumo lunge split thruster burpee ziplama jack yuksekdiz cocuk kalcafleks tekrdl swing"
+  omuz: "sinav dizsinav elmas pike fly omuzpres onekaldir yanacis tersacis pullover renegade yanplank plank dagci omuzdokun thruster burpee yerpres tricepsust swing jack kobra superman kuskopek duvarmelek genissinav sikipres arnold ykaldiris ustriceps onsquat tersplank ayi plankjack boks tirtil asagikopek yanbacak",
+  bilek: "sinav dizsinav elmas pike tricepsust kickback curl hammer renegade dagci omuzdokun burpee kobra kedi kuskopek yerpres omuzpres thruster genissinav sikipres arnold ustriceps onsquat tersplank ayi plankjack boks tirtil asagikopek esektepme yangin",
+  bel: "ciftrow tersacis kickback rdl tekrdl swing burpee rustwist bacakkaldir bisiklet tersmekik superman renegade ziplama hollow thruster goblet kobra gunaydin onsquat vup oturkalk makas tekne tirtil plankjack oneuzan patenci tersplank ustriceps yanlunge",
+  diz: "squat goblet sumo lunge split thruster burpee ziplama jack yuksekdiz cocuk kalcafleks tekrdl swing onsquat yanlunge capraz duvaroturus patenci onbacak kelebek esektepme yangin ayi"
 };
 const zorlar = (id, b) => !!ZORLAR[b] && ZORLAR[b].split(" ").includes(id);
 const YUMUSAK = ["pelvik", "topuk", "kopru", "kedi", "donus", "dizgogus", "arkabacak"];
@@ -131,7 +131,7 @@ function ex(id) {
 }
 function kalem(id, n, s) { const e = ex(id), h = H[id]; let m = e.r; if (rahat(n)) { m = Math.max(4, Math.round(m * .7)); if (h.tpd === 2) m = Math.round(m / 2) * 2; if (h.tur === "sure") m = Math.max(10, Math.round(m / 5) * 5); } return { id, s, m, kg: e.kg }; }
 /* kalıptan hareket seç: güçlüsü varsa basitini kullanma */
-const BASIT = new Set(["squat", "kopru", "dizsinav", "superman", "topuk"]);
+const BASIT = new Set(["squat", "kopru", "dizsinav", "superman"]);
 function aday(p, n, gor) {
   // bu kalıptan ağrı yüzünden çıkarılan varsa, aynı bölgeyi zorlayanlar da seçilmez
   const G = (S.yasakG && S.yasakG.n === n && S.yasakG.L) || {}, B = PAT[p].map(id => (S.yasak || {})[id] || G[id]).filter(Boolean);
@@ -142,16 +142,18 @@ const plan = (n, tema, g) => ayikla(planHam(n, tema, g), n);
 function planHam(n, tema, g = 0, ozel = 1) {
   const o = ozel && S.ov[n]; if (o && o.tema === tema) return o.l.map(x => ({ ...x }));
   if (tema === "test") { const T = S.p.test, l = [T.P < 6 ? "dizsinav" : "sinav"]; if (damlar().length) l.push("tekkolrow", "omuzpres"); l.push("squat", "plank"); return l.map(id => ({ id, s: 1, m: 0, kg: H[id].d ? T.kg : 0, test: 1 })); }
-  if (tema === "top") { const L = ["kedi", "kalcafleks", "arkabacak", "donus", "kuskopek", "dizgogus", "kobra", "pelvik"], k = n % 4; return ["kedi", ...[1, 2, 3, 4].map(i => L[1 + (k + i) % 7]), "cocuk"].map(id => ({ id, s: 1, m: H[id].tur === "sure" ? 30 : 10, kg: 0, mob: 1 })); }
+  if (tema === "top") { const L = ["kedi", "kalcafleks", "arkabacak", "donus", "kuskopek", "onbacak", "dizgogus", "kelebek", "kobra", "duvarmelek", "asagikopek", "oneuzan", "pelvik"].filter(id => !(H[id].bel && S.p.bel >= H[id].bel)), k = n * 4; return ["kedi", ...[1, 2, 3, 4].map(i => L[1 + (k + i) % (L.length - 1)]), "cocuk"].map(id => ({ id, s: 1, m: H[id].tur === "sure" ? 30 : 10, kg: 0, mob: 1 })); }
   const ev = evre(n), gor = new Set(), l = [], hf = S.hafta[g], oz = ozel && ((hf && hf.tema === tema && hf.l) || S.tOz[tema]);
+  /* ilk iki ana hareket evre boyunca aynı kalır, yardımcılar iki haftada bir değişir */
+  const blok = Math.floor((n - 1) / 14);
   if (tema === "kond") {
-    TEMA.kond.s.forEach((p, i) => { const c = aday(p, n, gor); if (!c.length || l.length >= (S.p.sure <= 20 ? 4 : 5)) return; const id = c[(ev + i) % Math.min(c.length, 3)]; gor.add(id); l.push({ id, s: [3, 3, 4, 5][ev] - (rahat(n) || S.p.sure <= 20 ? 1 : 0), m: [30, 35, 40, 45][ev], kg: ex(id).kg, sn: 1 }); });
+    TEMA.kond.s.forEach((p, i) => { const c = aday(p, n, gor); if (!c.length || l.length >= (S.p.sure <= 20 ? 4 : 5)) return; const id = c[(ev + i + blok) % c.length]; gor.add(id); l.push({ id, s: [3, 3, 4, 5][ev] - (rahat(n) || S.p.sure <= 20 ? 1 : 0), m: [30, 35, 40, 45][ev], kg: ex(id).kg, sn: 1 }); });
     return l;
   }
   if (oz) oz.forEach(x => { if (H[x.id] && mod(x.id).var) l.push(kalem(x.id, n, Math.max(1, x.s - (rahat(n) ? 1 : 0)))); });
   else {
     const kac = S.hafta.slice(0, g).filter(h => h.on && h.tema === tema).length;
-    const koy1 = (p, i) => { const c = aday(p, n, gor); if (!c.length) return; const id = c[(ev + kac) % c.length]; gor.add(id); l.push(kalem(id, n, i < 3 ? setN(n) : Math.min(3, setN(n)))); };
+    const koy1 = (p, i) => { const c = aday(p, n, gor); if (!c.length) return; const id = c[(i < 2 ? ev + kac : blok + kac) % c.length]; gor.add(id); l.push(kalem(id, n, i < 3 ? setN(n) : Math.min(3, setN(n)))); };
     TEMA[tema].s.forEach(koy1); const bl = bolgeler(tema).length; // bölge gününe başka bölge karışmaz: az hareket varsa yakın kalıplarla dörde tamamlanır
     for (const p of bl ? TEMA[tema].ek || [] : ["yit2", "squat", "kA", "kC", "bel", "tekb"]) if (l.length < (bl ? 4 : 5)) koy1(p, l.length);
     // süreye sığdır
@@ -171,7 +173,7 @@ function rekorlar() {
 const rekorMu = (e, kg, r) => !!e && (kg > e.kg ? r >= 5 : kg === e.kg && r > e.r);
 const rekY = x => (x.kg ? kgY(x.kg) + " × " : "") + x.r + (H[x.id].tur === "sure" ? " sn" : x.kg ? "" : " tekrar");
 const guc = l => l.length > 0 && !l[0].mob && !l[0].test;
-function isinma(n) { return ayikla([{ id: S.p.bel ? "yuksekdiz" : "jack", s: 1, m: 40, isin: 1, sn: 1 }, { id: "kedi", s: 1, m: 8, isin: 1 }, { id: "squat", s: 1, m: 10, isin: 1 }].map((x, i) => S.p.bel === 2 && !i ? { id: "pelvik", s: 1, m: 10, isin: 1 } : x), n); }
+function isinma(n) { return ayikla([{ id: S.p.bel ? (n % 2 ? "yuksekdiz" : "boks") : n % 2 ? "jack" : "boks", s: 1, m: 40, isin: 1, sn: 1 }, { id: "kedi", s: 1, m: 8, isin: 1 }, n % 3 || S.p.bel ? { id: "squat", s: 1, m: 10, isin: 1 } : { id: "tirtil", s: 1, m: 5, isin: 1 }].map((x, i) => S.p.bel === 2 && !i ? { id: "pelvik", s: 1, m: 10, isin: 1 } : x), n); }
 /* listeyi adımlara çevir */
 function uret(A) {
   const ek = (x, s, ters) => { const h = H[x.id], d = x.isin || x.mob ? 6 : x.sn ? 20 : Math.round(h.din * S.dinK * (S.p.hedef === "guc" ? 1.25 : S.p.hedef === "yag" ? .75 : 1) / 5) * 5; A.push({ ...x, si: s, top: x.s, ters, din: d, yon: !x.test && !x.isin && yon(x.id), ana: !x.isin && !x.mob && !x.sn, son: x.art && s === x.s - 1 }); };
@@ -407,7 +409,7 @@ const SAYFA = {
     const L = Object.keys(H).filter(k => filtre === "Tümü" || H[k].grup === filtre);
     return `<p class="alt" style="margin:0 2px">${Object.keys(H).length} hareket. Pembe yanan yer, o harekette çalışan kas.</p>
     <div class="cipler">${gr.map(g => `<button class="cip" data-fil="${g}" aria-pressed="${g === filtre}">${grupAd(g)}</button>`).join("")}</div>
-    <div class="kartlar">${L.map(k => `<button class="kart" data-har="${k}">${img(k).replace("kucuk", "")}<b>${H[k].ad}</b><span>${H[k].kas.slice(0, 2).join(", ")}${mod(k).var ? "" : " · dambel gerekir"}</span></button>`).join("")}</div>`;
+    ${(filtre === "Tümü" ? gr.slice(1) : [filtre]).map(g => `${filtre === "Tümü" ? `<h2 class="et" style="margin:22px 2px 10px">${grupAd(g)}</h2>` : ""}<div class="kartlar">${L.filter(k => H[k].grup === g).map(k => `<button class="kart" data-har="${k}">${img(k).replace("kucuk", "")}<b>${H[k].ad}</b><span>${H[k].kas.slice(0, 2).join(", ")}${mod(k).var ? "" : " · dambel gerekir"}</span></button>`).join("")}</div>`).join("")}`;
   },
   gelisim() {
     const L = S.log, kg = L.reduce((t, x) => t + (x.v || 0), 0), st = L.reduce((t, x) => t + (x.c || 0), 0), hf = {}; L.forEach((x, i) => { const w = haftaN(i + 1); hf[w] = (hf[w] || 0) + (x.v || 0); });

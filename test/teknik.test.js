@@ -23,6 +23,7 @@ const KURAL = [
   ["baldir", 1, "R", "diz", 158, 180], ["kopru", 1, "R", "kalca", 172, 180], ["kopru", 1, "R", "diz", 80, 105], ["kalcaitis", 1, "R", "kalca", 172, 180], ["tekkopru", 1, "L", "kalca", 165, 180], ["tekkopru", 1, "L", "diz", 160, 180],
   ["olubocek", 0, "R", "kalca", 85, 95], ["olubocek", 0, "R", "diz", 85, 100], ["olubocek", 0, "R", "ust", 78, 90], ["topuk", 0, "R", "diz", 85, 100], ["bacakkaldir", 0, "R", "kalca", 80, 95], ["bacakkaldir", 0, "R", "diz", 160, 180], ["bacakkaldir", 1, "R", "diz", 160, 180], ["bacakkaldir", 1, "R", "ayak_y", .1, .3],
   ["hollow", 0, "R", "diz", 160, 180], ["hollow", 0, "R", "ayak_y", .15, .32], ["rustwist", 0, "R", "diz", 75, 110], ["yuksekdiz", 1, "R", "uyluk", -12, 10], ["march", 1, "L", "uyluk", -12, 10],
+  ["duvarmelek", 0, "R", "dirsek", 80, 110], ["duvarmelek", 0, "R", "ust", -20, 10], ["duvarmelek", 1, "R", "dirsek", 115, 180],
   ["pullover", 0, "R", "dirsek", 135, 175], ["pullover", 1, "R", "dirsek", 135, 175], ["fly", 0, "R", "dirsek", 135, 170], ["fly", 1, "R", "dirsek", 135, 170], ["pike", 0, "R", "kalca", 60, 100], ["swing", 1, "R", "dirsek", 145, 180]
 ];
 for (const [id, i, s, k, a, b] of KURAL) { say++; const v = olc(id, i)[s][k]; if (v < a || v > b) HATA.push(id + " kare " + i + " " + s + " " + k + " = " + v.toFixed(2) + ", beklenen " + a + " - " + b); }
@@ -32,6 +33,7 @@ g = Math.abs(olc("tersacis", 1).govde); bak("tersacis gövde yere yakın paralel
 g = Math.abs(olc("fly", 0).R.dirsek - olc("fly", 1).R.dirsek); bak("fly dirsek açısı sabit", g < 12, g);
 for (const [id, i] of [["sinav", 0], ["renegade", 0], ["dagci", 0], ["omuzdokun", 0], ["dizsinav", 0]]) { const t = olc(id, i), d = Math.abs(t.R.el[0] - t.J.C[0]); bak(id + " eller omuz altında", d < .1, d); }
 for (const id of ["rustwist", "bisiklet"]) { const q = H[id].kare[1][1], J = Z.iskelet(q), m = V.mix(J.aR.b, J.aL.b, .5); if (id === "rustwist") bak("rustwist dambel göğsün döndüğü yanda", m[2] * V.cross(V.norm(V.sub(J.C, J.M)), J.S1)[2] > 0, m[2]); else bak("bisiklet karşı dirsek ve diz", (q.rc > 0) === (J.lL.k[0] < J.lR.k[0]), q.rc); }
+for (const i of [0, 1, 2]) { const t = olc("duvarmelek", i), d = t.R.el[0] - DUVAR; bak("duvarmelek bilek duvarda", d > .03 && d < .075, d); }
 { const t = olc("ziplama", 1); bak("ziplama kollar yukarı", t.R.el[1] > t.J.C[1], t.R.el[1]); }
 { const t = olc("pike", 1), u = V.add(t.J.hd, V.mul(t.J.H, .1)); bak("pike baş ellerin önünde", u[0] > t.R.el[0], u[0]); }
 globalThis.SONUC = { HATA, say };`;
