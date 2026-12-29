@@ -8,7 +8,7 @@
 
 <img src="https://api.visitorbadge.io/api/visitors?path=shizukaprotect%2FShizfit&label=views&labelColor=%2316181f&countColor=%238b7dff&style=flat-square" alt="View count"> <a href="https://github.com/shizukaprotect/Shizfit/releases"><img src="https://img.shields.io/github/downloads/shizukaprotect/Shizfit/total?style=flat-square&label=downloads&labelColor=16181f&color=8b7dff" alt="Download count"></a>
 
-**Android 8+**  ·  **59 moves**  ·  **No extra libraries**  ·  **No internet permission**  ·  **GPL-3.0**
+**Android 8+**  ·  **87 moves**  ·  **No extra libraries**  ·  **No internet permission**  ·  **GPL-3.0**
 
 [Screens](#screens) · [Highlights](#highlights) · [100 days](#100-days) · [Install](#install) · [Privacy](#privacy) · [Development](#development) · [License](#license) · [Releases](https://github.com/shizukaprotect/Shizfit/releases)
 
@@ -37,7 +37,7 @@ do, writes your sets from that and updates them from your results.
   <tr>
     <td align="center" width="33%"><img src="docs/assets/readme/app-ayarla.png" alt="List shortened to 20 minutes"><br><b>Adjust workout</b><br><sub>For the time you have</sub></td>
     <td align="center" width="33%"><img src="docs/assets/readme/app-gelisim.png" alt="Days, sets and total weight"><br><b>Progress</b><br><sub>Records and tests</sub></td>
-    <td align="center" width="33%"><img src="docs/assets/readme/app-hareketler.png" alt="Move library"><br><b>59 moves</b><br><sub>By muscle group</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/readme/app-hareketler.png" alt="Move library"><br><b>87 moves</b><br><sub>By muscle group</sub></td>
   </tr>
 </table>
 
@@ -56,7 +56,7 @@ do, writes your sets from that and updates them from your results.
 
 **Workout**
 
-- **Right and wrong side by side.** In 39 moves Shizu also acts out the common mistake. Tips and mistakes are written for all 59.
+- **Right and wrong side by side.** In 45 moves Shizu also acts out the common mistake. Tips and mistakes are written for all 87.
 - **Counts out loud.** Reps, time and rest. When rest ends the phone vibrates, even with the screen off.
 - **This move hurt.** It asks where and swaps in a suitable move, for today or from now on.
 - **Unfinished workouts** continue from the set where you stopped.

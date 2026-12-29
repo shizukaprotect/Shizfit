@@ -12,12 +12,14 @@ const V = {
 };
 const RAD = Math.PI / 180;
 
+const DUVAR = -.175;
+
 /* ---------- Duruşlar ---------- */
-/* p: kalça, a: omurga açısı, b: omurga kavisi (+ geriye, - yuvarlak), h: baş açısı,
+/* p: kalça (üçüncü sayı yana kayma), a: omurga açısı, b: omurga kavisi (+ geriye, - yuvarlak), h: baş açısı,
    rp/rc: kalça ve göğüs dönüşü, hR/hL: eller, fR/fL: ayak bilekleri,
-   eR/eL: dirsek yönü, kR/kL: diz yönü, tR/tL: [parmak ucu, yere düz], y: karın çekme */
+   eR/eL: dirsek yönü, kR/kL: diz yönü, tR/tL: [parmak ucu, yere düz], y: karın çekme, dv: 1 ise arkada duvar durur */
 const POSE = (o) => Object.assign({
-  p: [0, .78], a: 90, b: 0, h: null, rp: 0, rc: 0, y: 0, ic: 0, mR: 0, mL: null,
+  p: [0, .78], a: 90, b: 0, h: null, rp: 0, rc: 0, y: 0, ic: 0, dv: 0, mR: 0, mL: null,
   hR: [.05, .7, .27], hL: null, fR: [0, .07, .1], fL: null,
   eR: [-1, 0, .3], eL: null, kR: null, kL: null, tR: [0, 1], tL: null
 }, o);
@@ -32,14 +34,14 @@ function fill(o) {
   return q;
 }
 function mirror(q) {
-  return Object.assign({}, q, {
+  return Object.assign({}, q, q.p[2] ? { p: mz(q.p) } : 0, {
     hR: mz(q.hL), hL: mz(q.hR), fR: mz(q.fL), fL: mz(q.fR), eR: mz(q.eL), eL: mz(q.eR),
     kR: mz(q.kL), kL: mz(q.kR), tR: q.tL, tL: q.tR, rp: -q.rp, rc: -q.rc, mR: q.mL, mL: q.mR
   });
 }
 function lerpPose(a, b, t) {
   const o = {};
-  for (const k in a) o[k] = Array.isArray(a[k]) ? a[k].map((v, i) => v + (b[k][i] - v) * t) : a[k] + (b[k] - a[k]) * t;
+  for (const k in a) o[k] = Array.isArray(a[k]) ? (k === "p" ? [0, 1, 2].map(i => (a.p[i] || 0) * (1 - t) + (b.p[i] || 0) * t) : a[k].map((v, i) => v + (b[k][i] - v) * t)) : a[k] + (b[k] - a[k]) * t;
   return o;
 }
 /* omuz ve kalça noktaları: eller ve ayaklar bunların çevresinde yay çizer */
@@ -51,7 +53,7 @@ function omuzN(C, S1, T1, F1, h, g) {
 }
 function kok(q) {
   const T = [Math.cos(q.a * RAD), Math.sin(q.a * RAD), 0], F = [T[1], -T[0], 0], rl = (t, r) => { const c = V.cross(t, [0, 0, 1]); return V.add([0, 0, Math.cos(r * RAD)], V.mul(c, Math.sin(r * RAD))); };
-  const P = [q.p[0], q.p[1], 0], C = V.add(P, V.mul(T, .42)), M = V.add(V.mix(P, C, .5), V.mul(F, q.b)), S0 = rl(T, q.rp), S1 = rl(V.norm(V.sub(C, M)), q.rc);
+  const P = [q.p[0], q.p[1], q.p[2] || 0], C = V.add(P, V.mul(T, .42)), M = V.add(V.mix(P, C, .5), V.mul(F, q.b)), S0 = rl(T, q.rp), S1 = rl(V.norm(V.sub(C, M)), q.rc);
   const T1 = V.norm(V.sub(C, M)), F1 = V.cross(T1, S1);
   return { hR: omuzN(C, S1, T1, F1, q.hR, 1), hL: omuzN(C, S1, T1, F1, q.hL, -1), fR: V.add(P, V.mul(S0, KALCA)), fL: V.add(P, V.mul(S0, -KALCA)) };
 }
@@ -103,7 +105,7 @@ void main(){
   if(k==4){ // silindir (dambel)
     vec3 ax=normalize(B-A); vec3 h=abs(ax.y)<.9?vec3(0,1,0):vec3(1,0,0); vec3 u=normalize(cross(h,ax)),v=cross(ax,u);
     p=mix(A,B,q.w)+(u*q.x+v*q.z)*R.x; n=abs(q.y)>.5?ax*q.y:u*q.x+v*q.z;
-  } else { p=q.xyz; n=vec3(0,q.w,0); } // mat
+  } else { p=q.xyz; n=k==5?vec3(q.w,0,0):vec3(0,q.w,0); } // mat, duvar
   if(uSh>.5){ p-=uL*(p.y-.004)/uL.y; }
   w=p; gl_Position=uV*vec4(p,1.);
 }`;
@@ -111,17 +113,19 @@ const FS = `
 precision highp float; precision highp int;
 uniform int k; uniform float uSh,uSB; uniform vec3 uL,uE,c1,c2; varying vec3 n,w;
 void main(){
+  if(uSh>1.5&&w.x<${DUVAR}) discard; // duvarın arkasına gölge düşmez
   if(uSh>.5){ float d=length(w.xz); gl_FragColor=vec4(.01,.01,.04,.42*(1.-smoothstep(1.1,2.2,d))); return; }
   vec3 N=normalize(n),c=c1;
   if(k==3){ vec2 q=abs(w.xz); c=mix(c1,c2,clamp(smoothstep(.44,.443,q.y)+smoothstep(1.20,1.203,q.x),0.,1.)); }
+  if(k==5){ vec2 q=abs(w.zy-vec2(0.,.96)); c=mix(c1,c2,clamp(smoothstep(.70,.703,q.x)+smoothstep(.945,.948,q.y),0.,1.)); }
   float d=smoothstep(-.35,1.,dot(N,uL)); vec3 vd=normalize(uE-w); float rim=pow(1.-max(dot(N,vd),0.),3.);
   vec3 col=c*(mix(vec3(.50,.46,.66),vec3(.88,.88,.98),N.y*.5+.5)*.62+vec3(1.,.96,.88)*d*.62);
-  col+=vec3(.56,.51,1.)*rim*.32*(k==3?0.:1.)+pow(max(dot(N,normalize(uL+vd)),0.),40.)*.16*uSB;
+  col+=vec3(.56,.51,1.)*rim*.32*(k==3||k==5?0.:1.)+pow(max(dot(N,normalize(uL+vd)),0.),40.)*.16*uSB;
   gl_FragColor=vec4(col,1.);
 }`;
 
 const COL = {
-  demir: [.17, .18, .23], celik: [.74, .76, .82], kirmizi: [.56, .51, 1], gumus: [.72, .73, .78], mat: [.17, .15, .30], mat2: [.56, .51, 1]
+  demir: [.17, .18, .23], celik: [.74, .76, .82], kirmizi: [.56, .51, 1], gumus: [.72, .73, .78], mat: [.17, .15, .30], mat2: [.56, .51, 1], duvar: [.25, .22, .42], duvar2: [.32, .29, .52]
 };
 
 /* ---------- Shizu ----------
@@ -142,6 +146,7 @@ void main(){
 const MFS = `precision highp float; precision highp int;
 varying vec3 n,w,b; varying vec2 t; varying float z; uniform sampler2D D; uniform float uSh,uG; uniform vec3 uL,uE,uS,uF,uR; uniform int uDs; uniform vec4 MA[14],MB[14];
 void main(){
+  if(uSh>1.5&&w.x<${DUVAR}) discard; // duvarın arkasına gölge düşmez
   if(uSh>.5){ float d=length(w.xz); gl_FragColor=vec4(.01,.01,.04,.42*(1.-smoothstep(1.1,2.2,d))); return; }
   vec3 N=normalize(n),c=texture2D(D,t).rgb; float i=dot(c,vec3(.3,.5,.2));
   if(uDs>0){ // diğer kıyafetler: resimdeki kırmızı, siyah ve mor kumaşın rengi değişir
@@ -186,7 +191,7 @@ class Sahne {
     gl.useProgram(p); this.u = {};
     const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
     for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); this.u[a.name] = gl.getUniformLocation(p, a.name); }
-    this.mesh = { 3: this.buf(this.matMesh()), 4: this.buf(this.silMesh()) };
+    this.mesh = { 3: this.buf(this.matMesh()), 4: this.buf(this.silMesh()), 5: this.buf(this.duvarMesh()) };
     this.modelKur(sh); gl.useProgram(p);
     this.hafif = false;
     this.yaw = 30; this.pitch = 12; this.uy = 0; this.up = 0; this.zoom = 1;
@@ -213,7 +218,7 @@ class Sahne {
      1 dik dambelin üst başını alttan avuçlar, 2 dambelin başını yukarıdan tutar, 3 dambelin iki ucundan tutar,
      4 bacağı sarar, 5 kulak arkası, 6 belde, 7 dizin üstünde, 8 açık el, avuç içeri */
   el(J, s) {
-    const m = J["m" + s]; if (!m) return null;
+    const m = J["m" + s]; if (!m || m === 9) return null;
     const g = s === "R" ? 1 : -1, a = J["a" + s], X = V.mul, A = V.add, N = V.norm, dik = (e, d) => N(V.sub(e, X(d, V.dot(e, d)))), f = N(V.sub(a.b, a.k));
     if (m < 4) {
       const o = N(A(f, N(V.sub(J["a" + (g > 0 ? "L" : "R")].b, J["a" + (g > 0 ? "L" : "R")].k)))), ic = N(V.sub(J.aL.b, J.aR.b));
@@ -239,7 +244,7 @@ class Sahne {
     const aci = (a, b, k) => Math.atan2(V.dot(V.cross(a, b), k), V.dot(a, b));
     const T0 = N(V.sub(M, P)), T1 = N(V.sub(C, M)), T2 = N(A(T0, T1)), F0 = V.cross(T0, S0), F1 = V.cross(T1, S1), F2 = dik(A(F0, F1), T2), gv = .42 / (O * (B[2][1] - B[0][1])), D0 = [Y, Z];
     koy(0, D0, [T0, F0], 0, P, gv); koy(1, D0, [T2, F2], 1, V.mix(V.mix(P, C, .5), M, .5), gv); koy(2, D0, [T1, F1], 2, C, gv); koy(3, D0, [T1, F1], 2, C, gv); koy(4, D0, [H, Fh], 4, A(C, X(H, .232)));
-    this.acik = [2, 2]; const sap = {}; if (db && db.tip !== "ort") { const y = this.dambelYer(J, db, ters); (db.tip === "cift" ? ["R", "L"] : [ters ? "L" : "R"]).forEach((s, i) => sap[s] = y[i][1]); }
+    this.acik = [J.mR === 9 ? 0 : 2, J.mL === 9 ? 0 : 2]; /* 9: boş yumruk */ const sap = {}; if (db && db.tip !== "ort") { const y = this.dambelYer(J, db, ters); (db.tip === "cift" ? ["R", "L"] : [ters ? "L" : "R"]).forEach((s, i) => sap[s] = y[i][1]); }
     [["R", 1], ["L", -1]].forEach(([s, g], n) => {
       const b = 5 + n * 6, k0 = 5 + n * 13;
       // iki parçalı uzuv. T, S, F: bağlı olduğu gövdenin eksenleri; yan: ara duruşun dışa eğimi
@@ -273,7 +278,7 @@ class Sahne {
     gl.useProgram(p); this.cur = -1; gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, e);
     [[4, gl.SHORT, false, 0], [3, gl.BYTE, true, 8], [2, gl.UNSIGNED_SHORT, true, 12], [4, gl.UNSIGNED_BYTE, false, 16], [4, gl.UNSIGNED_BYTE, true, 20]].forEach(([s, tip, nr, yer], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, s, tip, nr, 24, yer); });
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(u.D, 0); gl.uniform4fv(u.K, K); gl.uniformMatrix4fv(u.uV, false, this.VM); gl.uniform3fv(u.uL, this.LV); gl.uniform3fv(u.uE, this.EV);
-    gl.uniform1f(u.uSh, golge ? 1 : 0); gl.uniform1f(u.uSap, o.sapka ? 1 : 0); gl.uniform2fv(u.uAc, this.acik); gl.uniform1f(u.uG, .5 + .5 * Math.sin(o.tm * 4)); gl.uniform3fv(u.uS, g.s); gl.uniform3fv(u.uF, g.f); gl.uniform3fv(u.uR, g.v); gl.uniform1i(u.uDs, g.d);
+    gl.uniform1f(u.uSh, golge || 0); gl.uniform1f(u.uSap, o.sapka ? 1 : 0); gl.uniform2fv(u.uAc, this.acik); gl.uniform1f(u.uG, .5 + .5 * Math.sin(o.tm * 4)); gl.uniform3fv(u.uS, g.s); gl.uniform3fv(u.uF, g.f); gl.uniform3fv(u.uR, g.v); gl.uniform1i(u.uDs, g.d);
     const x = [], y = []; for (let i = 0; i < 14; i++) { const q = Y[i]; x.push(...(q ? [...q[0], q[2]] : [0, 0, 0, 1])); y.push(...(q ? [...q[1], q[3]] : [0, 0, 0, 0])); } gl.uniform4fv(u.MA, x); gl.uniform4fv(u.MB, y);
     gl.drawElements(gl.TRIANGLES, n, gl.UNSIGNED_SHORT, 0); for (let i = 1; i < 5; i++) gl.disableVertexAttribArray(i); gl.useProgram(this.pr);
   }
@@ -281,6 +286,14 @@ class Sahne {
     const d = [], ix = [], hw = 1.22, hd = .46, r = .1, N = 32, P = [];
     for (let i = 0; i < N; i++) { const a = i / N * 2 * Math.PI, c = Math.cos(a), s = Math.sin(a); P.push([Math.sign(c) * (hw - r) + c * r, Math.sign(s) * (hd - r) + s * r]); }
     d.push(0, 0, 0, 1); P.forEach(q => d.push(q[0], 0, q[1], 1)); P.forEach(q => d.push(q[0], -.03, q[1], .1));
+    for (let i = 0; i < N; i++) { const a = 1 + i, b = 1 + (i + 1) % N; ix.push(0, a, b, a, a + N, b, b, a + N, b + N); }
+    return { d, ix };
+  }
+  /* sırtın yaslandığı duvar: x = DUVAR düzleminde, köşeleri yuvarlak ince levha */
+  duvarMesh() {
+    const d = [], ix = [], hz = .72, hy = .965, r = .1, N = 32, P = [];
+    for (let i = 0; i < N; i++) { const a = i / N * 2 * Math.PI, c = Math.cos(a), s = Math.sin(a); P.push([Math.sign(c) * (hz - r) + c * r, .96 + Math.sign(s) * (hy - r) + s * r]); }
+    d.push(DUVAR, .96, 0, 1); P.forEach(q => d.push(DUVAR, q[1], q[0], 1)); P.forEach(q => d.push(DUVAR - .035, q[1], q[0], .1));
     for (let i = 0; i < N; i++) { const a = 1 + i, b = 1 + (i + 1) % N; ix.push(0, a, b, a, a + N, b, b, a + N, b + N); }
     return { d, ix };
   }
@@ -311,7 +324,7 @@ class Sahne {
   iskelet(q) {
     const T = [Math.cos(q.a * RAD), Math.sin(q.a * RAD), 0], F = [T[1], -T[0], 0], z = [0, 0, 1];
     const roll = (t, r) => V.add(V.mul(z, Math.cos(r * RAD)), V.mul(V.cross(t, z), Math.sin(r * RAD)));
-    const P = [q.p[0], q.p[1], 0], C = V.add(P, V.mul(T, .42)), M = V.add(V.mix(P, C, .5), V.mul(F, q.b));
+    const P = [q.p[0], q.p[1], q.p[2] || 0], C = V.add(P, V.mul(T, .42)), M = V.add(V.mix(P, C, .5), V.mul(F, q.b));
     const S0 = roll(T, q.rp), S1 = roll(V.norm(V.sub(C, M)), q.rc);
     const H = [Math.cos(q.h * RAD), Math.sin(q.h * RAD), 0], hd = V.add(C, V.mul(H, .292));
     const Sh = roll(H, q.rc), Fh = V.cross(H, Sh);
@@ -334,6 +347,8 @@ class Sahne {
       const [pt, duz] = q["t" + s], don = w => V.add(V.mul(perp, Math.cos(w)), V.mul(d, Math.sin(w))), sx = V.norm([S0[0], 0, S0[2]]), az = V.norm(V.add(V.cross(sx, [0, -1, 0]), V.mul(sx, g * dis * .8)));
       let w = Math.max(0, Math.min(1, pt)) * 58 * RAD; if (duz > 0) { const h = Math.atan2(V.dot(az, d), Math.max(.05, V.dot(az, perp))); w += (h - w) * duz; }
       l.bilek = w / RAD; l.t = don(Math.max(-32 * RAD, Math.min(58 * RAD, w)));
+      // bacak yana açıkken ayak bileği en çok 12 derece dışa döner, taban yere düz basar
+      if (duz > .9) { const e = Math.asin(l.t[1]), y = Math.sin(Math.sign(e) * Math.max(0, Math.abs(e) - 12 * RAD)), c = Math.hypot(l.t[0], l.t[2]) || 1, k = Math.sqrt(1 - y * y) / c; l.t = [l.t[0] * k, y, l.t[2] * k]; }
       l.d = d;
     }
     return J;
@@ -429,11 +444,12 @@ class Sahne {
     gl.uniformMatrix4fv(u.uV, false, new Float32Array(M)); gl.uniform3fv(u.uL, L); gl.uniform3fv(u.uE, E);
     gl.uniform1f(u.uSh, 0);
     if (o.mat !== false) this.draw(3, (gl, u) => { gl.uniform3fv(u.c1, COL.mat); gl.uniform3fv(u.c2, COL.mat2); gl.uniform1f(u.uSB, 0); });
+    if (q.dv > .5) this.draw(5, (gl, u) => { gl.uniform3fv(u.c1, COL.duvar); gl.uniform3fv(u.c2, COL.duvar2); gl.uniform1f(u.uSB, 0); });
     const Y = this.yuvalar(J, this.kaslar(J, o.db, o.ters), o.mus || {}, o.ters), K = this.kemikler(J, o.db, o.ters), db = o.db ? this.dambelYer(J, o.db, o.ters) : []; this.VM = new Float32Array(M); this.LV = L; this.EV = E;
     // gölge
     gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR);
     gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
-    this.model(K, o, [], true); gl.uniform1f(u.uSh, 1); for (const d of db) this.dambel(...d);
+    const g = q.dv > .5 ? 2 : 1; this.model(K, o, [], g); gl.uniform1f(u.uSh, g); for (const d of db) this.dambel(...d);
     gl.uniform1f(u.uSh, 0); gl.depthMask(true); gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST);
     this.model(K, o, Y); for (const d of db) this.dambel(...d);
   }

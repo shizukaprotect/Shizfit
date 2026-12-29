@@ -26,6 +26,12 @@ const YANLIS = {
   kalcaitis: uc({}, { p: [-.03, .375], a: 213, b: .13, hR: [-.09, .555, .158] }),
   tekkopru: uc({ rp: 14 }, { rp: 34, p: [-.02, .27] }),
   superman: uc({}, { a: 27, b: .17, h: 62, hR: [.86, .66, .20], fR: [-.66, .40, .09] }),
+  genissinav: uc({ p: [.0, .29], a: 32, b: .13, h: 36 }, { p: [.02, .18], a: 14, b: .10, h: 26 }),
+  onsquat: uc({}, { a: 44, b: -.10, h: 56, hR: [.22, .72, .23], eR: [.2, -1, .3] }),
+  gunaydin: uc({}, { a: 30, b: -.15, h: 0, hR: [.27, .70, .094] }),
+  tersplank: () => ({ p: [.02, .22], a: 145, b: -.05, h: 130 }),
+  ayi: () => ({ p: [-.06, .60], a: -11, h: -4 }),
+  duvarmelek: uc({}, { a: 97, b: .09, h: 96, p: [-.02, .76], hR: [.10, 1.66, .33] }),
   kobra: uc({}, { p: [.02, .30], a: 27, b: .10, h: 60 }),
   kuskopek: q => { const s = q.fR[1] > .3 ? "R" : q.fL[1] > .3 ? "L" : ""; return s ? { b: .15, h: 40, ["f" + s]: [-.64, .74, q["f" + s][2]] } : {}; },
   olubocek: q => q.fR[1] < .4 || q.fL[1] < .4 ? { b: .20, p: [0, .165] } : {},
@@ -51,7 +57,7 @@ const yanlisKare = id => yanlisKare[id] || (yanlisKare[id] = H[id].kare.map(([t,
 }));
 /* hatanın en iyi göründüğü açı; yan yana bakışta iki tarafta da kullanılır */
 const BAKIS = {
-  omuzpres: { yaw: 14, w: .9 }, curl: { yaw: 14, w: .9 }, hammer: { yaw: 14, w: .9 }, yanacis: { yaw: 34, w: 1.35 }, onekaldir: { yaw: 14, w: 1.1 }, tersacis: { yaw: 34, w: 1.3 }, goblet: { yaw: 22 }, squat: { yaw: 22 },
+  duvarmelek: { yaw: 24, w: 1.1 }, omuzpres: { yaw: 14, w: .9 }, curl: { yaw: 14, w: .9 }, hammer: { yaw: 14, w: .9 }, yanacis: { yaw: 34, w: 1.35 }, onekaldir: { yaw: 14, w: 1.1 }, tersacis: { yaw: 34, w: 1.3 }, goblet: { yaw: 22 }, squat: { yaw: 22 },
   olubocek: { yaw: 4, pitch: 3, t: [.12, .28, 0], h: .72, w: 1.0 }, hollow: { yaw: 4, pitch: 3, t: [.0, .28, 0], h: .72, w: 1.0 }, bacakkaldir: { yaw: 4, pitch: 3, t: [-.05, .34, 0], h: .8, w: 1.1 }, pullover: { yaw: 4, pitch: 3, t: [-.18, .32, 0], h: .75, w: 1.05 },
   kopru: { yaw: 8, w: 1.25 }, kalcaitis: { yaw: 8, w: 1.25, t: [-.10, .34, 0] }, plank: { yaw: 12, w: 1.95 }, sinav: { yaw: 14, w: 1.95 }, rustwist: { yaw: 78, w: .95 },
   omuzdokun: { yaw: -62, pitch: 14, w: 1.1 }, renegade: { yaw: -62, pitch: 14, w: 1.1 }, tekkopru: { yaw: 74, pitch: 12, w: 1.0, t: [0, .34, 0] }

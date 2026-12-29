@@ -21,7 +21,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Hareketleri ölç
-        run: node test/iskelet.test.js && node test/deri.test.js && node test/teknik.test.js && node test/program.test.js && node test/ilerleme.test.js && node test/zorluk.test.js
+        run: node test/iskelet.test.js && node test/deri.test.js && node test/teknik.test.js && node test/program.test.js && node test/ilerleme.test.js && node test/zorluk.test.js && node test/carpisma.test.js && node test/kapsam.test.js
       - name: Sayfa güncel mi?
         run: python3 araclar/build_web.py && git diff --exit-code -- app/src/main/assets/index.html && node test/sayfa.test.js && python3 araclar/build_site.py /tmp/site
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
